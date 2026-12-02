@@ -1,0 +1,278 @@
+{
+ "id": "dev-leg-step-up",
+ "title": "Step-Up",
+ "subtitle": "PLACEHOLDER subtitle",
+ "categories": [
+  "Legs"
+ ],
+ "exercises": [
+  "Step-up"
+ ],
+ "rig": "leg-side",
+ "view": "Left leg from the inside.",
+ "loopSeconds": 5,
+ "thumbAt": 40,
+ "brief": "PLACEHOLDER: starter file for the leg-side rig. Pose and tracks only; nothing here is researched.",
+ "summary": [
+  "PLACEHOLDER: unresearched starter file. Replace with the researched description."
+ ],
+ "structures": [
+  {
+   "id": "vasti",
+   "name": "Quadriceps, three vasti",
+   "latin": "Mm. vastus lateralis, medialis et intermedius",
+   "colour": "#c0504d",
+   "act": "step"
+  },
+  {
+   "id": "gluteus_max",
+   "name": "Gluteus maximus",
+   "latin": "M. gluteus maximus",
+   "colour": "#4f63c6",
+   "act": "step"
+  },
+  {
+   "id": "hamstrings",
+   "name": "Hamstrings",
+   "latin": "Mm. semitendinosus, semimembranosus et biceps femoris",
+   "colour": "#4e9a5a",
+   "act": "ham"
+  },
+  {
+   "id": "soleus",
+   "name": "Soleus",
+   "latin": "M. soleus",
+   "colour": "#3a9a9a",
+   "act": "calf"
+  }
+ ],
+ "drawOrder": [
+  "soleus",
+  "hamstrings",
+  "gluteus_max",
+  "vasti"
+ ],
+ "variantLabel": "Version",
+ "variants": [
+  {
+   "id": "standard",
+   "label": "Standard",
+   "pose": {
+    "mode": "fixed-foot",
+    "foot": [
+     230,
+     368
+    ],
+    "footAngle": 0,
+    "hip": [
+     235,
+     78
+    ],
+    "hipDir": 112,
+    "props": [
+     "step",
+     "floor"
+    ],
+    "stepH": 60,
+    "forceText": "step push",
+    "forceAlign": "middle"
+   },
+   "gain": {},
+   "note": "PLACEHOLDER: variant note to be written."
+  }
+ ],
+ "tracks": {
+  "knee": [
+   [
+    0,
+    95
+   ],
+   [
+    45,
+    5
+   ],
+   [
+    55,
+    5
+   ],
+   [
+    100,
+    95
+   ]
+  ],
+  "trunk": [
+   [
+    0,
+    25
+   ],
+   [
+    45,
+    3
+   ],
+   [
+    55,
+    3
+   ],
+   [
+    100,
+    25
+   ]
+  ],
+  "force": [
+   [
+    0,
+    0.6
+   ],
+   [
+    30,
+    1.1
+   ],
+   [
+    45,
+    1
+   ],
+   [
+    55,
+    1
+   ],
+   [
+    100,
+    0.6
+   ]
+  ],
+  "cop": [
+   [
+    0,
+    0.4
+   ],
+   [
+    45,
+    0.45
+   ],
+   [
+    100,
+    0.4
+   ]
+  ]
+ },
+ "activity": {
+  "calf": [
+   [
+    0,
+    0.3
+   ],
+   [
+    35,
+    1
+   ],
+   [
+    50,
+    0.6
+   ],
+   [
+    90,
+    0.4
+   ],
+   [
+    100,
+    0.3
+   ]
+  ],
+  "ham": [
+   [
+    0,
+    0.2
+   ],
+   [
+    40,
+    0.4
+   ],
+   [
+    55,
+    0.5
+   ],
+   [
+    95,
+    0.2
+   ],
+   [
+    100,
+    0.2
+   ]
+  ],
+  "step": [
+   [
+    0,
+    0.6
+   ],
+   [
+    30,
+    1
+   ],
+   [
+    50,
+    0.4
+   ],
+   [
+    90,
+    0.6
+   ],
+   [
+    100,
+    0.6
+   ]
+  ]
+ },
+ "readouts": [
+  "hip",
+  "knee",
+  "ankle"
+ ],
+ "readoutLabels": {
+  "hip": "Hip",
+  "knee": "Knee"
+ },
+ "phases": [
+  {
+   "from": 0,
+   "to": 45,
+   "name": "Stepping up",
+   "short": "Up",
+   "joints": "PLACEHOLDER: joint angles to be researched.",
+   "active": "PLACEHOLDER: activity to be researched.",
+   "cite": "PLACEHOLDER: no source yet."
+  },
+  {
+   "from": 45,
+   "to": 55,
+   "name": "Standing on the step",
+   "short": "Top",
+   "joints": "PLACEHOLDER: joint angles to be researched.",
+   "active": "PLACEHOLDER: activity to be researched.",
+   "cite": "PLACEHOLDER: no source yet."
+  },
+  {
+   "from": 55,
+   "to": 100,
+   "name": "Stepping down",
+   "short": "Down",
+   "joints": "PLACEHOLDER: joint angles to be researched.",
+   "active": "PLACEHOLDER: activity to be researched.",
+   "cite": "PLACEHOLDER: no source yet."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "PLACEHOLDER: no source read yet. Attachments and actions to be taken from standard anatomy texts.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "PLACEHOLDER: activity curves are invented placeholders, not measurements.",
+  "PLACEHOLDER: joint ranges are illustrative, not from a study."
+ ],
+ "swole": {},
+ "checked": false
+}

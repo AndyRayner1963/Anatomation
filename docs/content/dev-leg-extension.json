@@ -1,0 +1,167 @@
+{
+ "id": "dev-leg-extension",
+ "title": "Seated Leg Extension",
+ "subtitle": "PLACEHOLDER subtitle",
+ "categories": [
+  "Legs"
+ ],
+ "exercises": [
+  "Leg extension machine"
+ ],
+ "rig": "leg-side",
+ "view": "Left leg from the inside.",
+ "loopSeconds": 5,
+ "thumbAt": 40,
+ "brief": "PLACEHOLDER: starter file for the leg-side rig. Pose and tracks only; nothing here is researched.",
+ "summary": [
+  "PLACEHOLDER: unresearched starter file. Replace with the researched description."
+ ],
+ "structures": [
+  {
+   "id": "vasti",
+   "name": "Quadriceps, three vasti",
+   "latin": "Mm. vastus lateralis, medialis et intermedius",
+   "colour": "#c0504d",
+   "act": "lift"
+  },
+  {
+   "id": "rectus_femoris",
+   "name": "Rectus femoris",
+   "latin": "M. rectus femoris",
+   "colour": "#d0872a",
+   "act": "lift"
+  }
+ ],
+ "variantLabel": "Version",
+ "variants": [
+  {
+   "id": "standard",
+   "label": "Standard",
+   "pose": {
+    "mode": "open",
+    "hip": [
+     80,
+     215
+    ],
+    "trunk": -6,
+    "hipFlex": 84,
+    "ankle": 0,
+    "props": [
+     "seat",
+     "shin-pad"
+    ],
+    "seatLen": 125
+   },
+   "gain": {},
+   "note": "PLACEHOLDER: variant note to be written."
+  }
+ ],
+ "tracks": {
+  "knee": [
+   [
+    0,
+    90
+   ],
+   [
+    40,
+    5
+   ],
+   [
+    50,
+    5
+   ],
+   [
+    90,
+    90
+   ],
+   [
+    100,
+    90
+   ]
+  ]
+ },
+ "activity": {
+  "lift": [
+   [
+    0,
+    0.3
+   ],
+   [
+    35,
+    1
+   ],
+   [
+    50,
+    0.6
+   ],
+   [
+    90,
+    0.4
+   ],
+   [
+    100,
+    0.3
+   ]
+  ]
+ },
+ "readouts": [
+  "hip",
+  "knee"
+ ],
+ "readoutLabels": {
+  "hip": "Hip",
+  "knee": "Knee"
+ },
+ "phases": [
+  {
+   "from": 0,
+   "to": 40,
+   "name": "Straightening",
+   "short": "Lift",
+   "joints": "PLACEHOLDER: joint angles to be researched.",
+   "active": "PLACEHOLDER: activity to be researched.",
+   "cite": "PLACEHOLDER: no source yet."
+  },
+  {
+   "from": 40,
+   "to": 50,
+   "name": "Top",
+   "short": "Top",
+   "joints": "PLACEHOLDER: joint angles to be researched.",
+   "active": "PLACEHOLDER: activity to be researched.",
+   "cite": "PLACEHOLDER: no source yet."
+  },
+  {
+   "from": 50,
+   "to": 90,
+   "name": "Lowering",
+   "short": "Lower",
+   "joints": "PLACEHOLDER: joint angles to be researched.",
+   "active": "PLACEHOLDER: activity to be researched.",
+   "cite": "PLACEHOLDER: no source yet."
+  },
+  {
+   "from": 90,
+   "to": 100,
+   "name": "Bottom",
+   "short": "",
+   "joints": "PLACEHOLDER: joint angles to be researched.",
+   "active": "PLACEHOLDER: activity to be researched.",
+   "cite": "PLACEHOLDER: no source yet."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "PLACEHOLDER: no source read yet. Attachments and actions to be taken from standard anatomy texts.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "PLACEHOLDER: activity curves are invented placeholders, not measurements.",
+  "PLACEHOLDER: joint ranges are illustrative, not from a study."
+ ],
+ "swole": {},
+ "checked": false
+}

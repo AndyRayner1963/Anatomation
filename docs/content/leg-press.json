@@ -1,0 +1,545 @@
+{
+ "id": "leg-press",
+ "title": "Leg Press",
+ "subtitle": "Hip, knee and ankle together, and where the plate pushes on the foot",
+ "categories": [
+  "Legs",
+  "Foot and Ankle"
+ ],
+ "exercises": [
+  "Leg press",
+  "Single-leg press"
+ ],
+ "rig": "leg-side",
+ "view": "Left leg from the inside.",
+ "loopSeconds": 5,
+ "thumbAt": 44,
+ "brief": "Hip, knee and ankle straighten together. Watch the ankle bend, and where the plate pushes.",
+ "summary": [
+  "In the leg press you sit with your back supported and push a plate away with your feet. The foot stays on the plate, so the hip, knee and ankle angles depend on each other: the drawing works out the ankle angle from the knee angle and from where the foot sits on the plate.",
+  "The quadriceps, the four muscles on the front of the thigh, straighten the knee. Three of them, the vasti, cross only the knee. The fourth, rectus femoris, starts on the front lower spine of the hip bone (anterior inferior iliac spine) and so crosses the hip as well. The vasti are the most active muscles in the leg press, followed closely by rectus femoris; their activity is highest with the knee bent near 90° and falls as the knee straightens [1].",
+  "Gluteus maximus, the large buttock muscle, straightens the hip (hip extension). In one study that combined motion capture with a computer model of the muscles, the hip extension effort was larger in the leg press than in a squat [2]. The hamstrings run from the sitting bone (ischial tuberosity) across the back of both hip and knee; they are much less active [1][2].",
+  "Activity is higher while pressing, as the muscles shorten under load (concentric work), than while lowering, as they lengthen under load (eccentric work) [1][3][5].",
+  "Feet low on the plate bend the knee and ankle more; feet high bend the hip more. In fourteen women at 80% of their one-repetition maximum, rectus femoris and vastus lateralis were more active with the feet low, and gluteus maximus more active with the feet high [6]. Studies of stance width and foot turn-out found no difference [3][4][5], so foot position changes the balance of work only modestly.",
+  "The ankle bends foot-up (dorsiflexion) as the knees come back: about 32° on average at the bottom in the model study [2]. The plate pushes on the sole ahead of the ankle, so the calf muscles must work to keep the foot flat. In that study soleus, which crosses only the ankle, carried about twice body weight near the bottom, while gastrocnemius carried almost nothing [2]. Gastrocnemius starts above the knee, so bending the knee slackens it; its activity rises as the knee straightens near the top [1][7].",
+  "Tibialis posterior (the deep calf muscle whose tendon runs behind the inside ankle bone to the arch) and the plantar fascia (the band under the sole from heel to toes) are not drawn. No study found here measured either in the leg press. With the foot flat and the toes not bent up, the windlass that tightens the fascia in walking is not engaged; beyond that, anything said would be a guess."
+ ],
+ "structures": [
+  {
+   "id": "vasti",
+   "name": "Quadriceps, three vasti",
+   "latin": "Mm. vastus lateralis, medialis et intermedius",
+   "colour": "#c0504d",
+   "act": "quad"
+  },
+  {
+   "id": "rectus_femoris",
+   "name": "Rectus femoris",
+   "latin": "M. rectus femoris",
+   "colour": "#d0872a",
+   "act": "quad"
+  },
+  {
+   "id": "gluteus_max",
+   "name": "Gluteus maximus",
+   "latin": "M. gluteus maximus",
+   "colour": "#4f63c6",
+   "act": "glute"
+  },
+  {
+   "id": "hamstrings",
+   "name": "Hamstrings",
+   "latin": "Mm. semitendinosus, semimembranosus et biceps femoris",
+   "colour": "#4e9a5a",
+   "act": "ham"
+  },
+  {
+   "id": "gastrocnemius",
+   "name": "Gastrocnemius",
+   "latin": "M. gastrocnemius",
+   "colour": "#8a5fb0",
+   "act": "gastroc"
+  },
+  {
+   "id": "soleus",
+   "name": "Soleus",
+   "latin": "M. soleus",
+   "colour": "#3a9a9a",
+   "act": "soleus"
+  }
+ ],
+ "drawOrder": [
+  "soleus",
+  "gastrocnemius",
+  "hamstrings",
+  "gluteus_max",
+  "vasti",
+  "rectus_femoris"
+ ],
+ "variantLabel": "Foot position",
+ "variants": [
+  {
+   "id": "mid",
+   "label": "Mid",
+   "pose": {
+    "mode": "press",
+    "hip": [
+     26,
+     352
+    ],
+    "trunk": -78,
+    "sled": -30,
+    "plateTilt": 18,
+    "plate": [
+     251,
+     222
+    ],
+    "footAt": 0,
+    "frame": [
+     0,
+     34,
+     400,
+     388
+    ],
+    "plateSpan": [
+     -50,
+     128
+    ],
+    "props": [
+     "press-seat",
+     "plate",
+     "rail"
+    ],
+    "forceText": "plate push"
+   },
+   "gain": {},
+   "note": "Feet in the middle of the plate. Drawn: hip 51° to 94° bent, knee 10° to 100°, ankle 17° foot-down to 30° foot-up. Also serves the single-leg press; the picture is the same."
+  },
+  {
+   "id": "low",
+   "label": "Low",
+   "pose": {
+    "mode": "press",
+    "hip": [
+     26,
+     352
+    ],
+    "trunk": -78,
+    "sled": -30,
+    "plateTilt": 18,
+    "plate": [
+     251,
+     222
+    ],
+    "footAt": -30,
+    "frame": [
+     0,
+     34,
+     400,
+     388
+    ],
+    "plateSpan": [
+     -50,
+     128
+    ],
+    "props": [
+     "press-seat",
+     "plate",
+     "rail"
+    ],
+    "forceText": "plate push"
+   },
+   "gain": {
+    "vasti": 1.05,
+    "rectus_femoris": 1.1,
+    "gluteus_max": 0.85,
+    "gastrocnemius": 1.15
+   },
+   "note": "Feet low: more knee and ankle bend (ankle to 39° foot-up here), less hip bend. Quadriceps and gastrocnemius were more active, gluteus maximus less, in one study at heavy loads [6]. Also serves the single-leg press."
+  },
+  {
+   "id": "high",
+   "label": "High",
+   "pose": {
+    "mode": "press",
+    "hip": [
+     26,
+     352
+    ],
+    "trunk": -78,
+    "sled": -30,
+    "plateTilt": 18,
+    "plate": [
+     251,
+     222
+    ],
+    "footAt": 30,
+    "frame": [
+     0,
+     34,
+     400,
+     388
+    ],
+    "plateSpan": [
+     -50,
+     128
+    ],
+    "props": [
+     "press-seat",
+     "plate",
+     "rail"
+    ],
+    "forceText": "plate push"
+   },
+   "gain": {
+    "vasti": 0.95,
+    "rectus_femoris": 0.85,
+    "gluteus_max": 1.15,
+    "gastrocnemius": 0.8
+   },
+   "note": "Feet high: more hip bend (to 103° here), less ankle bend (21° foot-up). Gluteus maximus was more active, rectus femoris and gastrocnemius less, in one study at heavy loads [6]. Also serves the single-leg press."
+  }
+ ],
+ "tracks": {
+  "knee": [
+   [
+    0,
+    10
+   ],
+   [
+    40,
+    100
+   ],
+   [
+    48,
+    100
+   ],
+   [
+    88,
+    10
+   ],
+   [
+    100,
+    10
+   ]
+  ],
+  "force": [
+   [
+    0,
+    0.75
+   ],
+   [
+    38,
+    0.8
+   ],
+   [
+    44,
+    0.95
+   ],
+   [
+    54,
+    0.95
+   ],
+   [
+    88,
+    0.75
+   ],
+   [
+    100,
+    0.75
+   ]
+  ],
+  "cop": [
+   [
+    0,
+    0.45
+   ],
+   [
+    44,
+    0.42
+   ],
+   [
+    100,
+    0.45
+   ]
+  ]
+ },
+ "activity": {
+  "quad": [
+   [
+    0,
+    0.25
+   ],
+   [
+    20,
+    0.45
+   ],
+   [
+    40,
+    0.72
+   ],
+   [
+    48,
+    0.85
+   ],
+   [
+    56,
+    1
+   ],
+   [
+    72,
+    0.7
+   ],
+   [
+    88,
+    0.35
+   ],
+   [
+    100,
+    0.25
+   ]
+  ],
+  "glute": [
+   [
+    0,
+    0.12
+   ],
+   [
+    20,
+    0.3
+   ],
+   [
+    40,
+    0.5
+   ],
+   [
+    48,
+    0.6
+   ],
+   [
+    58,
+    0.7
+   ],
+   [
+    75,
+    0.4
+   ],
+   [
+    88,
+    0.2
+   ],
+   [
+    100,
+    0.12
+   ]
+  ],
+  "ham": [
+   [
+    0,
+    0.1
+   ],
+   [
+    40,
+    0.2
+   ],
+   [
+    56,
+    0.3
+   ],
+   [
+    88,
+    0.15
+   ],
+   [
+    100,
+    0.1
+   ]
+  ],
+  "gastroc": [
+   [
+    0,
+    0.45
+   ],
+   [
+    15,
+    0.3
+   ],
+   [
+    38,
+    0.08
+   ],
+   [
+    52,
+    0.08
+   ],
+   [
+    76,
+    0.3
+   ],
+   [
+    92,
+    0.5
+   ],
+   [
+    100,
+    0.45
+   ]
+  ],
+  "soleus": [
+   [
+    0,
+    0.3
+   ],
+   [
+    38,
+    0.55
+   ],
+   [
+    48,
+    0.7
+   ],
+   [
+    60,
+    0.65
+   ],
+   [
+    88,
+    0.35
+   ],
+   [
+    100,
+    0.3
+   ]
+  ]
+ },
+ "readouts": [
+  "hip",
+  "knee",
+  "ankle"
+ ],
+ "readoutLabels": {
+  "hip": "Hip",
+  "knee": "Knee"
+ },
+ "labels": [
+  {
+   "text": "Kneecap",
+   "anchor": "kneecap",
+   "dx": 20,
+   "dy": -30,
+   "align": "start"
+  },
+  {
+   "text": "Sitting bone",
+   "anchor": "sitting",
+   "dx": 40,
+   "dy": 20,
+   "align": "start"
+  }
+ ],
+ "phases": [
+  {
+   "from": 0,
+   "to": 40,
+   "name": "Lowering",
+   "short": "Lower",
+   "joints": "Knee 10° to 100° bent; hip about 51° to 94° bent; ankle from 17° foot-down to 30° foot-up (feet mid-plate).",
+   "active": "Quadriceps and gluteus maximus lengthen under load (eccentric), at lower activity than when pressing. Gastrocnemius slackens as the knee bends; soleus takes up the ankle's work.",
+   "cite": "Lower activity when lowering [1][3][5]. Gastrocnemius and soleus forces [2]. Knee range as in most studies [1]; drawn hip and ankle angles come from the drawing's geometry, not from a study."
+  },
+  {
+   "from": 40,
+   "to": 48,
+   "name": "Bottom",
+   "short": "",
+   "joints": "Knee about 100°, ankle about 30° foot-up, hip about 94° bent (study means: knee 109°, ankle 32°, hip 78°).",
+   "active": "The change from lowering to pressing. Most muscles reach their peak around here. Soleus carries about twice body weight, gastrocnemius almost nothing.",
+   "cite": "[2] nine adults on a flywheel leg press, peak angles and model forces. The drawn hip angle is larger than that study's mean; see limitations."
+  },
+  {
+   "from": 48,
+   "to": 88,
+   "name": "Pressing",
+   "short": "Press",
+   "joints": "Knee 100° back to 10°; hip and ankle straighten with it.",
+   "active": "Quadriceps highest early in the press, with the knee near 90°, then falling. Gluteus maximus works with them at the hip. Hamstrings low. Gastrocnemius rises as the knee straightens.",
+   "cite": "Quadriceps peak near 90° and gastrocnemius rising towards straight [1], from isometric and dynamic studies it reviews; pressing above lowering [1][3]; gastrocnemius strongest near the end of knee straightening [7]. Gluteus timing is uncertain; see limitations."
+  },
+  {
+   "from": 88,
+   "to": 100,
+   "name": "Top",
+   "short": "Top",
+   "joints": "Knee about 10° short of straight; ankle about 17° foot-down.",
+   "active": "Low quadriceps activity. Gastrocnemius at its most active of the cycle, as the knee is nearly straight.",
+   "cite": "[1] [7]. Stopping short of a locked knee is a common instruction, from memory."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Martín-Fuentes I, Oliva-Lozano JM, Muyor JM. Evaluation of the lower limb muscles' electromyographic activity during the leg press exercise and its variants: a systematic review. International Journal of Environmental Research and Public Health 2020;17(13):4626. Twelve studies; reviews Hahn 2011, Walker 2011, Peng 2013 and others.",
+   "url": "https://doi.org/10.3390/ijerph17134626",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Sjöberg M and others. Comparison of joint and muscle biomechanics in maximal flywheel squat and leg press. Frontiers in Sports and Active Living 2021;3:686335. Nine adults; motion capture and a musculoskeletal model. Peak leg press angles: ankle 32 ± 12° dorsiflexion, knee 109 ± 9°, hip 78 ± 12°. Muscle forces near the bottom: soleus 2.0 × body weight, gastrocnemius near zero. Full text read.",
+   "url": "https://doi.org/10.3389/fspor.2021.686335",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Escamilla RF and others. Effects of technique variations on knee biomechanics during the squat and leg press. Medicine and Science in Sports and Exercise 2001;33(9):1552-1566. Ten experienced male lifters; high and low foot placement, wide and narrow stance. Abstract read.",
+   "url": "https://doi.org/10.1097/00005768-200109000-00020",
+   "checked": true
+  },
+  {
+   "n": 4,
+   "text": "Martín-Fuentes I, Oliva-Lozano JM, Muyor JM. Muscle activation and kinematic analysis during the inclined leg press exercise in young females. International Journal of Environmental Research and Public Health 2020;17(22):8698. Abstract read.",
+   "url": "https://doi.org/10.3390/ijerph17228698",
+   "checked": true
+  },
+  {
+   "n": 5,
+   "text": "Martín-Fuentes I, Oliva-Lozano JM, Muyor JM. Influence of feet position and execution velocity on muscle activation and kinematic parameters during the inclined leg press exercise. Sports Health 2022;14(3):317-327. Abstract read.",
+   "url": "https://doi.org/10.1177/19417381211016357",
+   "checked": true
+  },
+  {
+   "n": 6,
+   "text": "Da Silva EM and others. Analysis of muscle activation during different leg press exercises at submaximum effort levels. Journal of Strength and Conditioning Research 2008;22(4):1059-1065. Fourteen women; 45° leg press, feet high and feet low, at 40% and 80% of one-repetition maximum. Abstract read.",
+   "url": "https://doi.org/10.1519/JSC.0b013e3181739445",
+   "checked": true
+  },
+  {
+   "n": 7,
+   "text": "Tassi N and others. Electromyographic behaviour of the gastrocnemius muscle during knee extension and flexion performed on the leg press. Electromyography and Clinical Neurophysiology 1999;39(6):367-377. Ten men, horizontal leg press. Abstract read.",
+   "url": "",
+   "checked": true
+  },
+  {
+   "n": 8,
+   "text": "Attachments and actions of the muscles drawn: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System). From memory.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "Activity bars are relative (low, moderate, high), shaped from the studies listed. They are not measurements, and the variant differences are shown at their direction only, not their size.",
+  "The joint angles are worked out from a drawn machine: seat back reclined, plate square to the rail with a slight tilt. Real machines differ, and the hip angle depends most on the seat back. The drawn hip bends to 94°, more than the 78° average in the one study that measured it [2].",
+  "Studies disagree on when gluteus maximus is most active: one found it rising as the knee straightens, another found most muscles peaking around the bottom [1][2]. The bar follows the second.",
+  "The arrow shows the plate pushing on the sole a little ahead of the ankle, as a plantar-flexing effort at the ankle implies [2]. Its exact position and size are illustrative, not measured.",
+  "Tibialis posterior and the plantar fascia are left out because no leg press study of either was found. Their role here is unknown, not shown to be small.",
+  "Gluteus maximus lies on the outer side of the hip. From the inside it would be hidden by the pelvis, so it is drawn as if seen through.",
+  "The hip joint is drawn as fixed to the seat; in reality the pelvis tilts backwards at the bottom of a deep press, which this side view does not show.",
+  "Bones are simplified. The kneecap slides round the end of the thigh bone by a fixed rule, and the foot is drawn as rigid blocks."
+ ],
+ "swole": {
+  "Q01": "mid",
+  "Q02": "mid",
+  "Q08": "low",
+  "P02": "high"
+ },
+ "checked": false
+}

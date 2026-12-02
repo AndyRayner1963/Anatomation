@@ -283,26 +283,42 @@
    "thumbAt": 0
   },
   {
-   "id": null,
-   "state": "planned",
-   "title": "Leg Press: Ankle and Foot Pressure",
+   "id": "leg-press",
+   "state": "live",
+   "title": "Leg Press",
    "categories": [
-    "Foot and Ankle",
-    "Legs"
+    "Legs",
+    "Foot and Ankle"
    ],
    "exercises": [
-    "Leg press"
+    "Leg press",
+    "Single-leg press"
    ],
    "muscles": [
-    "Quadriceps",
+    "Quadriceps, three vasti",
+    "Rectus femoris",
     "Gluteus maximus",
+    "Hamstrings",
+    "Gastrocnemius",
     "Soleus"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
+   "latin": [
+    "Mm. vastus lateralis, medialis et intermedius",
+    "M. rectus femoris",
+    "M. gluteus maximus",
+    "Mm. semitendinosus, semimembranosus et biceps femoris",
+    "M. gastrocnemius",
+    "M. soleus"
+   ],
+   "rig": "leg-side",
+   "file": "content/leg-press.json",
+   "swole": [
+    "P02",
+    "Q01",
+    "Q02",
+    "Q08"
+   ],
+   "thumbAt": 44
   },
   {
    "id": null,
