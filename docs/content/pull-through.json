@@ -1,0 +1,343 @@
+{
+ "id": "pull-through",
+ "title": "Cable Pull-Through",
+ "subtitle": "The hamstrings stay long at the hip while the knee stays nearly straight",
+ "categories": [
+  "Legs"
+ ],
+ "exercises": [
+  "Cable pull-through"
+ ],
+ "rig": "leg-side",
+ "view": "Left leg, inner side",
+ "loopSeconds": 5,
+ "thumbAt": 45,
+ "brief": "Standing with your back to a low pulley, you hinge at the hips, then drive them forward against the cable. Gluteus maximus and the hamstrings straighten the hip; the hamstrings stay stretched across it.",
+ "summary": [
+  "In the cable pull-through you stand facing away from a low pulley, feet planted, with a rope or handle held in both hands between the thighs. The hips travel back and the trunk leans forward (a hip hinge: the movement comes from the hip, not the knee) while the cable draws the hands back between the legs. Then the hips are driven forward until you stand upright against the pull. The knees bend only a little. In the drawing the hips move back about 10 cm, the trunk leans to 62° from upright and the knee bends from 6° to 28°. The arms hang straight from the shoulders, so the hands sit just below the groin when you stand and between the thighs, about 10 cm above the knees, at the bottom. These are drawn choices for a typical set-up, not measured values.",
+  "Gluteus maximus, the large buttock muscle, straightens the hip (hip extension). The hamstrings run from the sitting bone (ischial tuberosity) across the back of the hip and the knee. They also straighten the hip, and because the knee stays nearly straight here they are stretched across the hip: in the drawing they are about 22% longer than standing at the bottom. That is the opposite of the hip thrust, where the bent knee keeps them short. Adductor magnus, the largest of the inner-thigh muscles, runs from the sitting bone and the lower pubic bone to the back of the thigh bone and to a bump just above the inside of the knee (the adductor tubercle); its back part helps to straighten a bent hip.",
+  "Measured work in the pull-through itself is thin. The one study read compared three hinge exercises at 50% of an estimated one-repetition maximum: the Romanian deadlift (a barbell lowered along the thighs with the knees slightly bent), the reverse hyperextension and the cable pull-through. Compared with the Romanian deadlift, the pull-through gave lower activity in the outer hamstring (biceps femoris, 13.1 percentage points lower) and in the inner hamstring (semitendinosus, 6.8 lower), and also in two back muscles, longissimus and multifidus (11.0 and 14.1 lower) [1]. Only the abstract was read. Gluteus maximus is not listed among the differences, so it was not shown to differ from the Romanian deadlift. The abstract gives no figure for gluteus maximus in the pull-through, no number of people and no description of how the pull-through was done [1].",
+  "No source read measured adductor magnus in the pull-through. A review of gluteus maximus exercises did not list the Romanian deadlift or any cable hinge exercise; it gave about 41% of a maximal contraction for the stiff-leg deadlift (one study) and about 61% for deadlifts as a group [2]. Those are related exercises, not the pull-through, and are given only to show the scale of such work.",
+  "What follows is mechanics worked out from the drawing, not a measurement. The cable's turning effort at the hip is its pull multiplied by the distance from the hip joint to the line of the cable (the cable lever in the readout). In the drawing the pulley stands 54 cm behind the heels and 4 cm off the floor, the shoulder joint is 50 cm up the trunk from the hip joint, and each arm is 62 cm from shoulder to grip. The cable draws the hands back until they meet a limit between the thighs, set at the thigh's long axis. As drawn, the cable lever is about 8 cm standing and about 30 cm at the bottom.",
+  "Those figures depend on drawing choices, so each choice was varied, all together, across a plausible range: the pulley 30 to 120 cm behind the heels and 0 to 45 cm off the floor, the arm 58 to 68 cm long, the shoulder 46 to 54 cm above the hip, the limit on the hands 8 cm either side of the thigh's axis, the lean at the bottom 45° to 80°, and the shoulder 4 cm either side of the trunk's line. Set-ups in which the cable would have to pass through the body rather than between the legs below the crotch were left out. In every one that remained, the cable lever was larger at the bottom than standing: at least 1.1 times as large, and typically about 2.7 times. With the crotch taken as shallower, two more set-ups count, and in those the pattern reversed; both had the pulley far back and high, the hands held well back and a shallow lean, and the cable passing within about 5 cm of the hip joint at both ends, so that it did little at the hip either way. So, with a steady pull, the cable's turning effort at the hip is greatest at or near the bottom of the hinge in nearly every set-up. How much greater cannot be told from the drawing: the cable lever ranged from about 2 to 24 cm standing and from about 11 to 70 cm at the bottom, depending mostly on where the hands are held and how far you lean.",
+  "The cable is not the only load. The weight of the trunk, head and arms also turns the trunk forward about the hip, and its distance from the hip grows as the lean grows, so it too is largest at the bottom. That follows from the lean alone, whatever the cable does. The study read does not say whether the cable's direction explains its lower back-muscle activity [1]."
+ ],
+ "structures": [
+  {
+   "id": "gluteus_max",
+   "name": "Gluteus maximus",
+   "latin": "M. gluteus maximus",
+   "colour": "#4f63c6",
+   "act": "glute"
+  },
+  {
+   "id": "hamstrings",
+   "name": "Hamstrings",
+   "latin": "Mm. semitendinosus, semimembranosus et biceps femoris",
+   "colour": "#4e9a5a",
+   "act": "ham"
+  },
+  {
+   "id": "adductor_magnus",
+   "name": "Adductor magnus",
+   "latin": "M. adductor magnus",
+   "colour": "#8a5fb0",
+   "act": "add"
+  }
+ ],
+ "drawOrder": [
+  "hamstrings",
+  "adductor_magnus",
+  "gluteus_max"
+ ],
+ "variantLabel": "Version",
+ "variants": [
+  {
+   "id": "standard",
+   "label": "Standard",
+   "pose": {
+    "mode": "fixed-foot",
+    "foot": [
+     215,
+     375
+    ],
+    "footAngle": 0,
+    "hip": [
+     221,
+     65
+    ],
+    "hipDir": 164,
+    "props": [
+     "floor",
+     "cable"
+    ],
+    "cableAnchor": [
+     20,
+     362
+    ],
+    "arm": {
+     "shoulder": 180,
+     "len": 223,
+     "handMin": 0
+    },
+    "trunkLen": 200,
+    "forceText": "floor push",
+    "forceAlign": "middle",
+    "frame": [
+     -15,
+     -185,
+     555,
+     575
+    ]
+   },
+   "gain": {},
+   "note": "Drawn: hip from about 6° to 84° bent as the hips move back about 10 cm and the trunk leans to 62° from upright; knee 6° to 28° bent; feet flat; pulley 54 cm behind the heels. Lean, knee bend and pulley place are drawn choices, not measured."
+  }
+ ],
+ "tracks": {
+  "knee": [
+   [
+    0,
+    6
+   ],
+   [
+    45,
+    28
+   ],
+   [
+    55,
+    28
+   ],
+   [
+    100,
+    6
+   ]
+  ],
+  "trunk": [
+   [
+    0,
+    3
+   ],
+   [
+    45,
+    62
+   ],
+   [
+    55,
+    62
+   ],
+   [
+    100,
+    3
+   ]
+  ],
+  "force": [
+   [
+    0,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "cop": [
+   [
+    0,
+    0.45
+   ],
+   [
+    45,
+    0.3
+   ],
+   [
+    55,
+    0.3
+   ],
+   [
+    100,
+    0.45
+   ]
+  ]
+ },
+ "activity": {
+  "glute": [
+   [
+    0,
+    0.15
+   ],
+   [
+    20,
+    0.4
+   ],
+   [
+    35,
+    0.7
+   ],
+   [
+    45,
+    0.85
+   ],
+   [
+    55,
+    0.85
+   ],
+   [
+    65,
+    0.7
+   ],
+   [
+    80,
+    0.4
+   ],
+   [
+    100,
+    0.15
+   ]
+  ],
+  "ham": [
+   [
+    0,
+    0.15
+   ],
+   [
+    20,
+    0.4
+   ],
+   [
+    35,
+    0.68
+   ],
+   [
+    45,
+    0.82
+   ],
+   [
+    55,
+    0.82
+   ],
+   [
+    65,
+    0.68
+   ],
+   [
+    80,
+    0.4
+   ],
+   [
+    100,
+    0.15
+   ]
+  ],
+  "add": [
+   [
+    0,
+    0.1
+   ],
+   [
+    20,
+    0.25
+   ],
+   [
+    35,
+    0.45
+   ],
+   [
+    45,
+    0.55
+   ],
+   [
+    55,
+    0.55
+   ],
+   [
+    65,
+    0.45
+   ],
+   [
+    80,
+    0.25
+   ],
+   [
+    100,
+    0.1
+   ]
+  ]
+ },
+ "readouts": [
+  "hip",
+  "trunk",
+  "hams",
+  "lever"
+ ],
+ "readoutLabels": {
+  "hip": "Hip",
+  "trunk": "Trunk",
+  "hams": "Hamstrings",
+  "lever": "Cable lever"
+ },
+ "phases": [
+  {
+   "from": 0,
+   "to": 45,
+   "name": "Hinging back",
+   "short": "Back",
+   "joints": "Hip bends from about 6° to about 84° as the hips travel back about 10 cm and the trunk leans forward to 62° from upright; knee about 6° to 28° bent; ankle changes little; the cable draws the straight arms back, and the hands move from just below the groin to between the lower thighs.",
+   "active": "Gluteus maximus and the hamstrings lengthen under load (eccentric work) to control the hinge. The hamstrings are stretched across the hip while the knee stays nearly straight. Adductor magnus lengthens at the hip as well. The load on the hip rises as you lean: the trunk's weight acts further from the hip, and in nearly every set-up tested so does the cable.",
+   "cite": "Hamstring and back-muscle differences from the Romanian deadlift: abstract of [1]; no figure for gluteus maximus or adductor magnus in the pull-through. Rising cable lever: worked out from the drawing and tested across the range of set-ups in the fuller description, not measured. Trunk weight acting further from the hip as the lean grows: mechanics. The bar shapes, the angles and the lengthening muscles are from the drawing and standard anatomy [3], not a study."
+  },
+  {
+   "from": 45,
+   "to": 55,
+   "name": "Turn",
+   "short": "Turn",
+   "joints": "Hip most bent, about 84°; trunk at 62° forward; knee about 28° bent; hamstrings about 22% longer than standing; cable lever about 30 cm as drawn.",
+   "active": "The hip's straightening muscles hold the bottom, where the trunk's weight and, in nearly every set-up tested, the cable turn the trunk forward hardest, then start to shorten. Hamstrings are at their longest here.",
+   "cite": "Cable lever about 30 cm: from the drawing, with a steady pull assumed; its size depends on the set-up (about 11 to 70 cm across the range tested), and only its rise from standing held across that range. Hamstring length: the rig's model of origin and insertion, not measured. No source read measured this point."
+  },
+  {
+   "from": 55,
+   "to": 100,
+   "name": "Driving Forward",
+   "short": "Up",
+   "joints": "Hip straightens from about 84° bent to about 6°; the hips travel forward and the trunk rises to upright; knee returns from 28° to 6° bent; the hands come forward to just below the groin.",
+   "active": "Gluteus maximus and the hamstrings shorten under load (concentric work) to straighten the hip, with help from adductor magnus. The load is highest at the bottom and falls as you rise, because the trunk's weight and the cable both act closer to the hip.",
+   "cite": "Hip extension by gluteus maximus and the hamstrings: standard anatomy [3]; adductor magnus as a hip extensor from memory [3]. Fall of load as you rise: the trunk's weight from mechanics; the cable from the drawing, tested across the range of set-ups. No source read gave activity through the movement; the bar shapes follow the load, not a measurement."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Dicus JR, Ellestad SH, Sheaffer JE, Weber CA, Novak NC, Holmstrup ME. A comparison of muscle recruitment across three straight-legged, hinge-pattern resistance training exercises. International Journal of Exercise Science 2023;16(4):12-22. Romanian deadlift, reverse hyperextension and cable pull-through, five repetitions at 50% of estimated 1RM, surface EMG as %MVIC of longissimus, multifidus, gluteus maximus, semitendinosus and biceps femoris. Romanian deadlift to pull-through: significant decreases of 11.0% (longissimus), 14.1% (multifidus), 13.1% (biceps femoris) and 6.8% (semitendinosus); gluteus maximus not listed. Abstract read through a page-fetch tool, and the same abstract again on a second page; sample size and technique are not in the abstract.",
+   "url": "https://digitalcommons.wku.edu/ijes/vol16/iss4/1",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Krause Neto W, Soares EG, Vieira TL, Aguiar R, Chola TA, Sampaio VDL, Gama EF. Gluteus maximus activation during common strength and hypertrophy exercises: a systematic review. Journal of Sports Science and Medicine 2020;19(1):195-203. Stiff-leg deadlift 40.5 +/- 18.8% MVIC (one study); deadlifts as a group 61.02 +/- 28.14% (the table says four studies, the text three). No value for the Romanian deadlift or a cable hinge exercise. Full-text page read through a page-fetch tool, which returns a summary of the page (all but the last 5,600 characters).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7039033",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Attachments and actions of the muscles drawn, including adductor magnus as a hip extensor and the hamstrings as hip extensors and knee benders: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System). Shoulder joint about 48 to 52 cm up the trunk from the hip joint and arm about 60 to 65 cm from shoulder to grip in an adult. From memory; not opened in this session.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "No study read measured activity through the pull-through. The one pull-through study read gave only differences from the Romanian deadlift, as an abstract [1]. The activity bars are relative (low, moderate, high) and are not measured traces. Their shape follows the load on the hip: the trunk's weight acting further from the hip as the lean grows, the cable lever (whose rise held across the set-ups tested) and the hamstrings' length in the readout. The lower level of adductor magnus is from memory.",
+  "The hinge is a drawn set-up: trunk 62° from upright and knee 28° bent at the bottom, hips back about 10 cm, pulley 54 cm behind the heels and 4 cm off the floor. These are chosen, not taken from a study; real technique differs between people. The trunk is drawn at full length to the shoulders; the neck and head are not drawn.",
+  "The arm is one straight limb, elbow locked, standing for both arms. Its shoulder joint is 50 cm up the trunk from the hip joint and the arm is 62 cm long, from memory of typical adult sizes. The arm points from the shoulder towards the pulley, except that the hand may not go further back than the thigh's long axis; it is then held on that line. The shoulder is assumed to hold the hands there itself, with no push from the thighs.",
+  "The cable, handle and arm are at the body's midline, nearer to you than the left leg, so they are drawn in front of it. The arm is drawn as a faint outline so that the muscles under it can still be read. The other leg is not drawn. The floor push is not drawn.",
+  "The cable lever comes from the drawn hip joint and the drawn cable line, with a steady cable pull (no allowance for speeding up, slowing down or friction in the pulley). Its size depends strongly on the set-up: about 2 to 24 cm standing and 11 to 70 cm at the bottom across the range tested. Only its rise from standing to the bottom held across that range. That test left out set-ups where the cable would pass above a point 10 cm below the hip joint (taken as the crotch, from memory); with that point 5.6 cm below the hip joint, two marginal set-ups reversed. The knee bend and the hips' travel were not varied, and nor was the kind of rule for the hands: bent elbows, or hands held somewhere else by choice, were not tested.",
+  "The hamstring length in the readout comes from the rig's model of origin and insertion, not from a measurement.",
+  "Adductor magnus was not measured in any source read; its bar is from memory of its action as a hip extensor. Gluteus maximus was not measured in the pull-through itself.",
+  "Gluteus maximus lies on the outer side of the hip. From the inside it would be hidden by the pelvis, so it is drawn as if seen through. Adductor magnus is drawn as one narrow band; it is really a broad sheet.",
+  "Bones are simplified. The kneecap slides round the end of the thigh bone by a fixed rule, and the foot is drawn as rigid blocks."
+ ],
+ "swole": {
+  "P10": "standard"
+ },
+ "checked": false
+}

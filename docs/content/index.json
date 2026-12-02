@@ -563,8 +563,8 @@
    "thumbAt": 40
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "pull-through",
+   "state": "live",
    "title": "Cable Pull-Through",
    "categories": [
     "Legs"
@@ -574,13 +574,20 @@
    ],
    "muscles": [
     "Gluteus maximus",
-    "Hamstrings"
+    "Hamstrings",
+    "Adductor magnus"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
+   "latin": [
+    "M. gluteus maximus",
+    "Mm. semitendinosus, semimembranosus et biceps femoris",
+    "M. adductor magnus"
+   ],
+   "rig": "leg-side",
+   "file": "content/pull-through.json",
+   "swole": [
+    "P10"
+   ],
+   "thumbAt": 45
   },
   {
    "id": "sumo-squat",

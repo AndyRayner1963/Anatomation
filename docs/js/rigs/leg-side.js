@@ -65,22 +65,41 @@
            floorAngle       slope of the surface under the toes for "ball" (default 0).
         rearBench [a,b]   "rear-bench": the bench under other.foot runs from x+a to x+b (default [-55,30]); floor at foot.
         benchLen          "bench": length of the bench top back from the pivot (default 170).
-        cableAnchor [x,y] "cable": the low pulley.  handleAt [x,y]  the handle in the pelvis frame (default [30,40]).
-        shoulderAt [x,y]  "cable": the shoulder in the pelvis frame (default [0,-(trunkLen-30)]); one pale straight arm
-                          is drawn from it to the handle.
+        cableAnchor [x,y] "cable": the low pulley.
+        arm {..}          "cable": an arm that hangs from the shoulder and places the hand (use this; it replaces handleAt).
+                          A straight arm of fixed length runs from a shoulder point on the trunk to the grip. The hand lies
+                          on the circle the arm describes about the shoulder: the arm points from the shoulder straight at
+                          the pulley, unless that would put the hand further back than a limit line running along the
+                          thigh at handMin in front of the thigh's long axis (thigh frame, the line between the thighs);
+                          then the hand sits where the circle meets that line, at the crossing further down the thigh.
+                          No other limit is applied (the cable only ever pulls the hand back). Pure in t, no jumps.
+           shoulder         distance up the trunk from the hip joint to the shoulder joint, px (default 180 = 50 cm;
+                            the shoulder joint is roughly 48 to 52 cm above the hip joint in an adult: from memory).
+           shoulderFw       shoulder forward (+) or back (-) of the trunk's line through the hip, px (default 0).
+           len              shoulder joint to grip, px (default 223 = 62 cm; about 60 to 65 cm in an adult: from memory).
+           handMin          the limit line's distance in front of the thigh's long axis, px (default 0).
+                          The arm, cable and handle are drawn IN FRONT of the leg (they are at the body's midline, nearer
+                          the viewer than the left leg): the arm as a faint outline (fill 30% opacity) with a ring at the
+                          shoulder joint; the cable as a thin line from the grip to the pulley; the handle short.
+                          Without "arm" the old rule applies: handleAt [x,y] the handle in the pelvis frame (default
+                          [30,40]); shoulderAt [x,y] the shoulder in the pelvis frame (default [0,-(trunkLen-30)]); one pale
+                          straight arm from shoulder to handle, all drawn BEHIND the leg. No live family uses it.
      Every mode:
         props [..]        props to draw, from: "press-seat", "plate", "rail" (under the plate's sled, or behind the
                           back pad along the hip's line in "fixed-foot"), "seat", "back-pad", "foot-plate",
                           "floor", "step", "box", "block", "shin-pad", "ankle-pad", "thigh-pad",
                           "bench" (bridge: top edge at the pivot), "bar" (end on, with a pad, in the hip crease),
-                          "rear-bench" (under the other foot), "cable" (handle to pulley, with an arm).
+                          "rear-bench" (under the other foot), "cable" (pulley, cable and handle, with an arm: see "arm").
         seatDrop, seatLen   "seat": seat top this far below the hip (default 27) and length forwards (default 110).
         stepH             "step": height of the step (px, default 90).  The floor is drawn at its foot.
         padAt             "shin-pad"/"ankle-pad": distance down the shin from the knee (default 112);
         thighPadAt        "thigh-pad": distance down the thigh from the hip (default 118).
-        trunkLen          length of the trunk outline above the hip (default 240; it may run out of the frame).
+        trunkLen          length of the trunk outline above the hip (default 240 = 67 cm; it may run out of the frame).
+                          200 (56 cm) ends the outline just above a shoulder joint at 50 cm. No head is drawn except in "bridge".
         frame [x,y,w,h]   read from the FIRST variant only: the view box (default [0,0,400,440]). Use it to crop
-                          empty space so the page fits a phone; keep w 400 and h at most 440.
+                          empty space so the page fits a phone; normally w 400 and h at most 440. A figure that does not
+                          fit (the pull-through with its full trunk) may use a larger frame, keeping h/w near 1: the stage
+                          scales to the phone, so a larger frame only draws the figure smaller.
         forceText         label beside the contact-force arrow (default "push of the plate").
         forceAlign        "start" (default: label to the right of the arrow's tail), "end" or "middle" (label beyond the tail).
 
@@ -93,6 +112,10 @@
         gastroc, soleus, rectus (rectus femoris), hams (hamstrings): length of that muscle-tendon unit as % of its
         length standing upright; trunk (lean from upright: "32° forward", "upright", "10° back"). A straightened hip
         past 0 reads "5° extended".
+        lever ("cable" only): the cable's leverage at the hip, the distance in cm from the drawn hip joint to the drawn
+        cable line (grip to pulley): "12 cm, bends hip" when the pull tends to tip the trunk forward (resisted by the
+        hip's straightening muscles), "3 cm, straightens hip" when the line passes on the other side of the hip joint,
+        "through the hip" under 0.5 cm, "none" without a cable.
         The player has a label for "ankle" only: give readoutLabels for the others.
 
    STRUCTURE IDS (colours are fixed for every family on this rig):
@@ -235,10 +258,11 @@ function legRig(svg,A,opt){
 
   /* ---------- layers ---------- */
   var poses=A.variants.map(function(v){return v.pose;}),PR={};poses.forEach(function(p){(p.props||[]).forEach(function(n){PR[n]=1;});});
-  var anyOther=poses.some(function(p){return !!p.other;}),anyBridge=poses.some(function(p){return p.mode==='bridge';}),anyArm=!!PR['cable'];
+  var anyOther=poses.some(function(p){return !!p.other;}),anyBridge=poses.some(function(p){return p.mode==='bridge';}),anyArm=!!PR['cable'],
+      anyReach=poses.some(function(p){return !!p.arm&&(p.props||[]).indexOf('cable')>=0;});
   /* every new layer is created only when a variant uses it, so families without these features draw exactly as before */
   var gProp=s('g',{},svg),gOth=anyOther?s('g',{opacity:0.5},svg):null,gFO=s('g',{},svg),gFF=s('g',{},svg),gArm=anyArm?s('g',{},svg):null,gPad=s('g',{},svg),gBO=s('g',{stroke:'#98958e',fill:'#98958e','stroke-linecap':'round'},svg),gBF=s('g',{stroke:'#e6e4df',fill:'#e6e4df','stroke-linecap':'round'},svg),
-      gFoot=s('g',{},svg),gMus=s('g',{},svg),gPat=s('g',{},svg),gBar=PR['bar']?s('g',{},svg):null,gX=s('g',{},svg),gOver=s('g',{},svg),gLab=s('g',{},svg);
+      gFoot=s('g',{},svg),gMus=s('g',{},svg),gPat=s('g',{},svg),gBar=PR['bar']?s('g',{},svg):null,gFront=anyReach?s('g',{},svg):null,gX=s('g',{},svg),gOver=s('g',{},svg),gLab=s('g',{},svg);
   var DK='#3c4045',MD='#62676d',LG='#b9b6b0';
   function prop(tag,attrs,parent){return s(tag,attrs,parent||gProp);}
   var props={};
@@ -260,6 +284,24 @@ function legRig(svg,A,opt){
   /* the arm for the cable: one pale straight limb from a shoulder point on the trunk to the handle, with a hand */
   var arm=anyArm?[s('path',{stroke:'#b9b6b0','stroke-width':17.6,fill:'none','stroke-linecap':'round'},gArm),s('path',{stroke:'#f6f5f2','stroke-width':15,fill:'none','stroke-linecap':'round'},gArm)]:null;
   var handle=anyArm?s('path',{stroke:DK,'stroke-width':4,fill:'none','stroke-linecap':'round'},gArm):null;
+
+  /* the arm hanging from the shoulder (pose.arm): drawn in front of the leg, because the hands and cable are at the
+     body's midline, nearer the viewer than the left leg. Outline over a faint fill, so the muscles under it can be read. */
+  var reach=anyReach?{arm:s('path',{fill:'#f6f5f2','fill-opacity':0.3,stroke:'#8d8a84','stroke-width':1.1,'stroke-linejoin':'round'},gFront),
+    sh:s('circle',{r:6,fill:'none',stroke:'#8d8a84','stroke-width':1.1},gFront),
+    cable:s('path',{stroke:DK,'stroke-width':1.3,fill:'none'},gFront),
+    handle:s('path',{stroke:DK,'stroke-width':3.4,fill:'none','stroke-linecap':'round'},gFront)}:null;
+  /* where the hand is: on the circle the straight arm describes about the shoulder, aimed at the pulley, but not further
+     back than the line handMin in front of the thigh's long axis (thigh frame). Returns [hand, shoulder, held]. */
+  function handOf(P,g,TL){
+    var a=P.arm,S=g.Pv(a.shoulderFw||0,-(a.shoulder||180)),La=a.len||223,C=P.cableAnchor,u=unit([C[0]-S[0],C[1]-S[1]]),Hd=add(S,u,La),nm=a.handMin!=null?a.handMin:0;
+    var n=(Hd[0]-g.o.H[0])*g.tn[0]+(Hd[1]-g.o.H[1])*g.tn[1];if(n>=nm)return [Hd,S,false];
+    /* otherwise the hand sits where the arm's circle meets the limit line (through T(0,nm), along the thigh): the crossing
+       further down the thigh, so the hand is never placed up inside the trunk */
+    var L0=g.T(0,nm),sR=lineRootXY(L0,g.ta,S,La);return [add(L0,g.ta,sR[1]),S,true];}
+  function lineRootXY(P,u,C,D){var w=[P[0]-C[0],P[1]-C[1]],b=w[0]*u[0]+w[1]*u[1],c=w[0]*w[0]+w[1]*w[1]-D*D,q=Math.sqrt(Math.max(0,b*b-c));return [-b-q,-b+q];}
+  function armPath(S,Hd){var u=unit([Hd[0]-S[0],Hd[1]-S[1]]),n=[-u[1],u[0]],L=Math.hypot(Hd[0]-S[0],Hd[1]-S[1]),E=add(S,u,L*0.5),W=add(S,u,L-12);
+    return closedSpline([add(S,n,15),add(S,u,-13),add(S,n,-15),add(E,n,-11),add(W,n,-8),add(add(Hd,u,9),n,-5),add(Hd,u,13),add(add(Hd,u,9),n,5),add(W,n,8),add(E,n,11)]);}
 
   /* flesh: every outline first, then every fill, so the pieces merge */
   function fl(w){return [s('path',{stroke:'#d2cfc8','stroke-width':w+2.6,fill:'none','stroke-linecap':'round'},gFO),s('path',{stroke:'#f6f5f2','stroke-width':w,fill:'none','stroke-linecap':'round'},gFF)];}
@@ -374,8 +416,14 @@ function legRig(svg,A,opt){
     if(props.bench){show(props.bench,on.bench);if(on.bench){var pv6=P.pivot,bfy=P.foot[1],bw=P.benchLen||170;floorY=bfy;props.bench.setAttribute('d',
       'M'+[[pv6[0]-bw,pv6[1]+1],[pv6[0]+2,pv6[1]+1],[pv6[0]+6,pv6[1]+7],[pv6[0]+6,pv6[1]+22],[pv6[0]-8,pv6[1]+22],[pv6[0]-8,bfy],[pv6[0]-20,bfy],[pv6[0]-20,pv6[1]+22],[pv6[0]-bw,pv6[1]+22]].map(f1).join('L')+'Z');}}
     if(props.bar){show(props.bar,on.bar);show(props.barPad,on.bar);if(on.bar){var ba=P.barAt||[46,10],bp=g.Pv(ba[0],ba[1]);at([props.bar,props.barPad],bp);}}
-    if(props.cable){show(props.cable,on.cable);show(props.pulley,on.cable);show(gArm,on.cable);if(on.cable){var ha=P.handleAt||[30,40],hp=g.Pv(ha[0],ha[1]),sa0=P.shoulderAt||[0,-(TL-30)],sp0=g.Pv(sa0[0],sa0[1]),ca=P.cableAnchor;
-      props.cable.setAttribute('d','M'+f1(hp)+'L'+f1(ca));at([props.pulley,props.pulley],ca);line(arm,sp0,hp);var hn=unit([ca[0]-hp[0],ca[1]-hp[1]]),hq=[-hn[1],hn[0]];handle.setAttribute('d','M'+f1(add(hp,hq,-7))+'L'+f1(add(hp,hq,7)));}}
+    var lever=null;
+    if(reach){var rOn=!!(on.cable&&P.arm);show(gFront,rOn);if(rOn){var hs=handOf(P,g,TL),hd2=hs[0],ca2=P.cableAnchor;
+      reach.arm.setAttribute('d',armPath(hs[1],hd2));reach.sh.setAttribute('cx',hs[1][0].toFixed(1));reach.sh.setAttribute('cy',hs[1][1].toFixed(1));
+      reach.cable.setAttribute('d','M'+f1(hd2)+'L'+f1(ca2));var hn2=unit([ca2[0]-hd2[0],ca2[1]-hd2[1]]),hq2=[-hn2[1],hn2[0]];
+      reach.handle.setAttribute('d','M'+f1(add(hd2,hq2,-5))+'L'+f1(add(hd2,hq2,5)));lever=[hd2,ca2];}}
+    if(props.cable&&P.arm){show(props.cable,0);show(gArm,0);show(props.pulley,on.cable);if(on.cable)at([props.pulley,props.pulley],P.cableAnchor);}
+    else if(props.cable){show(props.cable,on.cable);show(props.pulley,on.cable);show(gArm,on.cable);if(on.cable){var ha=P.handleAt||[30,40],hp=g.Pv(ha[0],ha[1]),sa0=P.shoulderAt||[0,-(TL-30)],sp0=g.Pv(sa0[0],sa0[1]),ca=P.cableAnchor;
+      props.cable.setAttribute('d','M'+f1(hp)+'L'+f1(ca));at([props.pulley,props.pulley],ca);line(arm,sp0,hp);var hn=unit([ca[0]-hp[0],ca[1]-hp[1]]),hq=[-hn[1],hn[0]];handle.setAttribute('d','M'+f1(add(hp,hq,-7))+'L'+f1(add(hp,hq,7)));lever=[hp,ca];}}
     if(props.fplate){show(props.fplate,on['foot-plate']);if(on['foot-plate']){var c2=g.F(R.HC[0],R.HC[1]);props.fplate.setAttribute('d',rect(c2,e1,e2,-40,120,1,11));}}
     if(props.block){show(props.block,on.block);if(on.block){var bf=dir(P.footAngle||0),bn=dir((P.footAngle||0)+90);props.block.setAttribute('d',rect(P.ball,bf,bn,-4,80,1,34));}}
     if(props['shin-pad']){show(props['shin-pad'],on['shin-pad']);at([props['shin-pad'],props['shin-pad']],g.S(P.padAt||112,19.5));}
@@ -400,6 +448,11 @@ function legRig(svg,A,opt){
     out.read.soleus=Math.round(plen(DEF.soleus.P(g))/PL0.soleus*100)+'% of standing length';
     out.read.rectus=Math.round(plen(DEF.rectus_femoris.P(g))/PL0.rectus_femoris*100)+'% of standing length';
     out.read.hams=Math.round(plen(DEF.hamstrings.P(g))/PL0.hamstrings*100)+'% of standing length';
+    /* the cable's lever at the hip: distance from the drawn hip joint to the drawn cable line; positive when the pull
+       tends to bend the hip (tip the trunk forward), so the hip's straightening muscles resist it */
+    if(lever){var lv=unit([lever[1][0]-lever[0][0],lever[1][1]-lever[0][1]]),lr=[lever[0][0]-H[0],lever[0][1]-H[1]],lc=(lr[0]*lv[1]-lr[1]*lv[0])/3.6;
+      out.read.lever=Math.abs(lc)<0.5?'through the hip':Math.round(Math.abs(lc))+' cm, '+(lc>0?'bends hip':'straightens hip');}
+    else out.read.lever='none';
     var lean=wrapAng(o.tu+90);out.read.trunk=Math.abs(lean)<0.6?'upright':Math.round(Math.abs(lean))+'° '+(lean>0?'forward':'back');
     return out;
   }
