@@ -1,6 +1,6 @@
 # Anatomation Builders: Rules Common to Every Brief
 
-You are one of three builders working at the same time on Anatomation, an offline web app of anatomical animations. A manager wrote this brief, will review your work by screenshot, rerun every test, and do the commit. Your job is the files named in your own brief and nothing else.
+You are one of up to three builders working at the same time on Anatomation, an offline web app of anatomical animations. A manager wrote this brief, will review your work by screenshot, rerun every test, and do the commit. Your job is the files named in your own brief and nothing else.
 
 ## Before You Write Anything
 
@@ -21,6 +21,9 @@ Read, in your working copy: `CLAUDE.md` (repository rules), `CONTRACT.md` (the i
 11. **Mechanics worked out from the drawing.** A leverage or distance figure taken from the drawing is allowed only where the point the load acts on is placed by the drawn limb itself (a fist at the end of a posed arm), with the choices it depends on stated (where a pulley stands). Where a prop is pinned to a body part for convenience and the limb that holds it is not modelled, the drawing cannot show where the load acts: make no leverage claim, and say the question is open. Before stating which end of a movement is hardest, move the point of application across its plausible range and check the answer does not reverse.
 12. **Never move a prop from its true place so that it shows.** If the rig hides it, or draws it on the wrong side of a limb, write the request in `BUILD-NOTES.md` and say so in your report.
 13. **Index entries:** a live entry's `file` is `content/<id>.json`, as in the existing entries, not the bare file name.
+14. **Phase names** are in sentence case ("Pulling down", "Bar at the chest"); titles and headings are in title case.
+15. **Count every request to a web service as a fetch,** failed and redirected ones included, and say in each source how it was read.
+16. **A loop must keep changing.** The `drag` test needs the drawing to change in 36 of 40 slider steps, so a hold cannot stand still for long: take the load up slowly, hold for a few percent of the loop and let go, and say on the page that the hold in life is longer.
 
 ## Rig Rules (if You Write Rig Code)
 
