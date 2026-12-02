@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link Test</title>
+<!-- Temporary test page (phase 9).  It stands where another Home Screen app on this site would stand: its own
+     manifest and scope, outside which the three links below point.  It registers no service worker and is not
+     part of the app's offline copy.  Remove this folder when the test is done. -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Link Test">
+<style>
+body{font:17px/1.45 -apple-system,system-ui,sans-serif;margin:0;padding:20px 18px 40px;color:#222;background:#fff;max-width:520px}
+h1{font-size:22px;margin:0 0 12px}
+#state{border:1px solid #d2cfc8;border-radius:10px;padding:10px 14px;margin:0 0 18px;background:#f6f5f2}
+#state div{margin:2px 0}
+a.link{display:block;border:2px solid #4f63c6;border-radius:12px;padding:16px 14px;margin:14px 0;color:#2b3a8f;text-decoration:none;font-weight:600}
+a.link small{display:block;font-weight:400;color:#555;margin-top:4px}
+p.note{color:#555;font-size:15px}
+</style>
+</head>
+<body>
+<h1>Link Test</h1>
+<div id="state">
+  <div>Home Screen app: <b id="hs">?</b></div>
+  <div>Signal: <b id="sig">?</b></div>
+  <div>Anatomation's offline copy in this app: <b id="copy">?</b></div>
+</div>
+<a class="link" id="l1" href="../#Q01">Link 1<small>An ordinary link to the leg press page</small></a>
+<a class="link" id="l2" href="../#Q01" target="_blank" rel="noopener">Link 2<small>The same link, asking for a new window</small></a>
+<a class="link" id="l3" href="webapp://andyrayner1963.github.io/Anatomation/#Q01">Link 3<small>An address form said to open an installed web app (unconfirmed)</small></a>
+<p class="note">Each link should show Leg Press in Anatomation.  Note what opens, and where.</p>
+<script>
+(function(){
+  'use strict';
+  function set(id,t){document.getElementById(id).textContent=t;}
+  function refresh(){
+    var hs=(window.navigator.standalone===true)||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches);
+    set('hs',hs?'yes':'no');
+    set('sig',navigator.onLine?'yes':'no');
+    try{
+      if(!window.caches){set('copy','cannot tell');return;}
+      caches.keys().then(function(ks){
+        var mine=ks.filter(function(k){return k.indexOf('anatomation-')===0;});
+        set('copy',mine.length?mine.join(', ').replace(/anatomation-/g,'version '):'none');
+      }).catch(function(){set('copy','cannot tell');});
+    }catch(_){set('copy','cannot tell');}
+  }
+  ['online','offline','focus','pageshow'].forEach(function(e){window.addEventListener(e,refresh);});
+  document.addEventListener('visibilitychange',refresh);
+  setInterval(refresh,2000);
+  refresh();
+})();
+</script>
+</body>
+</html>
