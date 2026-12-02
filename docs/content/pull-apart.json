@@ -18,7 +18,7 @@
   "Two joints move. At the shoulder joint the straight arm swings from pointing forwards to out at the sides, in the level plane of this view (horizontal abduction: the arm moves away from the front of the body). And the shoulder blade (scapula) slides back round the rib cage towards the spine (retraction) [3].",
   "The rear deltoid (teal) runs from the spine of the shoulder blade, behind the joint, to halfway down the outside of the upper arm bone (humerus), and draws the arm back. The middle trapezius and the rhomboids beneath it (amber) run from the spine to the inner border of the shoulder blade, and pull the blade back; they cross only the joint between the blade and the chest wall. The infraspinatus and teres minor (red) lie on the back of the blade, run behind the shoulder joint to the back of the head of the humerus, hold it in its socket and turn the arm outwards [3].",
   "The one study read here measured a band pull-apart in 10 healthy men with the band set to moderate effort. In the horizontal direction the mean peak activity (a percentage of each muscle's own maximum) was 56% to 62% in the middle trapezius, 33% to 48% in the rear deltoid and 31% to 43% in the infraspinatus, depending on the hand position. The rhomboids and teres minor were not measured [1]. Palm up gave the most infraspinatus; palm down gave the most rear deltoid. Pulling diagonally upwards gave more than horizontal, and diagonally downwards less [1]. These are peaks, not the level through the whole pull.",
-  "The load lever readout is the distance from the shoulder joint to the line of the cable, worked out from the drawing. It rests on one choice: where the pulley stands. With the pulley on the opposite side of the body, anywhere from level with the front of the chest to behind the line of the shoulders (or a band held between the two hands), the lever is largest at the start, with the arms forward and the cable running across them, and falls to nearly nothing as the arms reach the sides and the cable runs along them. A pulley in front of the body would not be a pull-apart, and would give a different answer, which is not drawn. So the cable's pull has most leverage on the shoulder at the start, with the arms forward. That is a statement about the cable, not about the muscles: how hard each muscle works also depends on where the arm is, and no study read here measured it through the movement."
+  "The load lever readout is the distance from the shoulder joint to the line of the cable, worked out from the drawing. It rests on one choice: where the pulley stands. The pulley is drawn on the opposite side, about 40 cm in front of the chest, so that the cable clears the body. With it there the lever is about 59 cm at the start, with the arms forward and the cable running across them, and about 8 cm as the arms reach the sides and the cable runs nearly along them. Moving the pulley from behind the line of the shoulders to about 85 cm in front of the chest, and from 45 to 125 cm across, changes the numbers (2 to 25 cm at the end) but not the order: the lever was largest at the start in every place tried. A band held between the two hands behaves like a pulley level with the chest. So the cable's pull has most leverage on the shoulder at the start, with the arms forward. That is a statement about the cable, not about the muscles: how hard each muscle works also depends on where the arm is, and no study read here measured it through the movement."
  ],
  "structures": [
   {
@@ -52,7 +52,7 @@
     "load": "cable",
     "anchor": [
      -250,
-     300
+     180
     ],
     "frame": [
      0,
@@ -242,7 +242,7 @@
   "lever": "Load lever"
  },
  "labels": [],
- "stageNote": "The straight arm swings from the front out to the side. The cable is drawn running to a pulley on the opposite side; where it stands changes the lever, not which end of the pull is hardest.",
+ "stageNote": "The straight arm swings from the front out to the side. The cable is drawn running to a pulley on the opposite side; where it stands changes the size of the lever, not which end has more of it.",
  "phases": [
   {
    "from": 0,
@@ -298,7 +298,7 @@
  "simplified": [
   "Only the band pull-apart was found measured, in 10 healthy men through the skin, so some signal may come from neighbouring muscles. The figures are peaks as a percentage of each muscle's own maximum [1]; the shape of the bars through the movement is an estimate.",
   "The rhomboids and teres minor were not measured in [1]; they are drawn with the middle trapezius and the infraspinatus. Their share is not known from what was read.",
-  "The cable is drawn as a straight line to a pulley on the opposite side, level with the chest. The load lever is the in-page distance from the shoulder joint to that line, with the arm level. Moving the pulley from level with the front of the chest to behind the shoulder line, or to a point further across, changes the numbers but not which end is largest. A pulley in front of the body would reverse it, and is not drawn.",
+  "The cable is drawn as a straight line to a pulley on the opposite side, about 40 cm in front of the chest. The load lever is the in-page distance from the shoulder joint to that line, with the arm level. Moving the pulley from behind the shoulder line to about 85 cm in front of the chest, or from 45 to 125 cm across, changes the numbers but not which end is largest.",
   "A band held between two hands pulls along the line between the hands, and gets harder (stretches more) as the hands separate; a cable's pull is constant. The drawing does not show this.",
   "Both arms move together in the exercise; one arm is drawn and the other is not. The hands are held at shoulder height with the elbows straight; a small bend is allowed.",
   "The upper trapezius, lower trapezius and the muscles that hold the trunk still are not drawn.",
