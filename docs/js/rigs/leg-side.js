@@ -44,10 +44,36 @@
         hip [x,y]         a point on the hip's line of travel (choose it near the top position).
         hipDir            direction the hip moves as the knee bends (degrees; 90 = straight down,
                           120 = down and back, 50 = down and forwards along a sloping rail).
+     mode "bridge"      Hip thrust. The upper back rests across a fixed pivot (the bench edge); the foot is fixed flat on the
+                        floor; the hip is placed by the trunk's tilt from track "tilt", and the knee is solved. Trunk and
+                        thigh in line gives hip 0.
+        pivot [x,y]       contact point of the back on the bench edge.  backLen  distance up the trunk from the hip to the
+                          pivot (default 150).  backAt  depth of the back surface from the trunk's centre line (default -46).
+        foot [x,y], footAngle   as "fixed-foot".  head  false hides the simple head drawn beyond the trunk (default shown).
+        barAt [x,y]       "bar": centre of the bar in the pelvis frame (x towards the front of the body, y down the body
+                          towards the thighs; default [46,10]).
+     OPTIONAL, any mode:
+        track {name: dataTrack}   this variant reads data.tracks[dataTrack] wherever the rig reads track "name"
+                          (knee, hip, ankle, trunk, tilt, force, cop). Default: the rig's own names.
+        act {structureId: curve}  this variant's activity curve for that structure, in place of the structure's "act".
+        other {..}        a second leg, pale, behind the working leg (bones and flesh only; no muscles, rings or labels).
+                          It hangs from the same hip. Its foot touches a fixed point with the ankle held at a set angle:
+           foot [x,y]       the contact point.
+           contact          "ball" (default: ball of the foot on the floor, toes kept flat on it) or "instep" (the top of
+                            the forefoot resting on a bench edge, for the rear-foot-raised split squat).
+           ankle            ankle angle held (degrees, sign as above; default -20), or ankleTrack: a data track name.
+           floorAngle       slope of the surface under the toes for "ball" (default 0).
+        rearBench [a,b]   "rear-bench": the bench under other.foot runs from x+a to x+b (default [-55,30]); floor at foot.
+        benchLen          "bench": length of the bench top back from the pivot (default 170).
+        cableAnchor [x,y] "cable": the low pulley.  handleAt [x,y]  the handle in the pelvis frame (default [30,40]).
+        shoulderAt [x,y]  "cable": the shoulder in the pelvis frame (default [0,-(trunkLen-30)]); one pale straight arm
+                          is drawn from it to the handle.
      Every mode:
         props [..]        props to draw, from: "press-seat", "plate", "rail" (under the plate's sled, or behind the
                           back pad along the hip's line in "fixed-foot"), "seat", "back-pad", "foot-plate",
-                          "floor", "step", "box", "block", "shin-pad", "ankle-pad", "thigh-pad".
+                          "floor", "step", "box", "block", "shin-pad", "ankle-pad", "thigh-pad",
+                          "bench" (bridge: top edge at the pivot), "bar" (end on, with a pad, in the hip crease),
+                          "rear-bench" (under the other foot), "cable" (handle to pulley, with an arm).
         seatDrop, seatLen   "seat": seat top this far below the hip (default 27) and length forwards (default 110).
         stepH             "step": height of the step (px, default 90).  The floor is drawn at its foot.
         padAt             "shin-pad"/"ankle-pad": distance down the shin from the knee (default 112);
@@ -60,10 +86,13 @@
 
    TRACKS (data.tracks), keyframes [[percent, value], ...]:
         knee, hip, ankle, trunk   joint angles as above (each read only by the modes listed).
+        tilt                      "bridge": the trunk's slope from level, positive = hips lower than the shoulders.
         force                     size of the contact-force arrow, 0 to about 1.5 (1 = 46 px). 0 hides it.
         cop                       where along the sole the force acts: 0 = under the heel, 1 = under the ball of the foot.
    READOUT KEYS the rig fills: hip, knee, ankle ("95° bent", "12° foot-up"); cop (heel, mid-foot or ball of the foot);
-        gastroc, soleus (length of that muscle-tendon unit as % of its length standing upright).
+        gastroc, soleus, rectus (rectus femoris), hams (hamstrings): length of that muscle-tendon unit as % of its
+        length standing upright; trunk (lean from upright: "32° forward", "upright", "10° back"). A straightened hip
+        past 0 reads "5° extended".
         The player has a label for "ankle" only: give readoutLabels for the others.
 
    STRUCTURE IDS (colours are fixed for every family on this rig):
@@ -73,6 +102,9 @@
         hamstrings      sitting bone to the top of the shin, behind the knee                          green  #4e9a5a  rings: hip, knee
         gastrocnemius   back of the thigh bone above the knee to the heel bone (Achilles tendon)       violet #8a5fb0  rings: knee, ankle
         soleus          back of the shin to the heel bone (Achilles tendon), deep to gastrocnemius     teal   #3a9a9a  ring: ankle
+        adductor_magnus sitting bone and lower pubic bone to the back of the thigh bone and the adductor     violet #8a5fb0  ring: hip
+                        tubercle above the inside of the knee; drawn nearest, narrow, over the hamstrings
+                        (only in families that do not list gastrocnemius)
         tib_post        tibialis posterior, back of the shin, behind the inside ankle bone, navicular red    #c0504d  ring: ankle
                         (only in families that do not list vasti)
         plantar_fascia  heel bone to the base of the toes, wound round the big-toe joint               blue   #4f63c6  ring: big-toe joint
@@ -110,6 +142,9 @@ function legRig(svg,A,opt){
   var T={},act={},k;for(k in A.tracks)T[k]=mkTrack(A.tracks[k]);for(k in A.activity)act[k]=mkTrack(A.activity[k]);
   var byId={};A.structures.forEach(function(x){byId[x.id]=x;});
   function tr(name,t,def){return T[name]?T[name](t):def;}
+  /* a variant may name its own tracks (pose.track {rigName: dataName}) and activity curves (pose.act {structureId: curveName}) */
+  function trkOf(v,name){var m=v.pose.track;return T[(m&&m[name])||name];}
+  function trv(v,name,t,def){var f=trkOf(v,name);return f?f(t):def;}
 
   /* ---------- solving the chain ---------- */
   function triangle(P0,P1,L1,L2){ /* knee position: first link from P0 (length L1), second to P1 (length L2), knee bent forwards */
@@ -120,7 +155,8 @@ function legRig(svg,A,opt){
   function footVec(thF,p){var M=footM([0,0],thF);return ap(M,p);} /* vector from the ankle centre to foot point p */
   function solve(t,v){
     var P=v.pose,m=P.mode,o={toe:0,s:0};
-    var trunk=T.trunk&&(m==='fixed-foot')?T.trunk(t):(P.trunk||0);o.tu=-90+trunk;
+    var tf=trkOf(v,'trunk'),trunk=tf&&(m==='fixed-foot')?tf(t):(P.trunk||0);o.tu=-90+trunk;
+    function tr(name,t,def){return trv(v,name,t,def);}
     if(m==='open'){
       o.H=P.hip;var hip=tr('hip',t,P.hipFlex||90),kn=tr('knee',t,0),an=tr('ankle',t,P.ankle||0);
       o.thT=o.tu+180-hip;o.thS=o.thT+kn;o.thF=o.thS-90-an;
@@ -138,6 +174,11 @@ function legRig(svg,A,opt){
       o.H=P.hip;var an4=tr('ankle',t,0),fa=P.footAngle||0,W0=add([0,0],dir(0),LS),fv=footVec(-90-an4,R.BC);W0=[W0[0]+fv[0],W0[1]+fv[1]];
       var rK=Math.hypot(W0[0],W0[1]);o.thT=triangle(o.H,P.ball,LT,rK);var K4=add(o.H,dir(o.thT),LT);
       o.thS=ang([P.ball[0]-K4[0],P.ball[1]-K4[1]])-ang(W0);o.thF=o.thS-90-an4;o.toe=Math.max(0,wrapAng(o.thF-fa));
+    }else if(m==='bridge'){ /* hip thrust: upper back on a fixed pivot, foot flat and fixed, hip placed by the trunk's tilt */
+      o.tu=180+tr('tilt',t,0);var bf=dir(o.tu+90),bu=dir(o.tu),bq=P.backAt!=null?P.backAt:-46,bl=P.backLen||150;
+      o.H=[P.pivot[0]-bf[0]*bq-bu[0]*bl,P.pivot[1]-bf[1]*bq-bu[1]*bl];o.thF=P.footAngle||0;
+      var a6=ap(footM([0,0],o.thF),R.HC),A6=[P.foot[0]-a6[0],P.foot[1]-a6[1]];o.thT=triangle(o.H,A6,LT,LS);
+      var K6=add(o.H,dir(o.thT),LT);o.thS=ang([A6[0]-K6[0],A6[1]-K6[1]]);
     }else{ /* fixed-foot */
       var kn5=tr('knee',t,0),D5=Math.sqrt(LT*LT+LS*LS+2*LT*LS*Math.cos(rad(kn5)));o.thF=P.footAngle||0;
       var a5=ap(footM([0,0],o.thF),R.HC),A5=[P.foot[0]-a5[0],P.foot[1]-a5[1]];
@@ -147,6 +188,16 @@ function legRig(svg,A,opt){
     o.K=add(o.H,dir(o.thT),LT);o.A=add(o.K,dir(o.thS),LS);
     o.hip=wrapAng(o.tu+180-o.thT);o.knee=wrapAng(o.thS-o.thT);o.ankle=wrapAng(o.thS-90-o.thF);
     return o;
+  }
+  /* The other leg (pose.other): hangs from the same hip; its foot touches a fixed point (ball of the foot on the floor,
+     or the top of the forefoot on a bench) with the ankle held at a set angle, so knee-to-contact is one rigid link. */
+  var CONTACT={ball:R.BC,instep:[252,284]};
+  function solveOther(t,v,o){
+    var Q=v.pose.other,c=CONTACT[Q.contact||'ball']||R.BC,an=Q.ankleTrack&&T[Q.ankleTrack]?T[Q.ankleTrack](t):(Q.ankle!=null?Q.ankle:-20);
+    var fv=footVec(-90-an,c),W0=[LS+fv[0],fv[1]],r=Math.hypot(W0[0],W0[1]),B=Q.foot,q={H:o.H,tu:o.tu,toe:0};
+    q.thT=triangle(o.H,B,LT,r);q.K=add(o.H,dir(q.thT),LT);q.thS=ang([B[0]-q.K[0],B[1]-q.K[1]])-ang(W0);q.thF=q.thS-90-an;
+    q.A=add(q.K,dir(q.thS),LS);if((Q.contact||'ball')==='ball')q.toe=Math.max(0,wrapAng(q.thF-(Q.floorAngle||0)));
+    q.hip=wrapAng(q.tu+180-q.thT);q.knee=wrapAng(q.thS-q.thT);q.ankle=an;return q;
   }
   /* Frames for a solved state: point helpers in pelvis (x forwards, y downwards along the trunk), thigh (a down the
      bone, n forwards), shank (the same) and foot (foot-inside rig coordinates). */
@@ -175,16 +226,19 @@ function legRig(svg,A,opt){
     rectus_femoris:{P:function(g){return [g.Pv(9,-14),g.T(30,20),g.T(85,23),g.T(122,16),g.Ptop,g.Pc,g.Pbot,g.tub];},tp:14,td:44,wt:2.4,wb:8.5,J:['H','K']},
     gastrocnemius:{P:function(g){return [g.T(LT-12,-9),bis(neg(g.tn),neg(g.sn),g.o.K,14),g.S(30,-17),g.S(62,-19),g.S(96,-12),g.S(LS-12,-10),g.F(R.AT0[0],R.AT0[1])];},tp:10,td:62,wt:2.6,wb:10.5,J:['K','A']},
     soleus:{P:function(g){return [g.S(14,-7),g.S(45,-11),g.S(80,-13),g.S(LS-14,-9),g.F(R.AT0[0],R.AT0[1])];},tp:6,td:30,wt:2.6,wb:7.5,J:['A']},
+    adductor_magnus:{P:function(g){return [g.Pv(-6,27),g.T(30,-11),g.T(80,-10),g.T(122,-8),g.T(LT-14,-6)];},tp:6,td:22,wt:2.2,wb:6.5,J:['H']},
     tib_post:{P:function(g){return [g.S(22,-4),g.S(55,-6),g.S(92,-6),g.S(LS-12,-6),g.S(LS+3,-7),g.F(140,300),g.F(R.NT[0],R.NT[1])];},tp:6,td:66,wt:2,wb:5,J:['A']}
   };
-  var ALL=['gluteus_max','hamstrings','vasti','rectus_femoris','soleus','gastrocnemius','tib_post'];
+  var ALL=['gluteus_max','hamstrings','vasti','rectus_femoris','soleus','gastrocnemius','tib_post','adductor_magnus'];
   var order=(A.drawOrder||A.structures.map(function(x){return x.id;})).filter(function(id){return DEF[id]&&byId[id];});
   var hasPF=!!byId.plantar_fascia;
 
   /* ---------- layers ---------- */
-  var gProp=s('g',{},svg),gFO=s('g',{},svg),gFF=s('g',{},svg),gPad=s('g',{},svg),gBO=s('g',{stroke:'#98958e',fill:'#98958e','stroke-linecap':'round'},svg),gBF=s('g',{stroke:'#e6e4df',fill:'#e6e4df','stroke-linecap':'round'},svg),
-      gFoot=s('g',{},svg),gMus=s('g',{},svg),gPat=s('g',{},svg),gX=s('g',{},svg),gOver=s('g',{},svg),gLab=s('g',{},svg);
   var poses=A.variants.map(function(v){return v.pose;}),PR={};poses.forEach(function(p){(p.props||[]).forEach(function(n){PR[n]=1;});});
+  var anyOther=poses.some(function(p){return !!p.other;}),anyBridge=poses.some(function(p){return p.mode==='bridge';}),anyArm=!!PR['cable'];
+  /* every new layer is created only when a variant uses it, so families without these features draw exactly as before */
+  var gProp=s('g',{},svg),gOth=anyOther?s('g',{opacity:0.5},svg):null,gFO=s('g',{},svg),gFF=s('g',{},svg),gArm=anyArm?s('g',{},svg):null,gPad=s('g',{},svg),gBO=s('g',{stroke:'#98958e',fill:'#98958e','stroke-linecap':'round'},svg),gBF=s('g',{stroke:'#e6e4df',fill:'#e6e4df','stroke-linecap':'round'},svg),
+      gFoot=s('g',{},svg),gMus=s('g',{},svg),gPat=s('g',{},svg),gBar=PR['bar']?s('g',{},svg):null,gX=s('g',{},svg),gOver=s('g',{},svg),gLab=s('g',{},svg);
   var DK='#3c4045',MD='#62676d',LG='#b9b6b0';
   function prop(tag,attrs,parent){return s(tag,attrs,parent||gProp);}
   var props={};
@@ -192,18 +246,26 @@ function legRig(svg,A,opt){
   if(PR['press-seat'])props.pseat=prop('path',{fill:MD,stroke:DK,'stroke-width':1.2,'stroke-linejoin':'round'});
   if(PR['seat'])props.seat=prop('path',{fill:MD,stroke:DK,'stroke-width':1.2,'stroke-linejoin':'round'});
   if(PR['back-pad'])props.bpad=prop('path',{fill:MD,stroke:DK,'stroke-width':1.2,'stroke-linejoin':'round'});
-  if(PR['floor']||PR['step']||PR['box']){props.floor=prop('path',{stroke:'#aaa7a0','stroke-width':1.5,fill:'none'});props.ticks=prop('path',{stroke:'#cfccc5','stroke-width':1.2,fill:'none'});}
+  if(PR['floor']||PR['step']||PR['box']||PR['rear-bench']||PR['bench']){props.floor=prop('path',{stroke:'#aaa7a0','stroke-width':1.5,fill:'none'});props.ticks=prop('path',{stroke:'#cfccc5','stroke-width':1.2,fill:'none'});}
   if(PR['step'])props.step=prop('path',{fill:'#d9d6cf',stroke:'#98958e','stroke-width':1.2});
   if(PR['box'])props.box=prop('path',{fill:'#d9d6cf',stroke:'#98958e','stroke-width':1.2});
+  if(PR['rear-bench'])props.rbench=prop('path',{fill:'#d9d6cf',stroke:'#98958e','stroke-width':1.2});
+  if(PR['bench'])props.bench=prop('path',{fill:MD,stroke:DK,'stroke-width':1.2,'stroke-linejoin':'round'});
+  if(PR['cable']){props.cable=s('path',{stroke:'#3c4045','stroke-width':1.4,fill:'none'},gProp);props.pulley=prop('circle',{r:7,fill:MD,stroke:DK,'stroke-width':1.2});}
   if(PR['block'])props.block=prop('path',{fill:MD,stroke:DK,'stroke-width':1.2,'stroke-linejoin':'round'});
   if(PR['foot-plate'])props.fplate=prop('path',{fill:MD,stroke:DK,'stroke-width':1.2,'stroke-linejoin':'round'});
   if(PR['plate'])props.plate=prop('path',{fill:MD,stroke:DK,'stroke-width':1.2,'stroke-linejoin':'round'});
   ['shin-pad','ankle-pad','thigh-pad'].forEach(function(n){if(PR[n])props[n]=s('circle',{r:n==='thigh-pad'?12:10.5,fill:MD,stroke:DK,'stroke-width':1.2},gPad);});
+  if(PR['bar']){props.barPad=s('circle',{r:12,fill:MD,stroke:DK,'stroke-width':1.2},gBar);props.bar=s('circle',{r:5.5,fill:DK,stroke:'#1e2226','stroke-width':1},gBar);}
+  /* the arm for the cable: one pale straight limb from a shoulder point on the trunk to the handle, with a hand */
+  var arm=anyArm?[s('path',{stroke:'#b9b6b0','stroke-width':17.6,fill:'none','stroke-linecap':'round'},gArm),s('path',{stroke:'#f6f5f2','stroke-width':15,fill:'none','stroke-linecap':'round'},gArm)]:null;
+  var handle=anyArm?s('path',{stroke:DK,'stroke-width':4,fill:'none','stroke-linecap':'round'},gArm):null;
 
   /* flesh: every outline first, then every fill, so the pieces merge */
   function fl(w){return [s('path',{stroke:'#d2cfc8','stroke-width':w+2.6,fill:'none','stroke-linecap':'round'},gFO),s('path',{stroke:'#f6f5f2','stroke-width':w,fill:'none','stroke-linecap':'round'},gFF)];}
   function fs(){return [s('path',{fill:'#d2cfc8',stroke:'#d2cfc8','stroke-width':2.6,'stroke-linejoin':'round'},gFO),s('path',{fill:'#f6f5f2',stroke:'none'},gFF)];}
   var trunkF=fs(),butt=fl(68),thighU=fl(62),thighL=fl(50),calfU=fl(42),calfL=fl(24),footF=fs();
+  var headF=anyBridge?fs():null;
   /* bones */
   function bone(w){return [s('path',{'stroke-width':w+2.4,fill:'none'},gBO),s('path',{'stroke-width':w,fill:'none'},gBF)];}
   function knob(r){return [s('circle',{r:r+1.2,stroke:'none'},gBO),s('circle',{r:r,stroke:'none'},gBF)];}
@@ -216,6 +278,16 @@ function legRig(svg,A,opt){
   var patTen=s('path',{stroke:'#d2cfc8','stroke-width':5,fill:'none','stroke-linecap':'round'},gBF);
   var footG=s('g',{fill:'#e6e4df',stroke:'#98958e','stroke-width':4.2,'stroke-linejoin':'round'},gFoot),toeG=s('g',{fill:'#e6e4df',stroke:'#98958e','stroke-width':4.2,'stroke-linejoin':'round'},gFoot);
   FOOT.rear.concat(FOOT.fore).forEach(function(d){s('path',{d:d},footG);});FOOT.hal.forEach(function(d){s('path',{d:d},toeG);});
+  /* the other leg: bones and flesh only, in its own pale layer behind the working leg */
+  var oth=null;
+  if(anyOther){var oFO=s('g',{},gOth),oFF=s('g',{},gOth),oBO=s('g',{stroke:'#98958e',fill:'#98958e','stroke-linecap':'round'},gOth),oBF=s('g',{stroke:'#e6e4df',fill:'#e6e4df','stroke-linecap':'round'},gOth),oFt=s('g',{},gOth);
+    var ofl=function(w){return [s('path',{stroke:'#d2cfc8','stroke-width':w+2.6,fill:'none','stroke-linecap':'round'},oFO),s('path',{stroke:'#f6f5f2','stroke-width':w,fill:'none','stroke-linecap':'round'},oFF)];};
+    var obone=function(w){return [s('path',{'stroke-width':w+2.4,fill:'none'},oBO),s('path',{'stroke-width':w,fill:'none'},oBF)];};
+    var oknob=function(r){return [s('circle',{r:r+1.2,stroke:'none'},oBO),s('circle',{r:r,stroke:'none'},oBF)];};
+    oth={thighU:ofl(62),thighL:ofl(50),calfU:ofl(42),calfL:ofl(24),foot:[s('path',{fill:'#d2cfc8',stroke:'#d2cfc8','stroke-width':2.6,'stroke-linejoin':'round'},oFO),s('path',{fill:'#f6f5f2',stroke:'none'},oFF)],
+      fem:obone(11),cond:oknob(10.5),tib:obone(9),plat:oknob(8),
+      footG:s('g',{fill:'#e6e4df',stroke:'#98958e','stroke-width':4.2,'stroke-linejoin':'round'},oFt),toeG:s('g',{fill:'#e6e4df',stroke:'#98958e','stroke-width':4.2,'stroke-linejoin':'round'},oFt)};
+    FOOT.rear.concat(FOOT.fore).forEach(function(d){s('path',{d:d},oth.footG);});FOOT.hal.forEach(function(d){s('path',{d:d},oth.toeG);});}
   /* muscles */
   var mus={};order.forEach(function(id){mus[id]=musclePair(gMus,byId[id].colour);});
   var pf=hasPF?s('path',{fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},gMus):null;
@@ -233,7 +305,7 @@ function legRig(svg,A,opt){
   var g0=frames({H:[0,0],K:[0,LT],A:[0,LT+LS],tu:-90,thT:90,thS:90,thF:0,toe:0,hip:0,knee:0,ankle:0}),REST={};
   ALL.forEach(function(id){var D=DEF[id],r=ribbon(D.P(g0),{tp:D.tp,td:D.td,wt:D.wt,wb:D.wb});REST[id]={Lb:r.Lb,L:r.L};});
   function plen(P){var L=0;for(var i=1;i<P.length;i++)L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return L;}
-  var PL0={gastrocnemius:plen(DEF.gastrocnemius.P(g0)),soleus:plen(DEF.soleus.P(g0))};
+  var PL0={gastrocnemius:plen(DEF.gastrocnemius.P(g0)),soleus:plen(DEF.soleus.P(g0)),rectus_femoris:plen(DEF.rectus_femoris.P(g0)),hamstrings:plen(DEF.hamstrings.P(g0))};
 
   /* static extents for props: rail range, box top */
   var ext={};
@@ -254,6 +326,13 @@ function legRig(svg,A,opt){
     line(butt,g.Pv(-26,6),g.Pv(-20,8));line(thighU,g.T(16,0),g.T(70,0));line(thighL,g.T(60,0),g.T(LT-8,-1));
     line(calfU,g.S(16,-10),g.S(62,-11));line(calfL,g.S(60,-5),g.S(LS-14,-4));
     var fsk=closedSpline(FSKIN.map(function(q){return q[0]==='S'?g.S(q[1],q[2]):q[0]==='F'?g.F(q[1],q[2]):g.Tt(q[1],q[2]);}));footF[0].setAttribute('d',fsk);footF[1].setAttribute('d',fsk);
+    if(headF){var hon=P.mode==='bridge'&&P.head!==false;show(headF[0],hon);show(headF[1],hon);if(hon){var hc0=g.Pv(-8,-TL-24),hd0=closedSpline([0,1,2,3,4,5,6,7].map(function(i){var a=i*Math.PI/4;return add(add(hc0,g.up,22*Math.sin(a)),g.fw,20*Math.cos(a));}));
+      headF[0].setAttribute('d',hd0);headF[1].setAttribute('d',hd0);}}
+    if(oth){show(gOth,!!P.other);if(P.other){var q=solveOther(t,v,o),go=frames(q);line(oth.thighU,go.T(16,0),go.T(70,0));line(oth.thighL,go.T(60,0),go.T(LT-8,-1));
+      line(oth.calfU,go.S(16,-10),go.S(62,-11));line(oth.calfL,go.S(60,-5),go.S(LS-14,-4));
+      var osk=closedSpline(FSKIN.map(function(qq){return qq[0]==='S'?go.S(qq[1],qq[2]):qq[0]==='F'?go.F(qq[1],qq[2]):go.Tt(qq[1],qq[2]);}));oth.foot[0].setAttribute('d',osk);oth.foot[1].setAttribute('d',osk);
+      line(oth.fem,go.T(8,0),go.T(LT-8,0));at(oth.cond,go.T(LT-1,-1.5));line(oth.tib,go.S(8,0.5),go.S(LS-4,0.5));at(oth.plat,go.S(6,0));
+      oth.footG.setAttribute('transform',mstr(go.MF));oth.toeG.setAttribute('transform',mstr(go.MT));}}
     /* bones */
     var pm=mstr(g.MP);pelO.setAttribute('transform',pm);pelF.setAttribute('transform',pm);cup.setAttribute('cx',H[0].toFixed(1));cup.setAttribute('cy',H[1].toFixed(1));
     line(bFem,g.T(8,0),g.T(LT-8,0));at(kHead,H);at(kCond,g.T(LT-1,-1.5));
@@ -263,7 +342,7 @@ function legRig(svg,A,opt){
     pat.setAttribute('transform','translate('+f1(g.Pc).replace(' ',',')+') rotate('+(g.pAng-90).toFixed(2)+')');
     /* muscles */
     var out={act:{},read:{}},a0;
-    A.structures.forEach(function(x){a0=act[x.act]?act[x.act](t):0;out.act[x.id]=Math.max(0,Math.min(1,a0*(v.gain&&v.gain[x.id]!=null?v.gain[x.id]:1)));});
+    A.structures.forEach(function(x){var an0=(P.act&&P.act[x.id])||x.act;a0=act[an0]?act[an0](t):0;out.act[x.id]=Math.max(0,Math.min(1,a0*(v.gain&&v.gain[x.id]!=null?v.gain[x.id]:1)));});
     var JW={H:H,K:K,A:An};
     order.forEach(function(id){var D=DEF[id],r=ribbon(D.P(g),{tp:D.tp,td:D.td,wt:D.wt,wb:D.wb,Lb0:REST[id].Lb,n:id==='tib_post'?40:28});mus[id].set(r,out.act[id]);
       (rings[id]||[]).forEach(function(x){x.ring.at(r.pts,JW[x.j]);});});
@@ -289,15 +368,21 @@ function legRig(svg,A,opt){
     var floorY=null;
     if(props.step){show(props.step,on.step);if(on.step){var C1=P.foot,sh=P.stepH||90;floorY=C1[1]+sh;props.step.setAttribute('d',poly([[C1[0]-30,C1[1]],[C1[0]+130,C1[1]],[C1[0]+130,floorY],[C1[0]-30,floorY]]));}}
     if(props.box){show(props.box,on.box);if(on.box){var bt=ext[vi].isch[1]+11,bx=ext[vi].isch[0];floorY=P.foot[1];props.box.setAttribute('d',poly([[bx-42,bt],[bx+32,bt],[bx+32,floorY],[bx-42,floorY]]));}}
-    if(props.floor){var fon=on.floor||on.step||on.box;show(props.floor,fon);show(props.ticks,fon);if(fon){var fy=floorY!=null?floorY:P.foot[1];props.floor.setAttribute('d','M-20,'+fy.toFixed(1)+'L420,'+fy.toFixed(1));
+    if(props.floor){var fon=on.floor||on.step||on.box||on.bench||(on['rear-bench']&&P.other);show(props.floor,fon);show(props.ticks,fon);if(fon){var fy=floorY!=null?floorY:P.foot[1];props.floor.setAttribute('d','M-20,'+fy.toFixed(1)+'L420,'+fy.toFixed(1));
       var tk='';for(var x=-20;x<440;x+=40)tk+='M'+x+','+fy.toFixed(1)+'l-9,11';props.ticks.setAttribute('d',tk);}}
+    if(props.rbench){show(props.rbench,on['rear-bench']&&P.other);if(on['rear-bench']&&P.other){var rb=P.other.foot,rbf=P.foot[1],rw=P.rearBench||[-55,30];floorY=rbf;props.rbench.setAttribute('d',poly([[rb[0]+rw[0],rb[1]+2],[rb[0]+rw[1],rb[1]+2],[rb[0]+rw[1],rbf],[rb[0]+rw[0],rbf]]));}}
+    if(props.bench){show(props.bench,on.bench);if(on.bench){var pv6=P.pivot,bfy=P.foot[1],bw=P.benchLen||170;floorY=bfy;props.bench.setAttribute('d',
+      'M'+[[pv6[0]-bw,pv6[1]+1],[pv6[0]+2,pv6[1]+1],[pv6[0]+6,pv6[1]+7],[pv6[0]+6,pv6[1]+22],[pv6[0]-8,pv6[1]+22],[pv6[0]-8,bfy],[pv6[0]-20,bfy],[pv6[0]-20,pv6[1]+22],[pv6[0]-bw,pv6[1]+22]].map(f1).join('L')+'Z');}}
+    if(props.bar){show(props.bar,on.bar);show(props.barPad,on.bar);if(on.bar){var ba=P.barAt||[46,10],bp=g.Pv(ba[0],ba[1]);at([props.bar,props.barPad],bp);}}
+    if(props.cable){show(props.cable,on.cable);show(props.pulley,on.cable);show(gArm,on.cable);if(on.cable){var ha=P.handleAt||[30,40],hp=g.Pv(ha[0],ha[1]),sa0=P.shoulderAt||[0,-(TL-30)],sp0=g.Pv(sa0[0],sa0[1]),ca=P.cableAnchor;
+      props.cable.setAttribute('d','M'+f1(hp)+'L'+f1(ca));at([props.pulley,props.pulley],ca);line(arm,sp0,hp);var hn=unit([ca[0]-hp[0],ca[1]-hp[1]]),hq=[-hn[1],hn[0]];handle.setAttribute('d','M'+f1(add(hp,hq,-7))+'L'+f1(add(hp,hq,7)));}}
     if(props.fplate){show(props.fplate,on['foot-plate']);if(on['foot-plate']){var c2=g.F(R.HC[0],R.HC[1]);props.fplate.setAttribute('d',rect(c2,e1,e2,-40,120,1,11));}}
     if(props.block){show(props.block,on.block);if(on.block){var bf=dir(P.footAngle||0),bn=dir((P.footAngle||0)+90);props.block.setAttribute('d',rect(P.ball,bf,bn,-4,80,1,34));}}
     if(props['shin-pad']){show(props['shin-pad'],on['shin-pad']);at([props['shin-pad'],props['shin-pad']],g.S(P.padAt||112,19.5));}
     if(props['ankle-pad']){show(props['ankle-pad'],on['ankle-pad']);at([props['ankle-pad'],props['ankle-pad']],g.S(P.padAt||112,-23));}
     if(props['thigh-pad']){show(props['thigh-pad'],on['thigh-pad']);at([props['thigh-pad'],props['thigh-pad']],g.T(P.thighPadAt||118,33));}
     /* contact force: an arrow pushing on the sole where the force acts */
-    var fo=T.force?T.force(t):0,cp=T.cop?T.cop(t):0.5;
+    var fo=trv(v,'force',t,0),cp=trv(v,'cop',t,0.5);
     if(fo>0.03){var hc=g.F(R.HC[0],R.HC[1]),bc=g.F(R.BC[0],R.BC[1]),Pq=mixP(hc,bc,Math.max(0,Math.min(1,cp))),len=46*fo,a2=add(Pq,e2,3),b2=add(Pq,e2,3+len),n1=add(add(a2,e2,7),e1,-5),n2=add(add(a2,e2,7),e1,5);
       arrow.setAttribute('d','M'+f1(b2)+'L'+f1(a2)+'M'+f1(n1)+'L'+f1(a2)+'L'+f1(n2));show(arrow,1);show(arrowT,1);
       var lp=add(Pq,e2,3+len+(P.forceAlign==='middle'?12:4));arrowT.setAttribute('x',(lp[0]+(P.forceAlign==='middle'?0:5)).toFixed(1));arrowT.setAttribute('y',(lp[1]+4).toFixed(1));arrowT.setAttribute('text-anchor',P.forceAlign||'start');arrowT.textContent=P.forceText||'push of the plate';}
@@ -308,11 +393,14 @@ function legRig(svg,A,opt){
       lb.ln.setAttribute('d','M'+f1(p)+'L'+f1(q));var ty=q[1]+(LL.dy<0?-(lb.t2?16:4):11);lb.tx.setAttribute('x',q[0].toFixed(1));lb.tx.setAttribute('y',ty.toFixed(1));if(lb.t2)lb.t2.setAttribute('x',q[0].toFixed(1));});
     /* readouts */
     var an=o.ankle;
-    out.read.hip=Math.round(o.hip)+'° bent';out.read.knee=Math.round(o.knee)+'° bent';
+    out.read.hip=o.hip<=-0.5?Math.round(-o.hip)+'° extended':Math.round(o.hip)+'° bent';out.read.knee=Math.round(o.knee)+'° bent';
     out.read.ankle=Math.abs(an)<0.6?'neutral':Math.round(Math.abs(an))+'° foot-'+(an>0?'up':'down');
     out.read.cop=fo>0.03?(cp<0.3?'heel':cp<0.7?'mid-foot':'ball of the foot'):'none';
     out.read.gastroc=Math.round(plen(DEF.gastrocnemius.P(g))/PL0.gastrocnemius*100)+'% of standing length';
     out.read.soleus=Math.round(plen(DEF.soleus.P(g))/PL0.soleus*100)+'% of standing length';
+    out.read.rectus=Math.round(plen(DEF.rectus_femoris.P(g))/PL0.rectus_femoris*100)+'% of standing length';
+    out.read.hams=Math.round(plen(DEF.hamstrings.P(g))/PL0.hamstrings*100)+'% of standing length';
+    var lean=wrapAng(o.tu+90);out.read.trunk=Math.abs(lean)<0.6?'upright':Math.round(Math.abs(lean))+'° '+(lean>0?'forward':'back');
     return out;
   }
   var fr=A.variants[0].pose.frame;

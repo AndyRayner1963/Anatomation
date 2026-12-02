@@ -497,32 +497,45 @@
    "thumbAt": 0
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "lunge",
+   "state": "live",
    "title": "Lunge",
    "categories": [
     "Legs"
    ],
    "exercises": [
     "Forward lunge",
-    "Backward lunge",
+    "Reverse lunge",
     "Walking lunge",
-    "Split squat"
+    "Rear-foot-raised split squat"
    ],
    "muscles": [
-    "Quadriceps",
+    "Quadriceps, three vasti",
+    "Rectus femoris",
     "Gluteus maximus",
-    "Hamstrings"
+    "Hamstrings",
+    "Adductor magnus"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
+   "latin": [
+    "Mm. vastus lateralis, medialis et intermedius",
+    "M. rectus femoris",
+    "M. gluteus maximus",
+    "Mm. semitendinosus, semimembranosus et biceps femoris",
+    "M. adductor magnus"
+   ],
+   "rig": "leg-side",
+   "file": "content/lunge.json",
+   "swole": [
+    "P03",
+    "P04",
+    "P05",
+    "P06"
+   ],
+   "thumbAt": 50
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "hip-thrust",
+   "state": "live",
    "title": "Hip Thrust",
    "categories": [
     "Legs"
@@ -532,13 +545,22 @@
    ],
    "muscles": [
     "Gluteus maximus",
-    "Hamstrings"
+    "Hamstrings",
+    "Adductor magnus",
+    "Quadriceps, three vasti"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
+   "latin": [
+    "M. gluteus maximus",
+    "Mm. semitendinosus, semimembranosus et biceps femoris",
+    "M. adductor magnus",
+    "Mm. vastus lateralis, medialis et intermedius"
+   ],
+   "rig": "leg-side",
+   "file": "content/hip-thrust.json",
+   "swole": [
+    "P07"
+   ],
+   "thumbAt": 40
   },
   {
    "id": null,
@@ -561,8 +583,8 @@
    "thumbAt": 0
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "sumo-squat",
+   "state": "live",
    "title": "Sumo Squat",
    "categories": [
     "Legs"
@@ -571,63 +593,101 @@
     "Sumo squat"
    ],
    "muscles": [
-    "Quadriceps",
+    "Quadriceps, three vasti",
     "Gluteus maximus",
-    "Adductors"
+    "Adductor magnus",
+    "Hamstrings",
+    "Gluteus medius"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
+   "latin": [
+    "Mm. vastus lateralis, medialis et intermedius",
+    "M. gluteus maximus",
+    "M. adductor magnus",
+    "Mm. semitendinosus, semimembranosus et biceps femoris",
+    "M. gluteus medius"
+   ],
+   "rig": "hip-front",
+   "file": "content/sumo-squat.json",
+   "swole": [
+    "Q07"
+   ],
+   "thumbAt": 40
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "hip-abduction-adduction",
+   "state": "live",
    "title": "Hip Abduction and Adduction",
    "categories": [
     "Legs"
    ],
    "exercises": [
-    "Hip abduction machine",
-    "Hip adduction machine"
+    "Seated hip abduction",
+    "Seated hip adduction"
    ],
    "muscles": [
     "Gluteus medius",
-    "Adductors"
+    "Gluteus maximus",
+    "Tensor fasciae latae",
+    "Short adductors",
+    "Adductor magnus",
+    "Gracilis"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
+   "latin": [
+    "Mm. gluteus medius et minimus",
+    "M. gluteus maximus",
+    "M. tensor fasciae latae",
+    "Mm. adductor longus, adductor brevis et pectineus",
+    "M. adductor magnus",
+    "M. gracilis"
+   ],
+   "rig": "hip-above",
+   "file": "content/hip-abduction-adduction.json",
+   "swole": [
+    "P08",
+    "P09"
+   ],
+   "thumbAt": 40
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "chest-press",
+   "state": "live",
    "title": "Chest Press",
    "categories": [
     "Chest"
    ],
    "exercises": [
-    "Chest press machine",
-    "Incline dumbbell press",
-    "Bench press"
+    "Machine chest press",
+    "Bench press",
+    "Incline press",
+    "Decline press"
    ],
    "muscles": [
-    "Pectoralis major",
-    "Anterior deltoid",
-    "Triceps"
+    "Chest, lower and middle part",
+    "Chest, upper part",
+    "Front deltoid",
+    "Triceps",
+    "Serratus anterior"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
+   "latin": [
+    "M. pectoralis major, pars sternocostalis",
+    "M. pectoralis major, pars clavicularis",
+    "M. deltoideus, pars clavicularis",
+    "M. triceps brachii",
+    "M. serratus anterior"
+   ],
+   "rig": "shoulder-above",
+   "file": "content/chest-press.json",
+   "swole": [
+    "C01",
+    "C06",
+    "C02",
+    "C05"
+   ],
+   "thumbAt": 45
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "cable-fly",
+   "state": "live",
    "title": "Cable Fly",
    "categories": [
     "Chest"
@@ -637,18 +697,28 @@
     "Standing cable fly"
    ],
    "muscles": [
-    "Pectoralis major",
-    "Anterior deltoid"
+    "Chest, lower and middle part",
+    "Chest, upper part",
+    "Front deltoid",
+    "Biceps"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
+   "latin": [
+    "M. pectoralis major, pars sternocostalis",
+    "M. pectoralis major, pars clavicularis",
+    "M. deltoideus, pars clavicularis",
+    "M. biceps brachii"
+   ],
+   "rig": "shoulder-above",
+   "file": "content/cable-fly.json",
+   "swole": [
+    "C03",
+    "C04"
+   ],
+   "thumbAt": 30
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "lateral-raise",
+   "state": "live",
    "title": "Lateral Raise",
    "categories": [
     "Shoulders"
@@ -658,36 +728,63 @@
     "Cable lateral raise"
    ],
    "muscles": [
-    "Deltoid",
-    "Supraspinatus"
+    "Deltoid, middle part",
+    "Deltoid, front part",
+    "Supraspinatus",
+    "Upper trapezius",
+    "Serratus anterior",
+    "Lower trapezius"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
+   "latin": [
+    "M. deltoideus, pars acromialis",
+    "M. deltoideus, pars clavicularis",
+    "M. supraspinatus",
+    "M. trapezius, pars descendens",
+    "M. serratus anterior",
+    "M. trapezius, pars ascendens"
+   ],
+   "rig": "torso-front",
+   "file": "content/lateral-raise.json",
+   "swole": [
+    "S01",
+    "S02"
+   ],
+   "thumbAt": 34
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "overhead-press",
+   "state": "live",
    "title": "Overhead Press",
    "categories": [
     "Shoulders"
    ],
    "exercises": [
-    "Machine shoulder press",
-    "Dumbbell shoulder press"
+    "Machine overhead press",
+    "Dumbbell overhead press"
    ],
    "muscles": [
-    "Deltoid",
+    "Deltoid, front part",
+    "Deltoid, middle part",
     "Triceps",
-    "Trapezius"
+    "Upper trapezius",
+    "Serratus anterior",
+    "Supraspinatus"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
+   "latin": [
+    "M. deltoideus, pars clavicularis",
+    "M. deltoideus, pars acromialis",
+    "M. triceps brachii",
+    "M. trapezius, pars descendens",
+    "M. serratus anterior",
+    "M. supraspinatus"
+   ],
+   "rig": "torso-front",
+   "file": "content/overhead-press.json",
+   "swole": [
+    "S04",
+    "S05"
+   ],
+   "thumbAt": 20
   },
   {
    "id": null,

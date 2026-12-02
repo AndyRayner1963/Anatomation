@@ -11,6 +11,18 @@ BAD_PHRASES = ['your physio', 'your shoulder rule']
 problems = []
 
 
+_RIGS = None
+def rig_names():
+    """Names registered as ANAT.rigs['name'] by the files in docs/js/rigs (a file may register more than one view)."""
+    global _RIGS
+    if _RIGS is None:
+        _RIGS = set()
+        rd = os.path.join(DOCS, 'js', 'rigs')
+        for fn in os.listdir(rd):
+            if fn.endswith('.js'):
+                _RIGS.update(re.findall(r"rigs\[['\"]([a-z0-9-]+)['\"]\]\s*=", open(os.path.join(rd, fn), encoding='utf-8').read()))
+    return _RIGS
+
 def bad(where, msg):
     problems.append('%s: %s' % (where, msg))
 
@@ -61,8 +73,8 @@ def check_family(fid, d):
             if c not in CATEGORIES: bad(w, 'unknown category %r' % c)
     if typ('exercises', list, 'a list'):
         if not d['exercises'] or not all(nonempty(x) for x in d['exercises']): bad(w, 'exercises must be non-empty strings')
-    if isinstance(d.get('rig'), str) and not os.path.exists(os.path.join(DOCS, 'js', 'rigs', d['rig'] + '.js')):
-        bad(w, 'no rig file docs/js/rigs/%s.js' % d['rig'])
+    if isinstance(d.get('rig'), str) and d['rig'] not in rig_names():
+        bad(w, "no file in docs/js/rigs registers the rig '%s'" % d['rig'])
     if typ('loopSeconds', (int, float), 'a number') and not d['loopSeconds'] > 0: bad(w, 'loopSeconds must be positive')
     if typ('thumbAt', (int, float), 'a number') and not 0 <= d['thumbAt'] <= 100: bad(w, 'thumbAt outside 0 to 100')
     if typ('summary', list, 'a list of paragraphs') and (not d['summary'] or not all(nonempty(x) for x in d['summary'])):

@@ -1,0 +1,382 @@
+{
+ "id": "hip-thrust",
+ "title": "Hip Thrust",
+ "subtitle": "Gluteus maximus works hardest with the hip straight, at the top",
+ "categories": [
+  "Legs"
+ ],
+ "exercises": [
+  "Hip thrust"
+ ],
+ "rig": "leg-side",
+ "view": "Left leg from the inside; upper back on a bench, bar across the hips.",
+ "loopSeconds": 5,
+ "thumbAt": 40,
+ "brief": "With the upper back on a bench and a bar across the hips, the hips are driven up until trunk and thighs are in line. Gluteus maximus straightens the hip and is loaded most at the top.",
+ "summary": [
+  "In the hip thrust the upper back rests across the edge of a bench, the feet are flat on the floor and a bar lies across the front of the hips. The hips are lowered towards the floor and driven up until the trunk and thighs are in line, then lowered again. The bar may run in a guided frame (a Smith machine) or be free; the muscles' work is the same. The bar is drawn end on; the frame is not drawn.",
+  "Gluteus maximus, the large buttock muscle, straightens the hip (hip extension). The hamstrings run from the sitting bone (ischial tuberosity) across the back of the hip and the knee, so they both straighten the hip and bend the knee. Adductor magnus, the largest of the inner-thigh muscles, runs from the sitting bone and the lower pubic bone to the back of the thigh bone and to a bump just above the inside of the knee (the adductor tubercle); it crosses the hip only. The vasti, three of the four quadriceps muscles on the front of the thigh, cross only the knee.",
+  "In thirteen trained women lifting a load they could lift ten times, gluteus maximus was about twice as active in the hip thrust as in the back squat (lower part: mean 86.8% against 45.4% of a maximal voluntary contraction). Biceps femoris, the outer hamstring, was also more active (40.8% against 14.9%), while vastus lateralis did not differ (99.5% against 110%) [2]. A review of twelve studies found greater gluteus maximus activity in the hip thrust than in the squat and the deadlift, and the same order of activity in every version: gluteus maximus, then the back muscles (erector spinae), then the hamstrings, then the quadriceps [1].",
+  "The review notes that gluteus maximus activity is higher with the hip straight, at the end of the lift, and that the load on the hip extensors is greatest there [1]. A squat or lunge is the opposite: the hip is most bent, and the load greatest, at the bottom. The review also points out that maximal contractions for these studies are often tested with the hip straight, close to the top of a hip thrust, which may inflate its figures [1].",
+  "The knee stays bent near 90° throughout. The review's authors argue that this keeps the hamstrings short at the knee end, which may limit how much force they can add and leaves more of the work to gluteus maximus [1]. The quadriceps are active because the knees must be held against the push of the floor.",
+  "Moving the feet further from the bench straightens the knee a little. In one small study of seven trainers at 40% of their maximum, this raised biceps femoris and semitendinosus activity and lowered quadriceps activity [1][3]. The review says gluteus maximus did not change [1], but another review lists the feet-away version lower for gluteus maximus (51% against 82% for the usual version) [4]. Both figures come from the same small study.",
+  "Gluteus medius, on the outer side of the hip, is not drawn: this side view cannot show it. It was active (about 45%) and did not differ between foot positions [1][3]."
+ ],
+ "structures": [
+  {
+   "id": "gluteus_max",
+   "name": "Gluteus maximus",
+   "latin": "M. gluteus maximus",
+   "colour": "#4f63c6",
+   "act": "glute"
+  },
+  {
+   "id": "hamstrings",
+   "name": "Hamstrings",
+   "latin": "Mm. semitendinosus, semimembranosus et biceps femoris",
+   "colour": "#4e9a5a",
+   "act": "ham"
+  },
+  {
+   "id": "adductor_magnus",
+   "name": "Adductor magnus",
+   "latin": "M. adductor magnus",
+   "colour": "#8a5fb0",
+   "act": "add"
+  },
+  {
+   "id": "vasti",
+   "name": "Quadriceps, three vasti",
+   "latin": "Mm. vastus lateralis, medialis et intermedius",
+   "colour": "#c0504d",
+   "act": "quad"
+  }
+ ],
+ "drawOrder": [
+  "hamstrings",
+  "adductor_magnus",
+  "gluteus_max",
+  "vasti"
+ ],
+ "variantLabel": "Feet",
+ "variants": [
+  {
+   "id": "standard",
+   "label": "Shins upright",
+   "pose": {
+    "mode": "bridge",
+    "pivot": [
+     64,
+     255
+    ],
+    "backLen": 140,
+    "backAt": -44,
+    "foot": [
+     320,
+     400
+    ],
+    "footAngle": 0,
+    "props": [
+     "bench",
+     "bar",
+     "floor"
+    ],
+    "barAt": [
+     34,
+     14
+    ],
+    "trunkLen": 160,
+    "head": false,
+    "forceText": "floor push",
+    "forceAlign": "middle",
+    "frame": [
+     6,
+     130,
+     400,
+     290
+    ]
+   },
+   "gain": {},
+   "note": "Feet placed so the shins are about upright at the top. Drawn: hip from about 97° bent to straight; knee about 96° to 117° bent."
+  },
+  {
+   "id": "feet-away",
+   "label": "Feet further away",
+   "pose": {
+    "mode": "bridge",
+    "pivot": [
+     26,
+     255
+    ],
+    "backLen": 140,
+    "backAt": -44,
+    "foot": [
+     322,
+     400
+    ],
+    "footAngle": 0,
+    "props": [
+     "bench",
+     "bar",
+     "floor"
+    ],
+    "barAt": [
+     34,
+     14
+    ],
+    "trunkLen": 160,
+    "head": false,
+    "forceText": "floor push",
+    "forceAlign": "middle"
+   },
+   "gain": {
+    "hamstrings": 1.3,
+    "vasti": 0.7
+   },
+   "note": "Feet further from the bench: knee about 80° bent at the top instead of 96°, so the hamstrings are longer. Hamstrings more active, quadriceps less [1][3]; sources differ on gluteus maximus [1][4], so its bar is unchanged."
+  }
+ ],
+ "tracks": {
+  "tilt": [
+   [
+    0,
+    55
+   ],
+   [
+    40,
+    7
+   ],
+   [
+    55,
+    7
+   ],
+   [
+    100,
+    55
+   ]
+  ],
+  "force": [
+   [
+    0,
+    0.7
+   ],
+   [
+    40,
+    1
+   ],
+   [
+    55,
+    1
+   ],
+   [
+    100,
+    0.7
+   ]
+  ],
+  "cop": [
+   [
+    0,
+    0.3
+   ],
+   [
+    50,
+    0.25
+   ],
+   [
+    100,
+    0.3
+   ]
+  ]
+ },
+ "activity": {
+  "glute": [
+   [
+    0,
+    0.15
+   ],
+   [
+    20,
+    0.55
+   ],
+   [
+    40,
+    1
+   ],
+   [
+    55,
+    0.95
+   ],
+   [
+    75,
+    0.5
+   ],
+   [
+    100,
+    0.15
+   ]
+  ],
+  "ham": [
+   [
+    0,
+    0.1
+   ],
+   [
+    20,
+    0.3
+   ],
+   [
+    40,
+    0.5
+   ],
+   [
+    55,
+    0.45
+   ],
+   [
+    75,
+    0.3
+   ],
+   [
+    100,
+    0.1
+   ]
+  ],
+  "add": [
+   [
+    0,
+    0.1
+   ],
+   [
+    20,
+    0.25
+   ],
+   [
+    40,
+    0.4
+   ],
+   [
+    55,
+    0.35
+   ],
+   [
+    75,
+    0.25
+   ],
+   [
+    100,
+    0.1
+   ]
+  ],
+  "quad": [
+   [
+    0,
+    0.25
+   ],
+   [
+    20,
+    0.45
+   ],
+   [
+    40,
+    0.7
+   ],
+   [
+    55,
+    0.65
+   ],
+   [
+    75,
+    0.45
+   ],
+   [
+    100,
+    0.25
+   ]
+  ]
+ },
+ "readouts": [
+  "hip",
+  "knee",
+  "hams"
+ ],
+ "readoutLabels": {
+  "hip": "Hip",
+  "knee": "Knee",
+  "hams": "Hamstrings"
+ },
+ "phases": [
+  {
+   "from": 0,
+   "to": 40,
+   "name": "Driving up",
+   "short": "Up",
+   "joints": "Hip from about 97° bent to straight, as the trunk swings level on the bench; knee about 117° to 96° bent; feet flat.",
+   "active": "Gluteus maximus straightens the hip, shortening under load (concentric work), with help from the hamstrings and adductor magnus. Effort rises towards the top. The quadriceps hold the bent knee against the floor's push.",
+   "cite": "Gluteus maximus more active than in squats; hamstrings less; quadriceps active [1][2]. Effort rising to the top [1]. The shape of the bars and the drawn angles are from memory and the drawing, not a study; adductor magnus from memory."
+  },
+  {
+   "from": 40,
+   "to": 55,
+   "name": "Top",
+   "short": "Top",
+   "joints": "Hip straight, trunk and thighs in line; knee about 96° bent, shin about upright.",
+   "active": "Gluteus maximus at its highest, holding the hip straight under the bar. The hamstrings are short at the knee end and add less.",
+   "cite": "Highest activity and load with the hip straight [1]. Hamstrings limited by the bent knee: the review authors' argument [1], not a measurement."
+  },
+  {
+   "from": 55,
+   "to": 100,
+   "name": "Lowering",
+   "short": "Down",
+   "joints": "Hip bends back to about 97° as the hips lower towards the floor; the knee bends a little more.",
+   "active": "The same muscles lengthen under load (eccentric work) to control the lowering, with activity falling as the hip bends.",
+   "cite": "No source read measured the lowering phase; levels from memory."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Krause Neto W, Vieira TL, Gama EF. Barbell hip thrust, muscular activation and performance: a systematic review. Journal of Sports Science and Medicine 2019;18(2):198-206. Twelve studies (2015 to 2018). Hip thrust above squat and deadlift for gluteus maximus; excitation order gluteus maximus, erector spinae, hamstrings, quadriceps; pooled ranges gluteus maximus 55-105, biceps femoris 40-85, vastus lateralis 35-100, gluteus medius 45% MVIC. Gluteus maximus higher with the hip at 0°; demand highest at the end of the lift; MVIC position close to the top may inflate figures; feet forward raised biceps femoris and semitendinosus and lowered the quadriceps without changing gluteus maximus; knee near 90° may limit the hamstrings (authors' argument). No adductor data. Full text read through a page-summary tool.",
+   "url": "https://www.jssm.org/jssm-18-198.xml-Fulltext",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Contreras B and others (authors from memory). A comparison of gluteus maximus, biceps femoris, and vastus lateralis electromyographic activity in the back squat and barbell hip thrust exercises. Journal of Applied Biomechanics 2015;31(6):452-458. Thirteen trained women, 10RM. Mean EMG hip thrust against squat: upper gluteus maximus 69.5 against 29.4%, lower 86.8 against 45.4%, biceps femoris 40.8 against 14.9%, vastus lateralis 99.5 against 110% (no difference). Abstract read.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26214739/",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Collazo García CL, Rueda J, Suárez Luginick B, Navarro E. Differences in the electromyographic activity of lower-body muscles in hip thrust variations. Journal of Strength and Conditioning Research 2020;34(9):2449-2455. Seven personal trainers, 40% 1RM, four variations differing in foot position and direction of force; EMG differed in every muscle except gluteus medius. Abstract read; no figures or directions in it (those are from [1]).",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30335717/",
+   "checked": true
+  },
+  {
+   "n": 4,
+   "text": "Krause Neto W, Soares EG, Vieira TL, Aguiar R, Chola TA, Sampaio VDL, Gama EF. Gluteus maximus activation during common strength and hypertrophy exercises: a systematic review. Journal of Sports Science and Medicine 2020;19(1):195-203. Traditional barbell hip thrust 82.37 ± 18.65%, feet-away 51.38 ± 17.93% MVIC; all hip thrusts pooled 75.41 ± 18.49% (5 studies, 58 people). Page read through a page-summary tool.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7039033",
+   "checked": true
+  },
+  {
+   "n": 5,
+   "text": "Attachments and actions of the muscles drawn, including adductor magnus as a hip extensor: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System). The shapes of the activity bars through the movement. From memory.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "Activity bars are relative (low, moderate, high), shaped from the studies' whole-lift figures and the review's statement that effort peaks at the top [1][2]. No source read gave activity through the movement, so the shapes are not measured traces.",
+  "Adductor magnus was not measured in any hip thrust source read; its bar is from memory of its action as a hip extensor.",
+  "The joint angles come from a drawn set-up: bench about 40 cm high, pivot under the shoulder blades, feet fixed. Real set-ups differ. The hips are drawn lowering to about 97° of hip bend.",
+  "Sources disagree on whether moving the feet away changes gluteus maximus [1][4]; the bar is left unchanged. Both rest on one study of seven people.",
+  "Gluteus medius is not drawn: it lies on the outer side of the hip, out of this view.",
+  "Gluteus maximus lies on the outer side of the hip. From the inside it would be hidden by the pelvis, so it is drawn as if seen through. Adductor magnus is drawn as one narrow band; it is really a broad sheet.",
+  "The other leg, the arms, the head and the bar's frame are not drawn; the bar is shown end on, without its plates, and the trunk is a plain outline. With the feet further away the trunk runs out of the picture at the left.",
+  "Bones are simplified. The kneecap slides round the end of the thigh bone by a fixed rule, and the foot is drawn as rigid blocks."
+ ],
+ "swole": {
+  "P07": "standard"
+ },
+ "checked": false
+}

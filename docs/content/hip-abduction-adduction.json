@@ -1,0 +1,358 @@
+{
+ "id": "hip-abduction-adduction",
+ "title": "Hip Abduction and Adduction",
+ "subtitle": "Which muscles open and close the thighs when the hip is bent",
+ "categories": [
+  "Legs"
+ ],
+ "exercises": [
+  "Seated hip abduction",
+  "Seated hip adduction"
+ ],
+ "rig": "hip-above",
+ "view": "From above, seated. Muscles on the left leg only.",
+ "loopSeconds": 4,
+ "thumbAt": 40,
+ "brief": "Seen from above, seated. One machine opens the thighs against pads outside the knees, the other closes them.",
+ "summary": [
+  "Both machines are used sitting, with the hips bent about 90°. Moving the knees apart is hip abduction (moving the thigh away from the midline); bringing them together is hip adduction. With the hips bent the thighs swing in a level plane, so the picture looks straight down on the lap: the back of the pelvis is at the top and the knees at the bottom. The shins hang straight down, so each is seen end on at the knee.",
+  "Opening: gluteus medius runs from the outer face of the hip bone to the greater trochanter, the bony knob on the outside of the upper thigh bone; gluteus minimus lies beneath it and is drawn with it. Gluteus maximus, the large buttock muscle, runs from the back of the pelvis and the sacrum (the triangular bone at the base of the spine) to the upper thigh bone and to the iliotibial band, a strap of tough tissue down the outside of the thigh. Tensor fasciae latae (TFL) runs from the front of the hip-bone crest into the same band.",
+  "Bending the hip changes which of these muscles open the thigh. In 27 men holding hip abduction at different hip angles, activity in both parts of gluteus maximus rose as the hip bent towards 80°, TFL activity fell, and gluteus medius did not change [2]. On a hip abductor machine in 11 men, gluteus medius was more active than TFL, and the ratio of the two was higher than in side-lying leg raises or the clam exercise [1]. The upper part of gluteus maximus is the part most used in exercises that include abduction or outward turning of the hip [3]. The drawing shows why: with the hip bent, the rear fibres of gluteus medius and of gluteus maximus lie behind the hip and shorten as the knee swings out, while the front fibres of gluteus medius and TFL lie nearly in line with the movement and gain little. That the front fibres and TFL lose leverage in this position is standard anatomy, from memory [7]; models show that bending the hip changes the actions of many hip muscles, some even reversing their turning action [4][5].",
+  "Closing: the adductors run from the pubic bone and the sitting bone (ischial tuberosity, the bone you sit on) to the inside and back of the thigh bone. Adductor longus, brevis and pectineus are drawn as one; adductor magnus is the large deep one, its rear part reaching the adductor tubercle above the inner knee; gracilis is the long thin one that crosses the knee as well. In 16 people squeezing the thighs together, the turning effort they could produce was lower with the hip bent 90° than at 0° or 45°, but adductor longus activity did not change [6]. No study of the seated adduction machine was read for this page, so the levels of the three adductors here are from memory.",
+  "On each machine the muscles on the other side, which would move the thighs the other way, are shown pale: they do little."
+ ],
+ "structures": [
+  {
+   "id": "gluteus_med",
+   "name": "Gluteus medius",
+   "latin": "Mm. gluteus medius et minimus",
+   "colour": "#3a9a9a",
+   "act": "abd"
+  },
+  {
+   "id": "gluteus_max",
+   "name": "Gluteus maximus",
+   "latin": "M. gluteus maximus",
+   "colour": "#4f63c6",
+   "act": "abd"
+  },
+  {
+   "id": "tfl",
+   "name": "Tensor fasciae latae",
+   "latin": "M. tensor fasciae latae",
+   "colour": "#d0872a",
+   "act": "abd"
+  },
+  {
+   "id": "adductor_longus",
+   "name": "Short adductors",
+   "latin": "Mm. adductor longus, adductor brevis et pectineus",
+   "colour": "#c0504d",
+   "act": "add"
+  },
+  {
+   "id": "adductor_magnus",
+   "name": "Adductor magnus",
+   "latin": "M. adductor magnus",
+   "colour": "#8a5fb0",
+   "act": "add"
+  },
+  {
+   "id": "gracilis",
+   "name": "Gracilis",
+   "latin": "M. gracilis",
+   "colour": "#4e9a5a",
+   "act": "add"
+  }
+ ],
+ "variantLabel": "Machine",
+ "variants": [
+  {
+   "id": "abduction",
+   "label": "Abduction",
+   "pose": {
+    "pads": "outside",
+    "seat": true,
+    "spread": "open",
+    "act": {
+     "add": "idle"
+    },
+    "zoom": 1.12,
+    "top": 122,
+    "frame": [
+     0,
+     8,
+     400,
+     328
+    ]
+   },
+   "gain": {
+    "gluteus_max": 0.85,
+    "tfl": 0.45
+   },
+   "note": "Pads on the outside of the knees. The thighs open from nearly together to 40° each side and close again under control. The range is chosen, not measured."
+  },
+  {
+   "id": "adduction",
+   "label": "Adduction",
+   "pose": {
+    "pads": "inside",
+    "seat": true,
+    "spread": "close",
+    "act": {
+     "abd": "idle"
+    }
+   },
+   "gain": {
+    "adductor_magnus": 0.8,
+    "gracilis": 0.6
+   },
+   "note": "Pads on the inside of the knees. The loop starts with the thighs open 40° each side; they close to nearly together and open again under control. The range is chosen, not measured."
+  }
+ ],
+ "tracks": {
+  "open": [
+   [
+    0,
+    3
+   ],
+   [
+    40,
+    40
+   ],
+   [
+    50,
+    40
+   ],
+   [
+    90,
+    3
+   ],
+   [
+    100,
+    3
+   ]
+  ],
+  "close": [
+   [
+    0,
+    40
+   ],
+   [
+    40,
+    3
+   ],
+   [
+    50,
+    3
+   ],
+   [
+    90,
+    40
+   ],
+   [
+    100,
+    40
+   ]
+  ]
+ },
+ "activity": {
+  "abd": [
+   [
+    0,
+    0.35
+   ],
+   [
+    20,
+    0.6
+   ],
+   [
+    40,
+    0.85
+   ],
+   [
+    50,
+    0.85
+   ],
+   [
+    70,
+    0.6
+   ],
+   [
+    90,
+    0.4
+   ],
+   [
+    100,
+    0.35
+   ]
+  ],
+  "add": [
+   [
+    0,
+    0.35
+   ],
+   [
+    20,
+    0.6
+   ],
+   [
+    40,
+    0.85
+   ],
+   [
+    50,
+    0.85
+   ],
+   [
+    70,
+    0.6
+   ],
+   [
+    90,
+    0.4
+   ],
+   [
+    100,
+    0.35
+   ]
+  ],
+  "idle": [
+   [
+    0,
+    0.05
+   ],
+   [
+    50,
+    0.07
+   ],
+   [
+    100,
+    0.05
+   ]
+  ]
+ },
+ "readouts": [
+  "spread",
+  "between"
+ ],
+ "readoutLabels": {
+  "spread": "Each thigh",
+  "between": "Between thighs"
+ },
+ "labels": [
+  {
+   "text": "Greater",
+   "text2": "trochanter",
+   "anchor": "trochanter",
+   "dx": 58,
+   "dy": -34,
+   "align": "start"
+  },
+  {
+   "text": "Sacrum",
+   "anchor": "sacrum",
+   "dx": -62,
+   "dy": -16,
+   "align": "end"
+  }
+ ],
+ "phases": [
+  {
+   "from": 0,
+   "to": 40,
+   "name": "Working stroke",
+   "short": "Work",
+   "joints": "Abduction: thighs open from 3° to 40° each side. Adduction: thighs close from 40° to 3° each side. Hips held at 90° bent, knees at 90°.",
+   "active": "Abduction: gluteus medius and gluteus maximus high, TFL lower. Adduction: the short adductors high, adductor magnus and gracilis working with them. The other side's muscles pale.",
+   "cite": "Gluteus medius above TFL on an abductor machine [1]; gluteus maximus up and TFL down with the hip bent [2]; upper gluteus maximus in abduction exercises [3]. Adductor levels are from memory; adductor longus activity unchanged at 90° hip bend [6]. Range of movement chosen, from memory."
+  },
+  {
+   "from": 40,
+   "to": 50,
+   "name": "End of the stroke",
+   "short": "",
+   "joints": "Abduction: 40° each side, 80° between the thighs. Adduction: knees nearly together.",
+   "active": "Effort held at its highest.",
+   "cite": "Where the effort peaks in the range is not from a study; from memory."
+  },
+  {
+   "from": 50,
+   "to": 90,
+   "name": "Return",
+   "short": "Return",
+   "joints": "Back to the starting position under control.",
+   "active": "The same muscles, lengthening under load (eccentric work), at lower activity.",
+   "cite": "Both phases were measured on the abductor machine [1], but the abstract does not compare them; lower activity on the return is from memory."
+  },
+  {
+   "from": 90,
+   "to": 100,
+   "name": "Start",
+   "short": "Start",
+   "joints": "Starting position held briefly.",
+   "active": "Low to moderate: the weight still pulls on the pads.",
+   "cite": "From memory."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "de Almeida Paz I, Frigotto MF, Cardoso CA, Rabello R, Rodrigues R. Hip abduction machine is better than free weights to target the gluteus medius while minimizing tensor fascia latae activation. Journal of Bodywork and Movement Therapies 2022;30:160-167. Eleven men; side-lying hip abduction, clam and hip abductor machine. Abstract read; it does not say how the machine's seat was set.",
+   "url": "https://doi.org/10.1016/j.jbmt.2022.01.001",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Fujisawa H, Suzuki H, Yamaguchi E, Yoshiki H, Wada Y, Watanabe A. Hip muscle activity during isometric contraction of hip abduction. Journal of Physical Therapy Science 2014;26(2):187-190. 27 men; hip bent 0° to 80°; upper and lower gluteus maximus, TFL, gluteus medius. Abstract read.",
+   "url": "https://doi.org/10.1589/jpts.26.187",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Selkowitz DM, Beneck GJ, Powers CM. Comparison of electromyographic activity of the superior and inferior portions of the gluteus maximus muscle during common therapeutic exercises. Journal of Orthopaedic and Sports Physical Therapy 2016;46(9):794-799. Twenty people; fine-wire electrodes; 11 exercises. Abstract read.",
+   "url": "https://doi.org/10.2519/jospt.2016.6493",
+   "checked": true
+  },
+  {
+   "n": 4,
+   "text": "Delp SL, Hess WE, Hungerford DS, Jones LC. Variation of rotation moment arms with hip flexion. Journal of Biomechanics 1999;32(5):493-501. Four cadavers and a computer model; some hip muscles switch from turning the thigh outwards to turning it inwards as the hip bends. Abstract read.",
+   "url": "https://doi.org/10.1016/s0021-9290(99)00032-9",
+   "checked": true
+  },
+  {
+   "n": 5,
+   "text": "Dostal WF, Soderberg GL, Andrews JG. Actions of hip muscles. Physical Therapy 1986;66(3):351-361. A three-dimensional model; several hip muscles change their action between 0°, 40° and 90° of hip flexion. Abstract read; it does not name the muscles.",
+   "url": "https://doi.org/10.1093/ptj/66.3.351",
+   "checked": true
+  },
+  {
+   "n": 6,
+   "text": "Marušič J, Cvjetičanin O, Šarabon N. Joint torque and electromyographic activity during eccentric exercise for hip adductors at different hip flexion angles. PLoS One 2025;20(11):e0336699. Sixteen people; hip bent 0°, 45° and 90°; peak torque lower at 90°, adductor longus activity unchanged. Abstract read.",
+   "url": "https://doi.org/10.1371/journal.pone.0336699",
+   "checked": true
+  },
+  {
+   "n": 7,
+   "text": "Attachments and actions of the muscles drawn, and the loss of opening leverage of the front of gluteus medius and of TFL when the hip is bent: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System). From memory.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "Activity bars are relative (low, moderate, high), shaped from the studies listed; the adductor levels are from memory, as no study of the seated adduction machine was read.",
+  "The range of movement (3° to 40° each side) and the place in the range where effort peaks are chosen, not measured. Machines differ.",
+  "Piriformis and the other short muscles behind the hip, which turn the thigh outwards, are left out. Textbooks say they help open the thighs when the hip is bent; that was not checked here.",
+  "The pelvis is drawn without tilt, upright on the seat. The trunk above the pelvis and the feet are not drawn, so that the pelvis can be seen.",
+  "From above, gluteus maximus and gluteus medius lie beneath and beside the hip bone; they are drawn over it, as if seen through. The adductors lie beneath the thigh bones and are drawn under them.",
+  "Seen from above, gluteus medius lies on the side of the hip bone and is seen almost edge on, so it looks narrow; it is a broad fan.",
+  "The shins hang straight down and are seen end on, as a disc at each knee. The pads are drawn at the knees only, without the machine's arms.",
+  "Adductor longus, brevis and pectineus are drawn as one muscle; gluteus minimus is drawn with gluteus medius. The iliotibial band is drawn as the tendon of TFL; the part of gluteus maximus that also joins it is not shown separately.",
+  "Bones are simplified: the thigh bone is a line with knobs, and the hip bones seen from above are a schematic outline."
+ ],
+ "swole": {
+  "P08": "abduction",
+  "P09": "adduction"
+ },
+ "checked": false
+}

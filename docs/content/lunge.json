@@ -1,0 +1,562 @@
+{
+ "id": "lunge",
+ "title": "Lunge",
+ "subtitle": "The front leg lowers and lifts the body: hip and knee muscles share the work",
+ "categories": [
+  "Legs"
+ ],
+ "exercises": [
+  "Forward lunge",
+  "Reverse lunge",
+  "Walking lunge",
+  "Rear-foot-raised split squat"
+ ],
+ "rig": "leg-side",
+ "view": "Front leg from the inside; the rear leg drawn pale behind it.",
+ "loopSeconds": 5,
+ "thumbAt": 50,
+ "brief": "The front leg lowers and lifts the body. The quadriceps straighten the knee; gluteus maximus straightens the hip, hardest on the way up.",
+ "summary": [
+  "In a lunge the feet are set one in front of the other and the body is lowered until the rear knee nears the floor, then lifted again. The front leg does most of the work; the rear leg steadies the body. Only the lowering and lifting on a planted front foot are drawn. The step itself (forwards, backwards, or onwards in a walking lunge) is not.",
+  "The quadriceps, the four muscles on the front of the thigh, straighten the knee. Three of them, the vasti, cross only the knee. The fourth, rectus femoris, starts on the front lower spine of the hip bone (anterior inferior iliac spine) and so crosses the hip as well. Gluteus maximus, the large buttock muscle, straightens the hip (hip extension). The hamstrings run from the sitting bone (ischial tuberosity) across the back of the hip and the knee. Adductor magnus, the largest of the inner-thigh muscles, runs from the sitting bone and the lower pubic bone to the back of the thigh bone and to a bump just above the inside of the knee (the adductor tubercle); it crosses the hip only, and its rear part helps straighten the hip.",
+  "In twenty adults lunging forwards with a load they could lift twelve times, the quadriceps, gluteus maximus and gluteus medius were highly active and the hamstrings only moderately so. Gluteus maximus was far more active while rising (about 53 to 60% of a maximal voluntary contraction) than while lowering (about 17 to 23%) [1].",
+  "A longer step raised the activity of most muscles during the lowering, including the vasti, the hamstrings and gluteus maximus; rectus femoris did not change [1]. In another study a longer forward step placed the greatest demand on the hip extensors [3]. Leaning the trunk forward bent the hip further and raised the work of the hip extensors: gluteus maximus and biceps femoris (the outer hamstring) were more active than with the trunk upright. Leaning back did not change muscle activity [2].",
+  "Forward and reverse lunges are drawn as one picture. A forward lunge steps out and brakes the body on the front foot; a reverse lunge steps back. One small study of four people reported higher activity in the working muscles and a lower peak shearing force at the knee in the reverse lunge, but gave no figures [4]. Nothing read showed a difference in the joint angles that a drawing could show.",
+  "With the rear foot raised on a bench, the front leg did about 84% of the total vertical push against the floor and bench in 26 trained men, so this split squat works mainly one leg [5]. A review of gluteus maximus studies found similar activity in a split squat (about 70%) and in two lunges (66 to 67%), from different studies with different loads [6].",
+  "Gluteus medius, on the outer side of the hip, is not drawn: this side view cannot show it. It steadies the pelvis whenever one leg takes most of the weight, and it was highly active in the lunge study [1]."
+ ],
+ "structures": [
+  {
+   "id": "vasti",
+   "name": "Quadriceps, three vasti",
+   "latin": "Mm. vastus lateralis, medialis et intermedius",
+   "colour": "#c0504d",
+   "act": "quad"
+  },
+  {
+   "id": "rectus_femoris",
+   "name": "Rectus femoris",
+   "latin": "M. rectus femoris",
+   "colour": "#d0872a",
+   "act": "rf"
+  },
+  {
+   "id": "gluteus_max",
+   "name": "Gluteus maximus",
+   "latin": "M. gluteus maximus",
+   "colour": "#4f63c6",
+   "act": "glute"
+  },
+  {
+   "id": "hamstrings",
+   "name": "Hamstrings",
+   "latin": "Mm. semitendinosus, semimembranosus et biceps femoris",
+   "colour": "#4e9a5a",
+   "act": "ham"
+  },
+  {
+   "id": "adductor_magnus",
+   "name": "Adductor magnus",
+   "latin": "M. adductor magnus",
+   "colour": "#8a5fb0",
+   "act": "add"
+  }
+ ],
+ "drawOrder": [
+  "hamstrings",
+  "adductor_magnus",
+  "gluteus_max",
+  "vasti",
+  "rectus_femoris"
+ ],
+ "variantLabel": "Type",
+ "variants": [
+  {
+   "id": "upright",
+   "label": "Trunk upright",
+   "pose": {
+    "mode": "fixed-foot",
+    "foot": [
+     292,
+     405
+    ],
+    "footAngle": 0,
+    "hip": [
+     178,
+     110
+    ],
+    "hipDir": 92,
+    "props": [
+     "floor"
+    ],
+    "trunkLen": 200,
+    "forceText": "floor push",
+    "forceAlign": "middle",
+    "other": {
+     "foot": [
+      42,
+      405
+     ],
+     "contact": "ball",
+     "ankleTrack": "rearAnkle"
+    },
+    "frame": [
+     0,
+     45,
+     400,
+     385
+    ]
+   },
+   "gain": {},
+   "note": "Forward, reverse and walking lunge. Drawn: front knee about 8° to 95° bent, trunk nearly upright. The step is not drawn."
+  },
+  {
+   "id": "lean",
+   "label": "Trunk forward",
+   "pose": {
+    "mode": "fixed-foot",
+    "foot": [
+     292,
+     405
+    ],
+    "footAngle": 0,
+    "hip": [
+     178,
+     110
+    ],
+    "hipDir": 92,
+    "props": [
+     "floor"
+    ],
+    "trunkLen": 200,
+    "forceText": "floor push",
+    "forceAlign": "middle",
+    "other": {
+     "foot": [
+      42,
+      405
+     ],
+     "contact": "ball",
+     "ankleTrack": "rearAnkle"
+    },
+    "track": {
+     "trunk": "trunkLean"
+    }
+   },
+   "gain": {
+    "gluteus_max": 1.15,
+    "hamstrings": 1.35
+   },
+   "note": "Trunk leaning about 30° forward at the bottom. The hip bends further, and gluteus maximus and the hamstrings work harder [2]. The lean drawn is illustrative."
+  },
+  {
+   "id": "rear-raised",
+   "label": "Rear foot raised",
+   "pose": {
+    "mode": "fixed-foot",
+    "foot": [
+     300,
+     405
+    ],
+    "footAngle": 0,
+    "hip": [
+     200,
+     120
+    ],
+    "hipDir": 92,
+    "props": [
+     "floor",
+     "rear-bench"
+    ],
+    "trunkLen": 200,
+    "forceText": "floor push",
+    "forceAlign": "middle",
+    "other": {
+     "foot": [
+      36,
+      255
+     ],
+     "contact": "instep",
+     "ankleTrack": "benchAnkle"
+    },
+    "track": {
+     "knee": "kneeRaised"
+    },
+    "rearBench": [
+     -40,
+     26
+    ]
+   },
+   "gain": {},
+   "note": "Rear foot on a bench about 42 cm high. The front leg does about 84% of the push [5]. Drawn: front knee about 18° to 100° bent."
+  }
+ ],
+ "tracks": {
+  "knee": [
+   [
+    0,
+    8
+   ],
+   [
+    45,
+    95
+   ],
+   [
+    55,
+    95
+   ],
+   [
+    100,
+    8
+   ]
+  ],
+  "kneeRaised": [
+   [
+    0,
+    18
+   ],
+   [
+    45,
+    100
+   ],
+   [
+    55,
+    100
+   ],
+   [
+    100,
+    18
+   ]
+  ],
+  "trunk": [
+   [
+    0,
+    2
+   ],
+   [
+    45,
+    6
+   ],
+   [
+    55,
+    6
+   ],
+   [
+    100,
+    2
+   ]
+  ],
+  "trunkLean": [
+   [
+    0,
+    5
+   ],
+   [
+    45,
+    30
+   ],
+   [
+    55,
+    30
+   ],
+   [
+    100,
+    5
+   ]
+  ],
+  "rearAnkle": [
+   [
+    0,
+    -10
+   ],
+   [
+    45,
+    10
+   ],
+   [
+    55,
+    10
+   ],
+   [
+    100,
+    -10
+   ]
+  ],
+  "benchAnkle": [
+   [
+    0,
+    -60
+   ],
+   [
+    45,
+    -45
+   ],
+   [
+    55,
+    -45
+   ],
+   [
+    100,
+    -60
+   ]
+  ],
+  "force": [
+   [
+    0,
+    0.55
+   ],
+   [
+    45,
+    0.65
+   ],
+   [
+    55,
+    0.7
+   ],
+   [
+    100,
+    0.55
+   ]
+  ],
+  "cop": [
+   [
+    0,
+    0.4
+   ],
+   [
+    50,
+    0.35
+   ],
+   [
+    100,
+    0.4
+   ]
+  ]
+ },
+ "activity": {
+  "quad": [
+   [
+    0,
+    0.15
+   ],
+   [
+    30,
+    0.45
+   ],
+   [
+    45,
+    0.7
+   ],
+   [
+    55,
+    0.85
+   ],
+   [
+    70,
+    0.8
+   ],
+   [
+    100,
+    0.15
+   ]
+  ],
+  "rf": [
+   [
+    0,
+    0.1
+   ],
+   [
+    45,
+    0.35
+   ],
+   [
+    55,
+    0.4
+   ],
+   [
+    70,
+    0.35
+   ],
+   [
+    100,
+    0.1
+   ]
+  ],
+  "glute": [
+   [
+    0,
+    0.1
+   ],
+   [
+    30,
+    0.25
+   ],
+   [
+    45,
+    0.35
+   ],
+   [
+    55,
+    0.6
+   ],
+   [
+    70,
+    0.85
+   ],
+   [
+    85,
+    0.6
+   ],
+   [
+    100,
+    0.1
+   ]
+  ],
+  "ham": [
+   [
+    0,
+    0.05
+   ],
+   [
+    45,
+    0.25
+   ],
+   [
+    55,
+    0.3
+   ],
+   [
+    70,
+    0.35
+   ],
+   [
+    100,
+    0.05
+   ]
+  ],
+  "add": [
+   [
+    0,
+    0.05
+   ],
+   [
+    45,
+    0.25
+   ],
+   [
+    55,
+    0.35
+   ],
+   [
+    70,
+    0.4
+   ],
+   [
+    100,
+    0.05
+   ]
+  ]
+ },
+ "readouts": [
+  "hip",
+  "knee",
+  "ankle",
+  "trunk"
+ ],
+ "readoutLabels": {
+  "hip": "Hip",
+  "knee": "Knee",
+  "trunk": "Trunk"
+ },
+ "phases": [
+  {
+   "from": 0,
+   "to": 45,
+   "name": "Lowering",
+   "short": "Down",
+   "joints": "Front knee about 8° to 95° bent; front hip about 32° to 95° bent (more with the trunk forward); front ankle bends foot-up; rear knee drops towards the floor.",
+   "active": "The quadriceps and gluteus maximus lengthen under load (eccentric work) to control the lowering. Gluteus maximus is only lightly active; the quadriceps work harder as the knee bends. A longer step raises the activity of most muscles here.",
+   "cite": "Lowering activity and the step-length effect [1]. Front knee range and the rear leg are drawn illustrations, not from a study. The rise of quadriceps activity with knee bend is from memory of mechanics."
+  },
+  {
+   "from": 45,
+   "to": 55,
+   "name": "Bottom",
+   "short": "Bottom",
+   "joints": "Front knee about 95° bent, front shin leaning slightly forward; rear knee just above the floor.",
+   "active": "The lowering turns into lifting. The quadriceps are near their peak; gluteus maximus switches on strongly.",
+   "cite": "Activity levels around the turn are from memory; the step from low to high gluteus maximus activity follows the lowering and rising figures in [1]."
+  },
+  {
+   "from": 55,
+   "to": 100,
+   "name": "Rising",
+   "short": "Up",
+   "joints": "Front knee and hip straighten back to the start; the trunk returns towards upright.",
+   "active": "Gluteus maximus straightens the hip and the quadriceps straighten the knee, both shortening under load (concentric work). Gluteus maximus is far more active than when lowering. The hamstrings and adductor magnus help straighten the hip.",
+   "cite": "Gluteus maximus higher while rising [1]; hamstrings moderate [1]. Adductor magnus is from memory: no source read measured it."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Escamilla RF and others. Effects of step length and stride variation during forward lunges on lower-extremity muscle activity. Journal of Functional Morphology and Kinesiology 2025;10(1):42. 20 healthy adults, 12RM, surface EMG of the front leg as % MVIC. Long against short step, lowering: vastus lateralis 40 against 31, vastus medialis 39 against 33, semitendinosus 22 against 13, biceps femoris 18 against 8, gluteus maximus 23 against 17; rectus femoris 21 against 20 (no difference). Rising: gluteus maximus 53 against 60 (no difference). Quadriceps, gluteus maximus and medius high to very high; hamstrings, gastrocnemius and adductor longus moderate. Full text read through a page-summary tool.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11843896/",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Farrokhi S, Pollard CD, Souza RB, Chen YJ, Reischl S, Powers CM. Trunk position influences the kinematics, kinetics, and muscle activity of the lead lower extremity during the forward lunge exercise. Journal of Orthopaedic and Sports Physical Therapy 2008;38(7):403-409. Ten healthy adults. Trunk forward: more hip flexion, hip extensor and ankle plantarflexor impulse, and gluteus maximus and biceps femoris EMG; trunk back: no change in muscle activity. Abstract read; the size of the lean was not given in it.",
+   "url": "https://scholar.usuhs.edu/en/publications/trunk-position-influences-the-kinematics-kinetics-and-muscle-acti/",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Riemann B, Congleton A, Ward R, Davies GJ. Biomechanical comparison of forward and lateral lunges at varying step lengths. Journal of Sports Medicine and Physical Fitness 2013;53(2):130-138. 32 young adults. Forward lunges, particularly with a step of 60% of body height, placed the greatest demands on the hip extensors. Abstract read.",
+   "url": "https://scholars.georgiasouthern.edu/en/publications/biomechanical-comparison-of-forward-and-lateral-lunges-at-varying/",
+   "checked": true
+  },
+  {
+   "n": 4,
+   "text": "Park S and others. Comparative analysis of lunge techniques: forward, reverse, walking lunge. 34th International Conference of Biomechanics in Sports, 2016 (ISBS proceedings). Four participants; reverse lunge had higher agonist activity with a relatively low peak knee shearing force. Abstract read; no figures in it.",
+   "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/6941",
+   "checked": true
+  },
+  {
+   "n": 5,
+   "text": "Helme M, Emmonds S, Low C. Is the rear foot elevated split squat unilateral? An investigation into the kinetic and kinematic demands. Journal of Strength and Conditioning Research 2022;36(7):1781-1787. 26 trained men, 5RM; the front foot gave 84.36 ± 3.6% of total vertical force. Abstract read; no joint angles in it.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32796420/",
+   "checked": true
+  },
+  {
+   "n": 6,
+   "text": "Krause Neto W, Soares EG, Vieira TL, Aguiar R, Chola TA, Sampaio VDL, Gama EF. Gluteus maximus activation during common strength and hypertrophy exercises: a systematic review. Journal of Sports Science and Medicine 2020;19(1):195-203. In-line lunge 67 ± 11% and traditional lunge 66 ± 13% MVIC (one study, 10RM); split squat 70 ± 15% MVIC (one study, 3RM). Page read through a page-summary tool.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7039033",
+   "checked": true
+  },
+  {
+   "n": 7,
+   "text": "Attachments and actions of the muscles drawn, including adductor magnus as a hip extensor: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System). The shapes of the activity bars between the figures read. From memory.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "Activity bars are relative (low, moderate, high). They are shaped from the lowering and rising figures in [1] and from memory of mechanics between them; they are not a measured trace. Variant differences show direction only, not size.",
+  "The step is not animated: only the lowering and lifting on a planted front foot are drawn. Forward, reverse and walking lunges share one picture, because nothing read showed a difference in joint angles a drawing could show; the reverse lunge's reported higher activity [4] is from a four-person abstract without figures and is not drawn.",
+  "Joint angles are illustrative, not from a study. The trunk lean of the forward variant (about 30° at the bottom) is chosen for the drawing; the study did not state its size in the abstract read [2]. How far the front knee travels over the foot was not found and is drawn moderate.",
+  "Step length is fixed in the drawing. A longer step raises activity in most muscles while lowering [1] and loads the hip extensors more [3].",
+  "Adductor magnus activity in the lunge was not measured in any source read (one measured adductor longus, a different inner-thigh muscle, as moderate [1]); its bar is from memory.",
+  "Gluteus medius is not drawn: it lies on the outer side of the hip, out of this view. It steadies the pelvis on the front leg and was highly active [1].",
+  "Gluteus maximus lies on the outer side of the hip. From the inside it would be hidden by the pelvis, so it is drawn as if seen through. Adductor magnus is drawn as one narrow band; it is really a broad sheet that covers much of the inner thigh.",
+  "The rear leg is drawn pale, as bones and outline only, behind the front leg; from the inside of the front leg it would really be nearer the viewer. Its share of the load is shown only for the raised-foot version [5]; for the floor lunge it was not found.",
+  "Bones are simplified. The kneecap slides round the end of the thigh bone by a fixed rule, and the foot is drawn as rigid blocks."
+ ],
+ "swole": {
+  "P03": "upright",
+  "P05": "upright",
+  "P04": "upright",
+  "P06": "rear-raised"
+ },
+ "checked": false
+}

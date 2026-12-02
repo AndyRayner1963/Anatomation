@@ -1,0 +1,380 @@
+{
+ "id": "sumo-squat",
+ "title": "Sumo Squat",
+ "subtitle": "What a wide, turned-out stance changes at the hip",
+ "categories": [
+  "Legs"
+ ],
+ "exercises": [
+  "Sumo squat"
+ ],
+ "rig": "hip-front",
+ "view": "From the front. Muscles on the left leg only.",
+ "loopSeconds": 5,
+ "thumbAt": 40,
+ "brief": "Feet wide and turned out, knees pushed out over the toes. Watch the thighs swing out as the hips drop.",
+ "summary": [
+  "In a sumo squat the feet are set well wider than the shoulders and the toes are turned out. As you lower, the knees travel out over the toes, so the thigh bones swing out to the sides (hip abduction, moving the thigh away from the midline) and turn outwards (external rotation) as well as bending forwards at the hip. The drawing works these angles out from the knee bend, with the feet fixed on the floor.",
+  "In 39 lifters at a powerlifting championship, a wide stance (about 1.7 times shoulder width) bent the hips 6° to 11° more than a narrow stance at the same knee bend, kept the thighs more level, kept the shins nearer upright, and turned the feet out 6° more [1]. Hip and knee extensor efforts were larger in the wide stance [1].",
+  "The vasti, the three quadriceps muscles that cross only the knee, straighten the knee. Their activity did not change with stance width in two studies [2][3]. Gluteus maximus, the large buttock muscle that runs from the back of the pelvis to the upper thigh bone, straightens the hip; it was more active in the widest stance in one study [3], and stance width changed its activity together with load in another [2].",
+  "The adductors run from the pubic bone and the sitting bone (ischial tuberosity, the bone you sit on) down the inside of the thigh. Adductor magnus, the largest of them, has a rear part that runs from the sitting bone to a small bump above the inner knee (the adductor tubercle). With the hip deeply bent this part pulls the thigh back, so it helps gluteus maximus straighten the hip when rising from the bottom [5]. In one study its activity did not change with stance width [3]; in another, adductor longus (a front adductor) changed with stance and phase [2]. A sumo squat was among the weakest of six exercises for adductor longus in a third study [4]. Adductor longus is not drawn.",
+  "Gluteus medius runs from the outer face of the hip bone to the greater trochanter, the bony knob on the outside of the upper thigh bone. It holds the pelvis level; its activity did not change with stance in one study [3]. The hamstrings run from the sitting bone across the back of the hip and knee; one of them, biceps femoris, was most active while rising [2].",
+  "In one study gluteus maximus activity also differed between lowering and rising [2]. The bars show more activity while rising, as the muscles shorten under load (concentric work), than while lowering under control (eccentric work); that pattern is from memory and from other squat and press studies, not measured here."
+ ],
+ "structures": [
+  {
+   "id": "vasti",
+   "name": "Quadriceps, three vasti",
+   "latin": "Mm. vastus lateralis, medialis et intermedius",
+   "colour": "#c0504d",
+   "act": "quad"
+  },
+  {
+   "id": "gluteus_max",
+   "name": "Gluteus maximus",
+   "latin": "M. gluteus maximus",
+   "colour": "#4f63c6",
+   "act": "glute"
+  },
+  {
+   "id": "adductor_magnus",
+   "name": "Adductor magnus",
+   "latin": "M. adductor magnus",
+   "colour": "#8a5fb0",
+   "act": "magnus"
+  },
+  {
+   "id": "hamstrings",
+   "name": "Hamstrings",
+   "latin": "Mm. semitendinosus, semimembranosus et biceps femoris",
+   "colour": "#4e9a5a",
+   "act": "ham"
+  },
+  {
+   "id": "gluteus_med",
+   "name": "Gluteus medius",
+   "latin": "M. gluteus medius",
+   "colour": "#3a9a9a",
+   "act": "med"
+  }
+ ],
+ "variantLabel": "Stance",
+ "variants": [
+  {
+   "id": "wide",
+   "label": "Wide",
+   "pose": {
+    "stance": 224,
+    "toe": 30,
+    "hipBack": 0.55,
+    "frame": [
+     0,
+     30,
+     400,
+     410
+    ]
+   },
+   "gain": {},
+   "note": "Feet 62 cm apart between the ankles (about 1.6 times shoulder width), turned out 30°. Drawn bottom: knee 105° bent, hip about 86° bent, thigh about 31° out."
+  },
+  {
+   "id": "narrow",
+   "label": "Narrow",
+   "pose": {
+    "stance": 130,
+    "toe": 24,
+    "hipBack": 0.55
+   },
+   "gain": {
+    "gluteus_max": 0.85
+   },
+   "note": "For comparison: feet about shoulder width (36 cm between the ankles), turned out 24°. Same knee bend; the hip bends about 12° less (74°) and the thigh swings out less (23°). Gluteus maximus is shown a little less active [2][3]."
+  }
+ ],
+ "tracks": {
+  "knee": [
+   [
+    0,
+    5
+   ],
+   [
+    40,
+    105
+   ],
+   [
+    50,
+    105
+   ],
+   [
+    90,
+    5
+   ],
+   [
+    100,
+    5
+   ]
+  ]
+ },
+ "activity": {
+  "quad": [
+   [
+    0,
+    0.15
+   ],
+   [
+    20,
+    0.4
+   ],
+   [
+    40,
+    0.75
+   ],
+   [
+    50,
+    0.9
+   ],
+   [
+    60,
+    1
+   ],
+   [
+    75,
+    0.7
+   ],
+   [
+    90,
+    0.25
+   ],
+   [
+    100,
+    0.15
+   ]
+  ],
+  "glute": [
+   [
+    0,
+    0.1
+   ],
+   [
+    20,
+    0.3
+   ],
+   [
+    40,
+    0.6
+   ],
+   [
+    50,
+    0.75
+   ],
+   [
+    60,
+    0.9
+   ],
+   [
+    75,
+    0.6
+   ],
+   [
+    90,
+    0.2
+   ],
+   [
+    100,
+    0.1
+   ]
+  ],
+  "magnus": [
+   [
+    0,
+    0.1
+   ],
+   [
+    20,
+    0.2
+   ],
+   [
+    40,
+    0.45
+   ],
+   [
+    50,
+    0.6
+   ],
+   [
+    60,
+    0.65
+   ],
+   [
+    75,
+    0.4
+   ],
+   [
+    90,
+    0.15
+   ],
+   [
+    100,
+    0.1
+   ]
+  ],
+  "ham": [
+   [
+    0,
+    0.1
+   ],
+   [
+    40,
+    0.2
+   ],
+   [
+    55,
+    0.4
+   ],
+   [
+    70,
+    0.45
+   ],
+   [
+    90,
+    0.15
+   ],
+   [
+    100,
+    0.1
+   ]
+  ],
+  "med": [
+   [
+    0,
+    0.15
+   ],
+   [
+    40,
+    0.25
+   ],
+   [
+    60,
+    0.3
+   ],
+   [
+    90,
+    0.2
+   ],
+   [
+    100,
+    0.15
+   ]
+  ]
+ },
+ "readouts": [
+  "hip",
+  "knee",
+  "out"
+ ],
+ "readoutLabels": {
+  "hip": "Hip",
+  "knee": "Knee",
+  "out": "Thigh"
+ },
+ "labels": [
+  {
+   "text": "Greater trochanter",
+   "anchor": "trochanter",
+   "dx": 46,
+   "dy": -20,
+   "align": "start"
+  },
+  {
+   "text": "Sitting bone",
+   "anchor": "sitting",
+   "dx": -26,
+   "dy": 84,
+   "align": "end"
+  }
+ ],
+ "phases": [
+  {
+   "from": 0,
+   "to": 40,
+   "name": "Lowering",
+   "short": "Lower",
+   "joints": "Knee 5° to 105° bent; hip to about 86° bent; thigh swings out from about 18° to 31° from the midline (wide stance).",
+   "active": "Quadriceps, gluteus maximus and adductor magnus lengthen under load (eccentric), rising in activity as the squat deepens.",
+   "cite": "Stance effects on hip and thigh angles [1]. Lower activity when lowering than rising: from memory, with a phase effect for gluteus maximus [2]. The drawn angles come from the drawing's geometry; the depth follows the parallel squats studied [1][2]."
+  },
+  {
+   "from": 40,
+   "to": 50,
+   "name": "Bottom",
+   "short": "",
+   "joints": "Thighs about level with the floor: knee 105°, hip about 86° bent, thigh about 31° out.",
+   "active": "The change from lowering to rising. The rear part of adductor magnus has its best leverage for straightening the hip here, with the hip deeply bent.",
+   "cite": "Adductor magnus as a hip extensor from a bent hip: standard anatomy, from memory [5]. Thigh more level and hip more bent in the wide stance [1]."
+  },
+  {
+   "from": 50,
+   "to": 90,
+   "name": "Rising",
+   "short": "Rise",
+   "joints": "Knee 105° back to 5°; hip straightens; the thighs come back towards the midline.",
+   "active": "Quadriceps and gluteus maximus highest early in the rise. Adductor magnus helps straighten the hip. Hamstrings highest in this phase. Gluteus medius low to moderate throughout.",
+   "cite": "Biceps femoris highest while rising [2]; gluteus maximus more active in the widest stance [3], and stance and load together changed it [2]; quadriceps unchanged by stance [2][3]. Timing of the peaks within the rise is from memory."
+  },
+  {
+   "from": 90,
+   "to": 100,
+   "name": "Top",
+   "short": "Top",
+   "joints": "Standing, knee about 5° bent, legs still angled out by the wide stance.",
+   "active": "Low activity; the bones carry most of the load.",
+   "cite": "From memory."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Escamilla RF, Fleisig GS, Lowry TM, Barrentine SW, Andrews JR. A three-dimensional biomechanical analysis of the squat during varying stance widths. Medicine and Science in Sports and Exercise 2001;33(6):984-998. 39 powerlifters at a national championship; narrow 107%, medium 142% and wide 169% of shoulder width. Abstract read.",
+   "url": "https://doi.org/10.1097/00005768-200106000-00019",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "McCaw ST, Melrose DR. Stance width and bar load effects on leg muscle activity during the parallel squat. Medicine and Science in Sports and Exercise 1999;31(3):428-436. Nine male lifters; narrow (75%), shoulder width and wide (140% of shoulder width) stances at 60% and 75% of one-repetition maximum. Abstract read.",
+   "url": "https://doi.org/10.1097/00005768-199903000-00012",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Paoli A, Marcolin G, Petrone N. The effect of stance width on the electromyographical activity of eight superficial thigh muscles during back squat with different bar loads. Journal of Strength and Conditioning Research 2009;23(1):246-250. Six experienced lifters; three stance widths; no load, 30% and 70% of one-repetition maximum; vasti, rectus femoris, two hamstrings, gluteus maximus, gluteus medius and adductor magnus. Abstract read.",
+   "url": "https://doi.org/10.1519/JSC.0b013e3181876811",
+   "checked": true
+  },
+  {
+   "n": 4,
+   "text": "Delmore RJ, Laudner KG, Torry MR. Adductor longus activation during common hip exercises. Journal of Sport Rehabilitation 2014;23(2):79-87. 24 active students; six exercises including sumo squats, ranked by adductor longus activity. Abstract read.",
+   "url": "https://doi.org/10.1123/jsr.2012-0046",
+   "checked": true
+  },
+  {
+   "n": 5,
+   "text": "Attachments and actions of the muscles drawn, including the rear part of adductor magnus as a hip extensor when the hip is bent: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System). From memory.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "Activity bars are relative (low, moderate, high), shaped from the studies listed. They are not measurements. The narrow variant differs only in gluteus maximus, and only in direction.",
+  "The stance width and turn-out are chosen, not measured: 62 cm between the ankles and 30° turn-out, inside the range of wide stances studied [1][2]. The abstract read gives the difference in turn-out between stances (6°), not its size.",
+  "The hip and thigh angles come from the drawing: feet fixed, knees bending towards the toes, and the pelvis moving back 0.55 cm for every centimetre it drops. Real lifters differ. The drawn difference between stances in hip bend (12°) is a little above the 6° to 11° reported [1].",
+  "The pelvis is drawn without tilt, and the trunk outline is held still; in a real squat the trunk leans forward and the pelvis tilts, which a front view shows only as a slight shortening.",
+  "Adductor magnus is drawn as two ribbons, its front part to the back of the thigh bone and its rear part to the adductor tubercle. Adductor longus, brevis and pectineus are left out to keep the picture readable; adductor longus was the adductor measured in two of the studies [2][4].",
+  "Gluteus maximus and the hamstrings lie behind the bones and are drawn behind them; from the front most of gluteus maximus is hidden by the pelvis.",
+  "Whether a weight is held between the legs or a bar is carried on the back is not drawn; the studies used a bar on the back [1][2][3].",
+  "Bones are simplified: the thigh bone is a line with knobs, the kneecap slides by a fixed rule, and the feet are simple shapes."
+ ],
+ "swole": {
+  "Q07": "wide"
+ },
+ "checked": false
+}

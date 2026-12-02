@@ -1,0 +1,149 @@
+{
+ "id": "dev-torso-dead-hang",
+ "title": "Dead Hang (Starter)",
+ "subtitle": "PLACEHOLDER: starter file, not researched",
+ "categories": [
+  "Back",
+  "Shoulders"
+ ],
+ "exercises": [
+  "Dead hang"
+ ],
+ "rig": "torso-front",
+ "view": "Right shoulder from the front; the right arm is on your left.",
+ "loopSeconds": 5,
+ "thumbAt": 50,
+ "brief": "PLACEHOLDER. Starter file for a later builder: the pose works on the torso-front rig; nothing here has been researched.",
+ "summary": [
+  "PLACEHOLDER. No text has been written or checked for this movement."
+ ],
+ "phases": [
+  {
+   "from": 0,
+   "to": 50,
+   "name": "PLACEHOLDER A",
+   "short": "A",
+   "joints": "PLACEHOLDER",
+   "active": "PLACEHOLDER",
+   "cite": "PLACEHOLDER: nothing researched."
+  },
+  {
+   "from": 50,
+   "to": 100,
+   "name": "PLACEHOLDER B",
+   "short": "B",
+   "joints": "PLACEHOLDER",
+   "active": "PLACEHOLDER",
+   "cite": "PLACEHOLDER: nothing researched."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "PLACEHOLDER: no source read. Attachments from standard anatomy texts, from memory.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "PLACEHOLDER. Structures, activity levels and angles are invented for the layout only and must be replaced from reading."
+ ],
+ "stageNote": "Development starter (PLACEHOLDER): not in the app index.",
+ "swole": {},
+ "checked": false,
+ "structures": [
+  {
+   "id": "trapezius_lower",
+   "name": "Lower trapezius",
+   "latin": "M. trapezius, pars ascendens",
+   "colour": "#4e9a5a",
+   "act": "hold"
+  },
+  {
+   "id": "serratus_ant",
+   "name": "Serratus anterior",
+   "latin": "M. serratus anterior",
+   "colour": "#3a9a9a",
+   "act": "hold"
+  },
+  {
+   "id": "trapezius_upper",
+   "name": "Upper trapezius",
+   "latin": "M. trapezius, pars descendens",
+   "colour": "#d0872a",
+   "act": "hold"
+  }
+ ],
+ "variantLabel": "Grip",
+ "variants": [
+  {
+   "id": "bar",
+   "label": "Bar",
+   "pose": {
+    "scale": 3.4,
+    "notch": [
+     335,
+     290
+    ],
+    "frame": [
+     0,
+     0,
+     400,
+     420
+    ],
+    "load": "bar",
+    "arrow": true,
+    "arrowLen": 26
+   },
+   "gain": {},
+   "note": "PLACEHOLDER: hanging from a bar, arms straight overhead."
+  }
+ ],
+ "tracks": {
+  "arm": [
+   [
+    0,
+    172
+   ],
+   [
+    50,
+    170
+   ],
+   [
+    100,
+    172
+   ]
+  ],
+  "elbow": [
+   [
+    0,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ]
+ },
+ "activity": {
+  "hold": [
+   [
+    0,
+    0.5
+   ],
+   [
+    100,
+    0.5
+   ]
+  ]
+ },
+ "readouts": [
+  "arm",
+  "blade"
+ ],
+ "readoutLabels": {
+  "arm": "Arm from the side",
+  "blade": "Shoulder blade turned"
+ },
+ "labels": []
+}

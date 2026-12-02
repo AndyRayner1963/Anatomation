@@ -1,0 +1,317 @@
+{
+ "id": "cable-fly",
+ "title": "Cable Fly",
+ "subtitle": "The chest muscle sweeps the arm across, seen from above",
+ "brief": "The chest muscle and front deltoid sweep the arm across to in front of the chest, elbow held slightly bent. A cable from the side keeps the load on to the end.",
+ "categories": [
+  "Chest"
+ ],
+ "exercises": [
+  "Seated cable fly",
+  "Standing cable fly"
+ ],
+ "rig": "shoulder-above",
+ "view": "Right shoulder from above.",
+ "loopSeconds": 5,
+ "thumbAt": 30,
+ "summary": [
+  "Only the shoulder moves. The upper arm bone (humerus) swings forwards in a level arc, from out to the side to in front of the chest (horizontal adduction); the elbow stays slightly bent and nearly still. The chest muscle (pectoralis major) and the front part of the deltoid pass in front of the shoulder joint, so they shorten as the arm comes forwards [1].",
+  "The chest muscle's lower and middle part (sternocostal) starts on the breastbone (sternum) and rib cartilages, its upper part (clavicular) on the inner half of the collarbone (clavicle); both end on one tendon on the front of the humerus below its head. The front deltoid runs from the outer third of the collarbone to halfway down the outside of the humerus [1].",
+  "The cable decides where the effort falls. The pulley is to the side of you and a little behind, so the cable pulls the hand outwards and back for the whole sweep. Its leverage at the shoulder (the readout under the key, the distance from the shoulder joint to the line of the cable) is worked out from the drawing: about 30 cm with the arm out to the side, about 60 cm part-way through the sweep, and still about 45 cm with the hands in front of the chest. With a dumbbell, lying on a bench, the weight pulls straight towards the floor, and its leverage at the shoulder shrinks to nothing as the arms come up over the chest. This is mechanics, not measurement: no study read here recorded muscle activity through the range of a cable fly.",
+  "What was measured: in 14 men, chest muscle activity in the bent-forward cable crossover did not differ from the barbell bench press or the pec deck machine [2]. In 17 trained men, chest activity in a dumbbell fly was 16% lower than in the bench press overall, lower mainly in the upper part of the range, and biceps activity was 76% higher [3]. The biceps crosses the front of the shoulder and the elbow, and the authors suggest it helps hold the bent elbow and the arm; that study used dumbbells, not cables [3]."
+ ],
+ "structures": [
+  {
+   "id": "pec_sternal",
+   "name": "Chest, lower and middle part",
+   "latin": "M. pectoralis major, pars sternocostalis",
+   "colour": "#c0504d",
+   "act": "pec"
+  },
+  {
+   "id": "pec_clav",
+   "name": "Chest, upper part",
+   "latin": "M. pectoralis major, pars clavicularis",
+   "colour": "#d0872a",
+   "act": "pec"
+  },
+  {
+   "id": "deltoid_ant",
+   "name": "Front deltoid",
+   "latin": "M. deltoideus, pars clavicularis",
+   "colour": "#4f63c6",
+   "act": "pec"
+  },
+  {
+   "id": "biceps",
+   "name": "Biceps",
+   "latin": "M. biceps brachii",
+   "colour": "#8a5fb0",
+   "act": "bic"
+  }
+ ],
+ "drawOrder": [
+  "biceps",
+  "pec_sternal",
+  "pec_clav",
+  "deltoid_ant"
+ ],
+ "variantLabel": "Set-up",
+ "variants": [
+  {
+   "id": "cable",
+   "label": "Cable",
+   "pose": {
+    "load": "cable",
+    "anchor": [
+     600,
+     470
+    ],
+    "frame": [
+     0,
+     34,
+     400,
+     352
+    ]
+   },
+   "gain": {
+    "pec_sternal": 1,
+    "pec_clav": 0.85,
+    "deltoid_ant": 0.6,
+    "biceps": 0.4
+   },
+   "note": "Seated or standing, the arm's path from above is the same. Pulley drawn about 1.2 m to the side and 30 cm behind the shoulders."
+  }
+ ],
+ "tracks": {
+  "armH": [
+   [
+    0,
+    -12
+   ],
+   [
+    45,
+    84
+   ],
+   [
+    50,
+    84
+   ],
+   [
+    95,
+    -12
+   ],
+   [
+    100,
+    -12
+   ]
+  ],
+  "elbow": [
+   [
+    0,
+    22
+   ],
+   [
+    45,
+    18
+   ],
+   [
+    50,
+    18
+   ],
+   [
+    95,
+    22
+   ],
+   [
+    100,
+    22
+   ]
+  ],
+  "drop": [
+   [
+    0,
+    8
+   ],
+   [
+    100,
+    8
+   ]
+  ],
+  "blade": [
+   [
+    0,
+    0.3
+   ],
+   [
+    45,
+    0.38
+   ],
+   [
+    50,
+    0.38
+   ],
+   [
+    95,
+    0.3
+   ],
+   [
+    100,
+    0.3
+   ]
+  ]
+ },
+ "activity": {
+  "pec": [
+   [
+    0,
+    0.45
+   ],
+   [
+    8,
+    0.8
+   ],
+   [
+    30,
+    0.9
+   ],
+   [
+    45,
+    0.95
+   ],
+   [
+    50,
+    0.8
+   ],
+   [
+    60,
+    0.6
+   ],
+   [
+    90,
+    0.55
+   ],
+   [
+    100,
+    0.45
+   ]
+  ],
+  "bic": [
+   [
+    0,
+    0.45
+   ],
+   [
+    8,
+    0.7
+   ],
+   [
+    45,
+    0.75
+   ],
+   [
+    50,
+    0.65
+   ],
+   [
+    90,
+    0.55
+   ],
+   [
+    100,
+    0.45
+   ]
+  ]
+ },
+ "readouts": [
+  "armH",
+  "elbow",
+  "lever"
+ ],
+ "readoutLabels": {
+  "armH": "Arm",
+  "lever": "Cable lever"
+ },
+ "labels": [
+  {
+   "text": "Shoulder blade",
+   "anchor": "scapula",
+   "dx": 66,
+   "dy": 22,
+   "align": "start"
+  }
+ ],
+ "phases": [
+  {
+   "from": 0,
+   "to": 45,
+   "name": "Sweeping In",
+   "short": "Sweep in",
+   "joints": "Upper arm from about 12° behind the line of the shoulders to about 85° forward, in front of the chest; elbow held at about 20°.",
+   "active": "Chest muscle and front deltoid shorten under load (concentric). The cable's leverage at the shoulder rises to its greatest part-way through the sweep and stays large to the end.",
+   "cite": "[1] attachments and action; [2] overall chest activity similar to the bench press (whole movement only). The rise of leverage is worked out from the drawing; the shape of the activity curve is reasoned from it, not measured."
+  },
+  {
+   "from": 45,
+   "to": 50,
+   "name": "Hands Together",
+   "short": "",
+   "joints": "Upper arm pointing forwards; hand in front of the breastbone.",
+   "active": "Chest muscle at its shortest and still loaded: the cable still pulls outwards across the line of the arm.",
+   "cite": "Mechanics from the drawing; [3] found chest activity in the dumbbell fly lowest relative to the bench press in this part of the range, which a cable from the side is expected to avoid (not measured)."
+  },
+  {
+   "from": 50,
+   "to": 95,
+   "name": "Opening Out",
+   "short": "Open",
+   "joints": "Upper arm back out to the side and a little behind; elbow unchanged.",
+   "active": "The same muscles lengthen under load (eccentric), at lower activity than when sweeping in.",
+   "cite": "[3] lowering and lifting measured separately in the dumbbell fly; the size of the drop drawn for the cable is from memory."
+  },
+  {
+   "from": 95,
+   "to": 100,
+   "name": "Arms Open",
+   "short": "",
+   "joints": "Upper arm about 12° behind the line of the shoulders.",
+   "active": "Chest muscle and front deltoid at their longest. Going further back stretches the front of the shoulder joint.",
+   "cite": "[1]; lengths from the drawing. The caution about going further back is from memory."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Attachments and actions: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System).",
+   "url": "",
+   "checked": false
+  },
+  {
+   "n": 2,
+   "text": "Schanke W. Electromyographical analysis of the pectoralis major muscle during various chest exercises. Master's thesis, University of Wisconsin-La Crosse, 2012 (supervisor Porcari J). 14 men, 80% of maximum; bench press, bent-forward cable crossover, pec deck, seated chest press, incline dumbbell fly. Abstract read.",
+   "url": "https://minds.wisc.edu/items/48f80f8d-09fb-4290-b552-3fc15d3a5f64",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Solstad TE, Andersen V, Shaw M, Hoel EM, Vonheim A, Saeterbakken AH. A comparison of muscle activation between barbell bench press and dumbbell flyes in resistance-trained males. Journal of Sports Science and Medicine 2020;19(4):645-651. 17 trained men, 6-repetition maximum; lowering and lifting each split into three parts of the range. Full text read.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7675616",
+   "checked": true
+  }
+ ],
+ "simplified": [
+  "No study read here measured muscle activity through the range of a cable fly. The activity curve follows the cable's leverage, worked out from the drawing, and the overall level follows a study that found cable crossover chest activity similar to the bench press [2].",
+  "The leverage readout depends on where the pulley stands. It is drawn about 1.2 m to the side of the hand and 30 cm behind the shoulders; a pulley further forward gives less leverage with the arm out to the side.",
+  "The split between the upper and the lower and middle parts of the chest muscle in the fly was not found in what was read; the upper part's lower bar is an estimate. A pulley set high or low changes it.",
+  "The biceps bar comes from a dumbbell fly study [3], not a cable one, and is an estimate.",
+  "Seated and standing cable flies are drawn alike. Standing, the trunk must also be held steady; that is not shown.",
+  "Whether the shoulder blade moves forward at the end of the sweep was not checked in a source; it is drawn moving only slightly, and serratus anterior is left out.",
+  "Activity bars are relative (low, moderate, high). They are not measurements of you.",
+  "Seen from above, the upper arm is drawn almost level with the shoulders; its small tilt out of the page cannot be seen."
+ ],
+ "swole": {
+  "C03": "cable",
+  "C04": "cable"
+ },
+ "checked": false
+}

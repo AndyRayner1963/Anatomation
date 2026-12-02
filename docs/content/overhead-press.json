@@ -1,0 +1,395 @@
+{
+ "id": "overhead-press",
+ "title": "Overhead Press",
+ "subtitle": "Pressing the weight from shoulder height to overhead",
+ "categories": [
+  "Shoulders"
+ ],
+ "exercises": [
+  "Machine overhead press",
+  "Dumbbell overhead press"
+ ],
+ "rig": "torso-front",
+ "view": "Right shoulder from the front; the right arm is on your left.",
+ "loopSeconds": 5,
+ "thumbAt": 20,
+ "brief": "Deltoid lifts the arm, triceps straightens the elbow, and the shoulder blade turns upwards.",
+ "summary": [
+  "The press starts with the hands at about shoulder height, the elbows bent and out to the side, and ends with the arms nearly straight overhead. The drawing keeps the forearm nearly upright under the weight.",
+  "The deltoid is the cap of muscle over the shoulder. Its front part starts on the outer third of the collarbone and its middle part on the point of the shoulder (the acromion, the bony roof over the joint); both end halfway down the upper arm bone and both cross the outside of the shoulder joint, so they lift the arm [4]. A weight held above the elbow pulls straight down, so its leverage on the shoulder is greatest at the bottom, where the elbow is furthest out from the shoulder, and small at the top, where the arm is nearly upright. That is worked out from the drawing, not measured.",
+  "Triceps runs down the back of the arm to the point of the elbow (the olecranon), and its long head also starts just below the socket on the shoulder blade, so it crosses both the shoulder and the elbow [4]. It straightens the elbow as the weight goes up. With the forearm upright the weight passes close to the elbow, so in this flat picture the elbow needs most help near the top, where the hands come in over the head.",
+  "As the arm goes up, the shoulder blade (scapula) turns upwards on the chest wall so that its socket faces up (upward rotation) [1]. The upper and lower parts of the trapezius and serratus anterior are the muscles that turn it [2]; serratus anterior was most active with the arm raised above about 120° [2]. Here the shoulder blade turns from about 24° at the bottom to about 56° at the top, so about half of its whole turn happens during the press, and in the bone-pin study the rate of turning rose near the top of the range [1]. The rings for trapezius and serratus anterior sit where they pull on the collarbone and shoulder blade, not on a joint with a socket. Supraspinatus, under the acromion, holds the head of the arm bone in the socket while the arm is raised [4]; no press study read here recorded it.",
+  "In eight competitive bodybuilders, a barbell press excited the shoulder muscles more than a press machine did, which the authors put down to steadying the path of a free weight; the chest muscle was more active pressing in front of the head than behind it, on the bar and on the machine [3]. In another group pressing a barbell in front of the head, the front deltoid and the chest muscle were more active than pressing behind the neck [5]. No study read here compared a dumbbell press with a machine, so one picture serves both.",
+  "Pressing with the elbows forward and the palms facing each other (a neutral grip) moves the arm forward out of the plane of the page, towards lifting it forwards (flexion), for which the front deltoid and the upper chest are the main lifters [4]. The machine press with a neutral grip in front of the head excited the chest muscle much more than the machine press behind the head [3]; a difference in the front deltoid between those two was not reported. This picture shows the elbows out to the side only."
+ ],
+ "structures": [
+  {
+   "id": "deltoid_ant",
+   "name": "Deltoid, front part",
+   "latin": "M. deltoideus, pars clavicularis",
+   "colour": "#4f63c6",
+   "act": "delt"
+  },
+  {
+   "id": "deltoid_mid",
+   "name": "Deltoid, middle part",
+   "latin": "M. deltoideus, pars acromialis",
+   "colour": "#8a5fb0",
+   "act": "delt"
+  },
+  {
+   "id": "triceps",
+   "name": "Triceps",
+   "latin": "M. triceps brachii",
+   "colour": "#4e9a5a",
+   "act": "tri"
+  },
+  {
+   "id": "trapezius_upper",
+   "name": "Upper trapezius",
+   "latin": "M. trapezius, pars descendens",
+   "colour": "#d0872a",
+   "act": "blade"
+  },
+  {
+   "id": "serratus_ant",
+   "name": "Serratus anterior",
+   "latin": "M. serratus anterior",
+   "colour": "#3a9a9a",
+   "act": "blade"
+  },
+  {
+   "id": "supraspinatus",
+   "name": "Supraspinatus",
+   "latin": "M. supraspinatus",
+   "colour": "#c0504d",
+   "act": "supra"
+  }
+ ],
+ "drawOrder": [
+  "supraspinatus",
+  "trapezius_upper",
+  "serratus_ant",
+  "triceps",
+  "deltoid_ant",
+  "deltoid_mid"
+ ],
+ "variantLabel": "Load",
+ "variants": [
+  {
+   "id": "press",
+   "label": "Dumbbell or machine",
+   "pose": {
+    "scale": 3.3,
+    "notch": [
+     340,
+     296
+    ],
+    "frame": [
+     0,
+     25,
+     400,
+     375
+    ],
+    "load": "dumbbell-across"
+   },
+   "gain": {
+    "deltoid_ant": 1,
+    "deltoid_mid": 0.85,
+    "triceps": 1,
+    "trapezius_upper": 1,
+    "serratus_ant": 1,
+    "supraspinatus": 1
+   },
+   "note": "One picture for a dumbbell or a machine press with the elbows out to the side. A free weight has to be steadied as well as lifted."
+  }
+ ],
+ "tracks": {
+  "arm": [
+   [
+    0,
+    85
+   ],
+   [
+    42,
+    165
+   ],
+   [
+    50,
+    165
+   ],
+   [
+    92,
+    85
+   ],
+   [
+    100,
+    85
+   ]
+  ],
+  "elbow": [
+   [
+    0,
+    95
+   ],
+   [
+    42,
+    10
+   ],
+   [
+    50,
+    10
+   ],
+   [
+    92,
+    95
+   ],
+   [
+    100,
+    95
+   ]
+  ]
+ },
+ "activity": {
+  "delt": [
+   [
+    0,
+    0.75
+   ],
+   [
+    8,
+    0.95
+   ],
+   [
+    22,
+    0.85
+   ],
+   [
+    42,
+    0.5
+   ],
+   [
+    50,
+    0.42
+   ],
+   [
+    70,
+    0.55
+   ],
+   [
+    92,
+    0.68
+   ],
+   [
+    100,
+    0.75
+   ]
+  ],
+  "tri": [
+   [
+    0,
+    0.3
+   ],
+   [
+    10,
+    0.45
+   ],
+   [
+    30,
+    0.75
+   ],
+   [
+    42,
+    0.8
+   ],
+   [
+    50,
+    0.5
+   ],
+   [
+    70,
+    0.45
+   ],
+   [
+    92,
+    0.32
+   ],
+   [
+    100,
+    0.3
+   ]
+  ],
+  "blade": [
+   [
+    0,
+    0.35
+   ],
+   [
+    15,
+    0.5
+   ],
+   [
+    35,
+    0.78
+   ],
+   [
+    42,
+    0.85
+   ],
+   [
+    50,
+    0.72
+   ],
+   [
+    70,
+    0.55
+   ],
+   [
+    92,
+    0.4
+   ],
+   [
+    100,
+    0.35
+   ]
+  ],
+  "supra": [
+   [
+    0,
+    0.4
+   ],
+   [
+    10,
+    0.55
+   ],
+   [
+    42,
+    0.6
+   ],
+   [
+    50,
+    0.5
+   ],
+   [
+    92,
+    0.42
+   ],
+   [
+    100,
+    0.4
+   ]
+  ]
+ },
+ "readouts": [
+  "arm",
+  "elbow",
+  "blade"
+ ],
+ "readoutLabels": {
+  "arm": "Arm",
+  "blade": "Shoulder blade"
+ },
+ "labels": [
+  {
+   "text": "Collarbone",
+   "anchor": "clavicle",
+   "dx": 24,
+   "dy": -52,
+   "align": "middle"
+  },
+  {
+   "text": "Shoulder blade,",
+   "text2": "behind the ribs",
+   "anchor": "blade",
+   "dx": 62,
+   "dy": 26,
+   "align": "middle"
+  }
+ ],
+ "stageNote": "Trapezius and the shoulder blade lie behind the rib cage; they are drawn as if seen through it.",
+ "phases": [
+  {
+   "from": 0,
+   "to": 42,
+   "name": "Pressing",
+   "short": "Press",
+   "joints": "Arm from the side 85° to 165°; elbow bent 95° to 10°; shoulder blade turned about 24° to 56°.",
+   "active": "Front and middle deltoid shorten under load (concentric); their load is greatest at the bottom. Triceps straightens the elbow, most near the top. Trapezius and serratus anterior turn the shoulder blade upwards, working harder as the arm goes higher. Supraspinatus holds the head of the bone in the socket.",
+   "cite": "[1] shoulder blade turning and its timing; [2] trapezius and serratus anterior turn the shoulder blade, serratus most active above 120°; [4] attachments and actions, from memory. Leverage worked out from the drawing. The shape of every activity curve is reasoned, not measured; [3] and [5] compare whole presses, not points in the range."
+  },
+  {
+   "from": 42,
+   "to": 50,
+   "name": "Top",
+   "short": "Top",
+   "joints": "Arms nearly straight overhead (165°); elbow bent 10°; shoulder blade turned about 56°.",
+   "active": "Deltoid at its shortest and its load small. Shoulder blade turned furthest; serratus anterior and trapezius hold it there.",
+   "cite": "[1], [2]; leverage from the drawing."
+  },
+  {
+   "from": 50,
+   "to": 92,
+   "name": "Lowering",
+   "short": "Lower",
+   "joints": "Back to the hands at shoulder height.",
+   "active": "The same muscles lengthen under load (eccentric), at lower activity than when pressing.",
+   "cite": "Lower activity when lowering is from memory, not from a study read here."
+  },
+  {
+   "from": 92,
+   "to": 100,
+   "name": "Bottom",
+   "short": "",
+   "joints": "Arm 85° from the side, elbow bent 95°.",
+   "active": "Weight held at shoulder height: deltoid carries most of it.",
+   "cite": "Leverage from the drawing."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "McClure PW, Michener LA, Sennett BJ, Karduna AR. Direct 3-dimensional measurement of scapular kinematics during dynamic movements in vivo. Journal of Shoulder and Elbow Surgery 2001;10:269-277. Pins in the shoulder blade, 8 people; upward rotation 50° (SD 4.8) in the plane of the shoulder blade; little in the first 30°; the rate of upward rotation increases at the extreme of elevation. Full text read.",
+   "url": "https://pages.uoregon.edu/biomech/obl/articles/2001_mcclure_jses2001.pdf",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Ekstrom RA, Donatelli RA, Soderberg GL. Surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles. Journal of Orthopaedic and Sports Physical Therapy 2003;33(5):247-258. 30 healthy people; trapezius and serratus anterior described as the only upward rotators of the shoulder blade; serratus anterior most active raising the arm in the plane of the shoulder blade above 120°. Abstract read.",
+   "url": "https://doi.org/10.2519/jospt.2003.33.5.247",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Coratella G, Tornatore G, Longo S, Esposito F, Cè E. Front vs back and barbell vs machine overhead press: an electromyographic analysis and implications for resistance training. Frontiers in Physiology 2022;13:825880. Eight competitive bodybuilders; barbell in front and behind the head, machine in front (neutral grip) and behind; surface electrodes on the three parts of the deltoid, upper trapezius, pectoralis major and triceps. Abstract read.",
+   "url": "https://doi.org/10.3389/fphys.2022.825880",
+   "checked": true
+  },
+  {
+   "n": 4,
+   "text": "Attachments, routes and actions (deltoid, triceps, trapezius, serratus anterior, supraspinatus): standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System).",
+   "url": "",
+   "checked": false
+  },
+  {
+   "n": 5,
+   "text": "Padovan R and others. High-density surface electromyography excitation in front vs. back overhead press prime movers. Journal of Human Kinetics 2026;103:81-96. Fourteen trained men, barbell, 8-repetition-maximum load. Abstract read.",
+   "url": "https://doi.org/10.5114/jhk/205466",
+   "checked": true
+  }
+ ],
+ "simplified": [
+  "Everything moves in the plane of the page, with the elbows out to the side. A press with the elbows forward moves the arm out of the page and is not drawn.",
+  "The shoulder blade turns by a rule: hardly at all in the first 25° to 30° of arm lift, then 0.4° for each degree, from about 24° at the bottom of the press to 56° at the top. This follows the pattern measured in [1], which was raising a straight arm in the plane of the shoulder blade, not a press. Its tilting back and turning outwards [1] are left out, and so is the collarbone's movement backwards.",
+  "The arm bone turns outwards on its long axis as the arm rises; that turn is out of the page and is not shown.",
+  "The shoulder blade, supraspinatus and trapezius lie behind the rib cage or on the back of the body and are drawn as if seen through it. The lower corner of the shoulder blade is kept within the side of the chest, because in life it slides round the curved chest wall.",
+  "Deltoid parts and serratus slips are drawn as flat fans; their thickening comes from a constant-area rule in the drawing, not from measurement.",
+  "The middle deltoid's origin on the point of the shoulder is drawn as a short line across its fibres, centred on the acromion, so that the fan keeps its width as the arm rises; its true origin runs along the outer edge of the acromion, which this view sees almost end on.",
+  "The activity bars are relative (low, moderate, high). Their shape through the press is reasoned from the leverage of the weight and from which muscles turn the shoulder blade, not measured; the studies read compare whole presses. The middle deltoid is drawn a little below the front deltoid, which is not from a measurement. The supraspinatus bar is an estimate: no press study read here recorded it.",
+  "The weight is drawn as a dumbbell held across the hand. A machine handle moves on a fixed path and its lever can pull at a slight angle; the picture does not show that."
+ ],
+ "swole": {
+  "S04": "press",
+  "S05": "press"
+ },
+ "checked": false
+}
