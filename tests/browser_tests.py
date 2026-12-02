@@ -7,7 +7,7 @@ BASE = sys.argv[1].rstrip('/') + '/'
 CHROME = '/usr/bin/google-chrome'
 ARGS = ['--no-sandbox']
 PHONE = dict(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True, device_scale_factor=2)
-TESTS = ['load', 'play', 'pause', 'drag', 'jumps', 'screen', 'swole', 'browse']
+TESTS = ['load', 'play', 'pause', 'drag', 'jumps', 'screen', 'names', 'swole', 'browse']
 results = {}   # (family, test) -> list of failure strings (empty = pass)
 FAMS = {}
 
@@ -157,6 +157,21 @@ def t_screen(br, fid, d):
             if h == 700 and r['c'] > 700: bad.append('controls bottom %.0f > 700 at 390x700' % r['c'])
             if h == 844 and r['v'] and r['v']['bottom'] > 844: bad.append('variants bottom %.0f > 844 at 390x844' % r['v']['bottom'])
             if r['w'] != 390: bad.append('scrollWidth %s != 390 at 390x%d' % (r['w'], h))
+        finally: ctx.close()
+    if bad: fail('; '.join(bad))
+
+
+def t_names(br, fid, d):
+    """Every name in the key is shown in full at phone, tablet and desktop widths (never cut short with an ellipsis)."""
+    bad = []
+    for w in (375, 390, 768, 1280):
+        ctx, pg = new_page(br, {'viewport': {'width': w, 'height': 844}})
+        try:
+            open_family(pg, fid); pg.wait_for_timeout(200)
+            cut = pg.evaluate("[...document.querySelectorAll('.key .nm')].filter(e=>e.scrollWidth>e.clientWidth+0.5||e.scrollHeight>e.clientHeight+0.5).map(e=>e.textContent)")
+            n = pg.locator('.key .nm').count()
+            if n != len(d['structures']): bad.append('%d names in the key, %d structures, at %d wide' % (n, len(d['structures']), w))
+            if cut: bad.append('cut short at %d wide: %s' % (w, ', '.join(cut)))
         finally: ctx.close()
     if bad: fail('; '.join(bad))
 
