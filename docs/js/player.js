@@ -29,7 +29,7 @@ function player(app,A,vStart){
     key.append(h('li',{},sw,h('span',{class:'nm',text:x.name}),h('span',{class:'meter'},bar),lv));keyRows[x.id]={bar:bar,lv:lv};});
   var rows=A.phases.map(function(p){return h('tr',{},h('td',{},p.name,h('br'),h('small',{text:p.from+'–'+p.to+'%'})),h('td',{text:nocite(p.joints)}),h('td',{text:nocite(p.active)}));});
   var table=h('table',{},h('thead',{},h('tr',{},h('th',{text:'Phase'}),h('th',{text:'Joint angles'}),h('th',{text:'What is working'}))),h('tbody',{},rows));
-  var gait=A.id==='gait-cycle',ev=null;if(A.evidence){ev=h('div',{class:'box'},h('h3',{text:A.evidence.claim}),
+  var gait=!!(A.evidence&&A.evidence.kind==='view'),ev=null;if(A.evidence){ev=h('div',{class:'box'},h('h3',{text:A.evidence.claim}),
     h('p',{},h('b',{text:gait?'What it shows. ':'For. '})),h('ul',{},A.evidence['for'].map(function(x){return h('li',{text:nocite(x)});})),
     h('p',{style:'margin-top:8px'},h('b',{text:gait?'What it cannot show. ':'Against, or qualifying. '})),h('ul',{},A.evidence.against.map(function(x){return h('li',{text:nocite(x)});})),
     h('p',{style:'margin:8px 0 0'},h('b',{text:gait?'Next. ':'Verdict. '}),nocite(A.evidence.verdict)));}
@@ -57,7 +57,7 @@ function player(app,A,vStart){
     headEl.style.left=(st.t*100)+'%';scrub.setAttribute('aria-valuenow',Math.round(t));scrub.setAttribute('aria-valuetext',A.phases[ph].name+', '+Math.round(t)+' percent');
     for(var k in keyRows){var a=o.act[k]||0;keyRows[k].bar.style.width=Math.round(a*100)+'%';keyRows[k].lv.textContent=level(a);}
     readLine.textContent=(A.readouts||[]).map(function(k){return ((A.readoutLabels||{})[k]||READ[k]||k)+' '+o.read[k];}).join('  ·  ');
-    pbtn.innerHTML=st.playing?ICON.pause:ICON.play;pbtn.setAttribute('aria-label',st.playing?'Pause':'Play');
+    if(st.shown!==st.playing){st.shown=st.playing;pbtn.innerHTML=st.playing?ICON.pause:ICON.play;pbtn.setAttribute('aria-label',st.playing?'Pause':'Play');}
     window.__anat={t:t,phase:A.phases[ph].name,frames:(window.__anat&&window.__anat.frames)||[],read:o.read};
   }
   var raf=0;

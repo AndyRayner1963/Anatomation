@@ -1,22 +1,24 @@
 {
- "id": "triceps-overhead",
- "title": "Overhead Cable Triceps Extension",
- "subtitle": "The long head against the lateral and medial heads",
+ "id": "triceps-extension",
+ "title": "Triceps Extension",
+ "subtitle": "The long head against the lateral and medial heads, overhead and in two pushdowns",
  "categories": [
   "Arms"
  ],
  "exercises": [
   "Overhead cable extension (rope)",
-  "Rope pushdown"
+  "Rope pushdown",
+  "Bar pushdown"
  ],
  "rig": "arm-side",
  "thumbAt": 0,
  "loopSeconds": 5,
  "view": "Right arm from the outside, facing right.",
- "brief": "All three heads straighten the elbow. Only the long head also crosses the shoulder, so raising the arm overhead stretches it.",
+ "brief": "All three heads straighten the elbow. Only the long head also crosses the shoulder, so raising the arm overhead stretches it; in a pushdown, with a rope or a bar, the arm stays by the side.",
  "summary": [
   "The long head starts on the shoulder blade, so it crosses the shoulder as well as the elbow. The lateral and medial heads start on the humerus and cross only the elbow.",
-  "Raising the arm overhead therefore lengthens the long head before the elbow bends at all; bending the elbow then lengthens all three. Switch to Arm by the Side to compare the same movement as a rope pushdown."
+  "Raising the arm overhead therefore lengthens the long head before the elbow bends at all; bending the elbow then lengthens all three. Switch to Rope Pushdown or Bar Pushdown to compare the same movement with the arm by the side.",
+  "The two pushdowns differ only in the grip: a rope gives a neutral grip (palms facing each other), a straight bar a palms-down grip. The arm, the joints and the heads drawn are the same. The handle studies read compared other handles, not a rope against a bar [5][6]."
  ],
  "structures": [
   {
@@ -73,7 +75,7 @@
   },
   {
    "id": "side",
-   "label": "Arm by the side",
+   "label": "Rope pushdown",
    "pose": {
     "shoulder": [
      176,
@@ -92,7 +94,31 @@
     "triceps_lateral": 0.6,
     "triceps_medial": 0.7
    },
-   "note": "Arm by the side (rope pushdown): the long head is shorter and, in the activation study, does more of the extending than either other head [2]."
+   "note": "Arm by the side with a rope (neutral grip): the long head is shorter and, in the activation study, does more of the extending than either other head [2]."
+  },
+  {
+   "id": "bar",
+   "label": "Bar pushdown",
+   "pose": {
+    "shoulder": [
+     176,
+     124
+    ],
+    "shoulderFlex": 6,
+    "load": "cable",
+    "anchor": [
+     290,
+     -14
+    ],
+    "head": true,
+    "handle": "bar"
+   },
+   "gain": {
+    "triceps_long": 1,
+    "triceps_lateral": 0.6,
+    "triceps_medial": 0.7
+   },
+   "note": "Arm by the side with a straight bar, palms down. The picture and the muscles are the same as the rope pushdown; only the grip differs (palms down against neutral). No measured difference between a bar and a rope is claimed."
   }
  ],
  "tracks": {
@@ -177,6 +203,11 @@
      "dx": -46,
      "dy": 20,
      "align": "end"
+    },
+    "bar": {
+     "dx": -46,
+     "dy": 20,
+     "align": "end"
     }
    }
   },
@@ -189,6 +220,11 @@
    "align": "start",
    "by": {
     "side": {
+     "dx": -30,
+     "dy": 36,
+     "align": "end"
+    },
+    "bar": {
      "dx": -30,
      "dy": 36,
      "align": "end"
@@ -215,7 +251,7 @@
    "to": 45,
    "name": "Extending",
    "short": "Extend",
-   "joints": "Elbow 115° to 8° of flexion. Overhead: shoulder about 165° raised. By the side: about 5°.",
+   "joints": "Elbow 115° to 8° of flexion. Overhead: shoulder about 165° raised. In both pushdowns: about 5°.",
    "active": "All three heads shorten under load (concentric). Overhead, the medial head leads; by the side, the long head leads.",
    "cite": "[2] which head leads; [4] attachments. [1] trained through 90° to 0°; the deeper bend drawn here shows the stretch."
   },
@@ -271,6 +307,18 @@
    "text": "Attachments: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System).",
    "url": "",
    "checked": false
+  },
+  {
+   "n": 5,
+   "text": "Rendos NK and others. Differences in muscle activity during cable resistance training are influenced by variations in handle types. Journal of Strength and Conditioning Research 2016;30(7):2001-2009. Standing pushdown with a standard handle and two ball handles: no significant difference in triceps lateral or long head activity; forearm muscles differed. Not rope against bar. Abstract read.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26694502/",
+   "checked": true
+  },
+  {
+   "n": 6,
+   "text": "Villalba MM and others. Forearm position influences triceps brachii activation during triceps push-down exercise. International Journal of Strength and Conditioning 2024;4(1). 22 adults, single-arm pushdown, palms down or up, with a handle or a strap: long head activity was higher palms up with the handle than in every other condition. Not rope against bar. Abstract read.",
+   "url": "https://doi.org/10.47206/ijsc.v4i1.250",
+   "checked": true
   }
  ],
  "simplified": [
@@ -278,11 +326,13 @@
   "The activation study used elbow extension without a gym load, so the split between heads may differ under a heavy cable.",
   "The shoulder blade is a sketch. It turns by a fifth of the arm's angle, an approximation of how it follows the arm when seen from the side.",
   "The lateral head covers the medial head in life; here the medial head is left visible near the elbow.",
-  "The lower activity while lowering is an estimate."
+  "The lower activity while lowering is an estimate.",
+  "The rope and bar pushdowns are drawn with the same arm and the same activity. The forearm is not drawn turned, so the grip shows only in the handle at the fist."
  ],
  "swole": {
-  "T03": "overhead",
-  "T02": "side"
+  "T01": "bar",
+  "T02": "side",
+  "T03": "overhead"
  },
  "checked": false
 }

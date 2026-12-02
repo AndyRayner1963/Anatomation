@@ -1,0 +1,279 @@
+{
+ "id": "ankle-tendons-behind",
+ "title": "Tendons Crossing the Ankle: Tilting In and Out",
+ "subtitle": "Which tendons tilt the heel in, and which tilt it out",
+ "categories": [
+  "Foot and Ankle"
+ ],
+ "exercises": [
+  "Tilting the heel in and out"
+ ],
+ "rig": "foot-behind",
+ "view": "Left heel from behind.",
+ "loopSeconds": 8,
+ "thumbAt": 25,
+ "brief": "Tendons behind the inside ankle bone tilt the heel in; those behind the outside one tilt it out.",
+ "summary": [
+  "Seen from behind, the heel bone tilts under the talus (the bone between the ankle bones) at the subtalar joint. Tilting in, the sole turning to face inward, is inversion; tilting out is eversion. The usual range is about 30° in all, roughly twice as much in as out [1].",
+  "What a tendon does depends on which side of the tilt axis it passes. Tibialis posterior (red) and the long toe flexors (violet) run behind the inside ankle bone, inside the axis, so they tilt the heel in. Tibialis posterior has the longest lever for this of the muscles measured [2].",
+  "Peroneus longus (green) and peroneus brevis (teal) run behind the outside ankle bone, outside the axis, so they tilt the heel out, with levers about as long as tibialis posterior's [2]. Peroneus is the older name; fibularis is the newer one.",
+  "The calf and Achilles tendon (amber) run down the middle, close to the axis. Its lever for tilting is short, and which way it tilts the heel changes with the heel's position [2], so it is drawn nearly at rest here.",
+  "This view answers which tendons tilt the heel. Which ones lift or point the foot is a different question, about the ankle's hinge, and needs the inside view."
+ ],
+ "structures": [
+  {
+   "id": "tib_post",
+   "name": "Tibialis posterior",
+   "latin": "M. tibialis posterior",
+   "colour": "#c0504d",
+   "act": "inside"
+  },
+  {
+   "id": "flexors",
+   "name": "Long toe flexors",
+   "latin": "Mm. flexor digitorum longus et flexor hallucis longus",
+   "colour": "#8a5fb0",
+   "act": "inside"
+  },
+  {
+   "id": "achilles",
+   "name": "Calf and Achilles tendon",
+   "latin": "M. triceps surae, tendo calcaneus",
+   "colour": "#d0872a",
+   "act": "achilles"
+  },
+  {
+   "id": "peroneus_longus",
+   "name": "Peroneus longus",
+   "latin": "M. fibularis (peroneus) longus",
+   "colour": "#4e9a5a",
+   "act": "outside"
+  },
+  {
+   "id": "peroneus_brevis",
+   "name": "Peroneus brevis",
+   "latin": "M. fibularis (peroneus) brevis",
+   "colour": "#3a9a9a",
+   "act": "outside"
+  }
+ ],
+ "variants": [
+  {
+   "id": "unloaded",
+   "label": "Unloaded",
+   "pose": {
+    "mode": "tilt",
+    "tiltScale": 1,
+    "raise": 8
+   },
+   "gain": {},
+   "note": "Foot off the floor, moved by its own muscles."
+  }
+ ],
+ "variantLabel": "Foot",
+ "tracks": {
+  "tilt": [
+   [
+    0,
+    0
+   ],
+   [
+    17,
+    -20
+   ],
+   [
+    33,
+    -20
+   ],
+   [
+    50,
+    0
+   ],
+   [
+    67,
+    10
+   ],
+   [
+    83,
+    10
+   ],
+   [
+    100,
+    0
+   ]
+  ]
+ },
+ "activity": {
+  "inside": [
+   [
+    0,
+    0.05
+   ],
+   [
+    4,
+    0.5
+   ],
+   [
+    12,
+    0.8
+   ],
+   [
+    17,
+    0.75
+   ],
+   [
+    33,
+    0.6
+   ],
+   [
+    42,
+    0.1
+   ],
+   [
+    50,
+    0.05
+   ],
+   [
+    100,
+    0.05
+   ]
+  ],
+  "outside": [
+   [
+    0,
+    0.05
+   ],
+   [
+    50,
+    0.05
+   ],
+   [
+    54,
+    0.5
+   ],
+   [
+    62,
+    0.8
+   ],
+   [
+    67,
+    0.75
+   ],
+   [
+    83,
+    0.6
+   ],
+   [
+    92,
+    0.1
+   ],
+   [
+    100,
+    0.05
+   ]
+  ],
+  "achilles": [
+   [
+    0,
+    0.05
+   ],
+   [
+    100,
+    0.05
+   ]
+  ]
+ },
+ "readouts": [
+  "heel"
+ ],
+ "readoutLabels": {
+  "heel": "Heel tilt"
+ },
+ "phases": [
+  {
+   "from": 0,
+   "to": 17,
+   "name": "Tilting in",
+   "short": "In",
+   "joints": "Heel tilts in (inversion) to about 20°.",
+   "active": "Tibialis posterior and the long toe flexors working. Peroneals quiet.",
+   "cite": "Range about 30° in all, about twice as much in as out [1]; 20° is that split worked out, not a measured figure. Tibialis posterior's lever for tilting in [2]. That the toe flexors also tilt the heel in is standard anatomy, from memory."
+  },
+  {
+   "from": 17,
+   "to": 33,
+   "name": "Held in",
+   "short": "Held",
+   "joints": "Heel held tilted in about 20°.",
+   "active": "Inside group holding the position. The peroneal tendons on the outside are stretched.",
+   "cite": "[1] [2]. Activity levels are illustrative, not measured."
+  },
+  {
+   "from": 33,
+   "to": 50,
+   "name": "Returning",
+   "short": "Back",
+   "joints": "Heel back to upright.",
+   "active": "Inside group easing off.",
+   "cite": "Illustrative."
+  },
+  {
+   "from": 50,
+   "to": 67,
+   "name": "Tilting out",
+   "short": "Out",
+   "joints": "Heel tilts out (eversion) to about 10°.",
+   "active": "Peroneus longus and brevis working. Inside group quiet.",
+   "cite": "Range [1]; peroneal levers for tilting out [2]."
+  },
+  {
+   "from": 67,
+   "to": 83,
+   "name": "Held out",
+   "short": "Held",
+   "joints": "Heel held tilted out about 10°.",
+   "active": "Peroneals holding the position. Tibialis posterior and the toe flexors stretched.",
+   "cite": "[1] [2]. Activity levels are illustrative."
+  },
+  {
+   "from": 83,
+   "to": 100,
+   "name": "Returning",
+   "short": "Back",
+   "joints": "Heel back to upright.",
+   "active": "Peroneals easing off.",
+   "cite": "Illustrative."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Subtalar joint range of motion, Podiatry Anatomy app, Queensland University of Technology: about 30° of inversion and eversion in all, roughly twice as much inversion as eversion. No study cited on the page.",
+   "url": "https://podiatry-anatomy-app.qut.edu.au/content/joints/stj-rom.html",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Klein P, Mattys S, Rooze M. Moment arm length variations of selected muscles acting on talocrural and subtalar joints during movement: an in vitro study. Journal of Biomechanics 1996;29(1):21-30. Ten specimens. Mean subtalar levers: tibialis posterior about 19 mm (inversion), peroneus longus 21.8 mm and brevis 20.5 mm (eversion), triceps surae about 5 mm, changing role with joint position. Abstract read (in summary; the sign convention was not clear from it).",
+   "url": "https://doi.org/10.1016/0021-9290(95)00025-9",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Standard textbook anatomy of the tendons behind the ankle bones, from memory.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "The heel bone tilts about one fixed point under the talus. The real subtalar axis runs obliquely, from the back and outside of the heel forward, upward and inward, so the tilt also turns the foot. Here the talus moves with the shin.",
+  "The ranges drawn (20° in, 10° out) split the usual total of about 30° in the usual two-to-one ratio [1]; they are not measured values for any one person.",
+  "Activity levels are illustrative: which group works follows the tendons' levers [2], but how hard each works was not checked.",
+  "The Achilles tendon is drawn nearly at rest. Its effect on the tilt is small and changes with the heel's position [2]; in this flat picture it appears to swing to one side of the axis, which should not be read as a strong pull either way.",
+  "Flexor digitorum longus and flexor hallucis longus are drawn as one tendon. Their tilting role is from standard anatomy, not checked, and they were not measured in [2] for the subtalar joint.",
+  "Tendon paths beyond the ankle bones turn forward, out of view; they end at a dot."
+ ],
+ "swole": {},
+ "checked": false,
+ "stageNote": "Foot off the floor, unloaded. Solid line: back of the heel. Dashed line: the shin's line, zero tilt. Drawn at real size."
+}

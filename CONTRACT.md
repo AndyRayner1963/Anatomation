@@ -23,8 +23,10 @@ ANAT.rigs['<rig-name>'] = function (svg, data, opt) {
 - Adjacent positions must not jump: `tests/` steps through 400 positions and fails on a jump.
 - Everything a rig draws moves in the plane of the page.  Movement out of the page needs a second rig (a second view).
 - `ANAT.fan(originPts, insertionPts, opts)` in `docs/js/fan.js` draws a fan-shaped muscle (pectoral, deltoid, latissimus, trapezius, gluteal): fibres from a broad origin line to a narrow insertion, area roughly constant; `fanPair` mirrors `musclePair`.  `ANAT.crossing(parent, colour)` draws the ring where a muscle or tendon crosses a joint.
+- A rig draws only the structures the family's data file lists, and ignores ids it does not know. Its header comment documents every `pose` field, track name and structure id it understands: data files are written from that comment.
+- A variant's `pose` may name its own track or activity curve (in the arm rig, `pose.elbow` and `pose.act`), so that variants of one family can differ in range and in where the effort peaks.
 - Helpers on `ANAT`: `s` (make an SVG element), `mkTrack` (smooth curve through keyframes, no overshoot), `ribbon` (a muscle as a ribbon along a centre line: tendon, belly, tendon; the belly keeps its volume), `musclePair`, `rotM`/`trM`/`mulM`/`ap`/`mstr` (2D transforms), `closedSpline`, `mixC`/`mixCHex`.
-- Scale: about 4.8 px to the centimetre in limb rigs (humerus 150 px); about 1 px to the millimetre in foot rigs.  Bones `#e6e4df` with edge `#98958e`; flesh `#f6f5f2` with edge `#d2cfc8`.
+- Scale: about 4.8 px to the centimetre in the arm rig (humerus 150 px); about 3.5 px to the centimetre in the leg rig, so that a standing leg with pelvis fits; about 1 px to the millimetre in the foot rig from the inside, and whatever larger scale a foot rig needs to keep neighbouring tendons apart on a phone (1.7 px to the millimetre from behind). Each rig states its scale in its header comment.  Bones `#e6e4df` with edge `#98958e`; flesh `#f6f5f2` with edge `#d2cfc8`.
 
 ## Family Data File
 
@@ -51,7 +53,7 @@ ANAT.rigs['<rig-name>'] = function (svg, data, opt) {
 | `readoutLabels` | Optional map from readout key to the label shown, for keys the player does not already know |
 | `labels` | Optional labels drawn on the picture |
 | `stageNote` | Optional line under the controls |
-| `evidence` | Optional box: `{claim, for[], against[], verdict}` |
+| `evidence` | Optional box: `{claim, for[], against[], verdict, kind}`. With `kind` `"view"` the three parts are headed What It Shows, What It Cannot Show and Next; otherwise For, Against and Verdict |
 | `phases` | `{from, to, name, short, joints, active, cite}`; together they cover 0 to 100; `stance: false` marks time off the floor |
 | `sources` | `{n, text, url, checked}`; not shown |
 | `simplified` | The limitations list |
@@ -64,7 +66,7 @@ ANAT.rigs['<rig-name>'] = function (svg, data, opt) {
 
 ## Palette for Structures
 
-Red `#c0504d`, blue `#4f63c6`, green `#4e9a5a`, amber `#d0872a`, then violet `#8a5fb0` and teal `#3a9a9a`.  At most six coloured structures in one animation.  The structure the animation is about takes red.
+Red `#c0504d`, blue `#4f63c6`, green `#4e9a5a`, amber `#d0872a`, then violet `#8a5fb0` and teal `#3a9a9a`.  At most six coloured structures in one animation.  A structure keeps one colour in every family on the same rig, and across the foot rigs (tibialis posterior red, plantar fascia blue, calf and Achilles tendon amber, peroneus longus green, peroneus brevis teal, long toe flexors violet); the leg rig's colours are in its header.  Where nothing fixes a colour, the structure the animation is about takes red.
 
 ## Addresses
 

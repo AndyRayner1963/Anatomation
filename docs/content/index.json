@@ -10,9 +10,11 @@
    ],
    "exercises": [
     "Dumbbell curl",
+    "Hammer curl",
+    "Incline dumbbell curl",
+    "Preacher curl",
     "Cable curl",
-    "Machine curl",
-    "Hammer curl"
+    "Cable curl facing away"
    ],
    "muscles": [
     "Biceps, long head",
@@ -30,21 +32,27 @@
    "file": "content/biceps-curl.json",
    "swole": [
     "B01",
+    "B02",
     "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
     "B08"
    ],
    "thumbAt": 38
   },
   {
-   "id": "triceps-overhead",
+   "id": "triceps-extension",
    "state": "live",
-   "title": "Overhead Cable Triceps Extension",
+   "title": "Triceps Extension",
    "categories": [
     "Arms"
    ],
    "exercises": [
     "Overhead cable extension (rope)",
-    "Rope pushdown"
+    "Rope pushdown",
+    "Bar pushdown"
    ],
    "muscles": [
     "Triceps, long head",
@@ -57,8 +65,9 @@
     "M. triceps brachii, caput mediale"
    ],
    "rig": "arm-side",
-   "file": "content/triceps-overhead.json",
+   "file": "content/triceps-extension.json",
    "swole": [
+    "T01",
     "T02",
     "T03"
    ],
@@ -131,8 +140,8 @@
    "thumbAt": 0
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "gait-behind",
+   "state": "live",
    "title": "Walking From Behind: Heel Tilt",
    "categories": [
     "Foot and Ankle",
@@ -143,13 +152,18 @@
    ],
    "muscles": [
     "Tibialis posterior",
-    "Peroneals"
+    "Peroneus longus",
+    "Calf and Achilles tendon"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
+   "latin": [
+    "M. tibialis posterior",
+    "M. fibularis (peroneus) longus",
+    "M. triceps surae, tendo calcaneus"
+   ],
+   "rig": "foot-behind",
+   "file": "content/gait-behind.json",
    "swole": [],
-   "thumbAt": 0
+   "thumbAt": 20
   },
   {
    "id": null,
@@ -173,26 +187,33 @@
    "thumbAt": 0
   },
   {
-   "id": null,
-   "state": "planned",
-   "title": "Tendons Crossing the Ankle",
+   "id": "ankle-tendons-behind",
+   "state": "live",
+   "title": "Tendons Crossing the Ankle: Tilting In and Out",
    "categories": [
     "Foot and Ankle"
    ],
    "exercises": [
-    "Walking"
+    "Tilting the heel in and out"
    ],
    "muscles": [
-    "Achilles tendon",
+    "Tibialis posterior",
+    "Long toe flexors",
+    "Calf and Achilles tendon",
     "Peroneus longus",
-    "Peroneus brevis",
-    "Tibialis anterior"
+    "Peroneus brevis"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
+   "latin": [
+    "M. tibialis posterior",
+    "Mm. flexor digitorum longus et flexor hallucis longus",
+    "M. triceps surae, tendo calcaneus",
+    "M. fibularis (peroneus) longus",
+    "M. fibularis (peroneus) brevis"
+   ],
+   "rig": "foot-behind",
+   "file": "content/ankle-tendons-behind.json",
    "swole": [],
-   "thumbAt": 0
+   "thumbAt": 25
   },
   {
    "id": null,

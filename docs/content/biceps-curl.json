@@ -7,9 +7,11 @@
  ],
  "exercises": [
   "Dumbbell curl",
+  "Hammer curl",
+  "Incline dumbbell curl",
+  "Preacher curl",
   "Cable curl",
-  "Machine curl",
-  "Hammer curl"
+  "Cable curl facing away"
  ],
  "rig": "arm-side",
  "thumbAt": 38,
@@ -18,7 +20,9 @@
  "brief": "Three muscles bend the elbow: the biceps, brachialis beneath it and brachioradialis in the forearm. Watch which is active through the lift and where each crosses the elbow.",
  "summary": [
   "Three muscles bend the elbow. Brachialis attaches to the ulna, so it pulls the same way whichever way the palm faces. The biceps attaches to the radius and also turns the palm up, so it does most with the palm up [1][3].",
-  "Brachioradialis runs from the lower humerus to the wrist end of the radius. Each belly shortens and thickens as the elbow bends, then lengthens under load on the way down."
+  "Brachioradialis runs from the lower humerus to the wrist end of the radius. Each belly shortens and thickens as the elbow bends, then lengthens under load on the way down.",
+  "The long head of the biceps also crosses the shoulder: it starts above the shoulder socket on the shoulder blade [4]. Drawing the upper arm back behind the trunk, on an incline bench or with a cable behind you, stretches it before the elbow bends. A preacher pad holds the arm forward and slackens it.",
+  "Where the load is hardest to hold depends on its direction. A free weight pulls straight down, so its leverage is greatest where the forearm is level. A cable pulls along its own line, towards the pulley. Muscle activity does not simply follow the leverage: in 22 trained men, biceps activity in the standing and incline curls rose through the lift and was highest in its last third, while in the preacher curl it was highest in the first third and fell towards the top [5]."
  ],
  "structures": [
   {
@@ -56,7 +60,7 @@
   "biceps_short",
   "biceps_long"
  ],
- "variantLabel": "Grip",
+ "variantLabel": "Position",
  "variants": [
   {
    "id": "supinated",
@@ -95,6 +99,98 @@
     "brachioradialis": 0.6
    },
    "note": "A neutral grip (hammer handle or rope) lowers biceps activity by about 12% [1]; brachialis is expected to make up the difference, and the studies disagree about brachioradialis [1][2]."
+  },
+  {
+   "id": "incline",
+   "label": "Incline",
+   "pose": {
+    "shoulder": [
+     212,
+     126
+    ],
+    "shoulderFlex": -50,
+    "lean": 50,
+    "bench": true,
+    "load": "dumbbell-end",
+    "elbow": "elbow_incline"
+   },
+   "gain": {
+    "biceps_long": 1,
+    "biceps_short": 1,
+    "brachialis": 0.9,
+    "brachioradialis": 0.6
+   },
+   "note": "Lying back on the bench leaves the upper arm hanging behind the trunk, so the long head starts stretched across the shoulder. In 22 trained men, biceps activity followed the same pattern as in the standing curl [5], so the bars are the same."
+  },
+  {
+   "id": "preacher",
+   "label": "Preacher",
+   "pose": {
+    "shoulder": [
+     96,
+     150
+    ],
+    "shoulderFlex": 45,
+    "pad": true,
+    "load": "dumbbell-end",
+    "elbow": "elbow_preacher",
+    "act": "flex_preacher"
+   },
+   "gain": {
+    "biceps_long": 1,
+    "biceps_short": 1,
+    "brachialis": 0.9,
+    "brachioradialis": 0.6
+   },
+   "note": "The pad holds the upper arm forward, so the biceps starts shortened at the shoulder and the weight pulls hardest with the elbow nearly straight. In the same study, activity was highest early in the lift and fell towards the top [5]."
+  },
+  {
+   "id": "cable",
+   "label": "Cable",
+   "pose": {
+    "shoulder": [
+     140,
+     124
+    ],
+    "shoulderFlex": 4,
+    "load": "cable",
+    "anchor": [
+     330,
+     724
+    ],
+    "act": "flex_cable"
+   },
+   "gain": {
+    "biceps_long": 1,
+    "biceps_short": 1,
+    "brachialis": 0.9,
+    "brachioradialis": 0.6
+   },
+   "note": "The cable pulls towards a low pulley in front, so the load stays on longer near the top than with a dumbbell. This is reasoned from the cable's direction; no study of it was read. A bar or single handles: the picture is the same."
+  },
+  {
+   "id": "cable-behind",
+   "label": "Cable behind",
+   "pose": {
+    "shoulder": [
+     196,
+     124
+    ],
+    "shoulderFlex": -25,
+    "load": "cable",
+    "anchor": [
+     -94,
+     724
+    ],
+    "act": "flex_cable_behind"
+   },
+   "gain": {
+    "biceps_long": 0.84,
+    "biceps_short": 0.84,
+    "brachialis": 0.9,
+    "brachioradialis": 0.6
+   },
+   "note": "Facing away from the pulley, the upper arm is drawn back, so the long head starts stretched and the cable pulls hardest early in the lift. In 11 trained men, overall biceps activity was about a sixth lower than in a dumbbell curl [6]."
   }
  ],
  "tracks": {
@@ -119,6 +215,50 @@
     100,
     12
    ]
+  ],
+  "elbow_incline": [
+   [
+    0,
+    4
+   ],
+   [
+    45,
+    130
+   ],
+   [
+    50,
+    130
+   ],
+   [
+    95,
+    4
+   ],
+   [
+    100,
+    4
+   ]
+  ],
+  "elbow_preacher": [
+   [
+    0,
+    10
+   ],
+   [
+    45,
+    122
+   ],
+   [
+    50,
+    122
+   ],
+   [
+    95,
+    10
+   ],
+   [
+    100,
+    10
+   ]
   ]
  },
  "activity": {
@@ -129,27 +269,31 @@
    ],
    [
     6,
-    0.6
+    0.55
    ],
    [
-    26,
-    1
+    15,
+    0.68
+   ],
+   [
+    30,
+    0.88
    ],
    [
     42,
-    0.75
+    1
    ],
    [
     48,
-    0.55
+    0.85
    ],
    [
     55,
-    0.55
+    0.7
    ],
    [
     72,
-    0.68
+    0.62
    ],
    [
     92,
@@ -159,10 +303,173 @@
     100,
     0.15
    ]
+  ],
+  "flex_preacher": [
+   [
+    0,
+    0.35
+   ],
+   [
+    6,
+    0.92
+   ],
+   [
+    15,
+    1.0
+   ],
+   [
+    24,
+    0.93
+   ],
+   [
+    33,
+    0.7
+   ],
+   [
+    42,
+    0.51
+   ],
+   [
+    48,
+    0.36
+   ],
+   [
+    55,
+    0.36
+   ],
+   [
+    62,
+    0.48
+   ],
+   [
+    71,
+    0.63
+   ],
+   [
+    80,
+    0.68
+   ],
+   [
+    89,
+    0.62
+   ],
+   [
+    100,
+    0.35
+   ]
+  ],
+  "flex_cable": [
+   [
+    0,
+    0.15
+   ],
+   [
+    6,
+    0.35
+   ],
+   [
+    15,
+    0.74
+   ],
+   [
+    24,
+    0.99
+   ],
+   [
+    33,
+    0.95
+   ],
+   [
+    42,
+    0.85
+   ],
+   [
+    48,
+    0.61
+   ],
+   [
+    55,
+    0.61
+   ],
+   [
+    62,
+    0.65
+   ],
+   [
+    71,
+    0.67
+   ],
+   [
+    80,
+    0.5
+   ],
+   [
+    89,
+    0.24
+   ],
+   [
+    100,
+    0.15
+   ]
+  ],
+  "flex_cable_behind": [
+   [
+    0,
+    0.2
+   ],
+   [
+    6,
+    0.64
+   ],
+   [
+    15,
+    0.91
+   ],
+   [
+    24,
+    1.0
+   ],
+   [
+    33,
+    0.87
+   ],
+   [
+    42,
+    0.73
+   ],
+   [
+    48,
+    0.52
+   ],
+   [
+    55,
+    0.52
+   ],
+   [
+    62,
+    0.59
+   ],
+   [
+    71,
+    0.68
+   ],
+   [
+    80,
+    0.62
+   ],
+   [
+    89,
+    0.43
+   ],
+   [
+    100,
+    0.2
+   ]
   ]
  },
  "readouts": [
-  "elbow"
+  "elbow",
+  "shoulder"
  ],
  "labels": [
   {
@@ -181,7 +488,13 @@
    "text": "Shoulder blade",
    "anchor": "scapula",
    "dx": -34,
-   "dy": 44
+   "dy": 44,
+   "by": {
+    "cable-behind": {
+     "dx": -62,
+     "dy": -8
+    }
+   }
   }
  ],
  "phases": [
@@ -190,36 +503,36 @@
    "to": 45,
    "name": "Lifting",
    "short": "Lift",
-   "joints": "Elbow 12° to 135° of flexion. Upper arm still.",
-   "active": "All three shorten under load (concentric). The effort peaks near 90°, where a free weight is furthest from the elbow.",
-   "cite": "[1] activity by grip; [4] attachments. Range of movement is a typical one, not from a study."
+   "joints": "Elbow from nearly straight (4° to 12°) to 120° to 135° of flexion, by position. Upper arm still.",
+   "active": "All three shorten under load (concentric). With a free weight and the upper arm vertical, the load's leverage is greatest near 90°, yet in 22 trained men biceps activity kept rising and was highest in the last third of the lift [5]. On a preacher pad it was highest in the first third and fell towards the top [5]. A cable in front keeps more load near the top; a cable behind loads the early part of the lift more.",
+   "cite": "[1] activity by grip; [5] biceps activity by thirds of the lift in the standing, incline and preacher curls (long head, surface electrodes, a load of 40% of maximum); [6] cable behind against dumbbell, overall only; [4] attachments. The standing and incline curve drawn follows [5] by thirds; its exact shape between those points is not measured. Peak positions for the cable curls are reasoned from the direction of the load, not measured. Ranges of movement are typical ones, not from a study."
   },
   {
    "from": 45,
    "to": 50,
    "name": "Top",
    "short": "Top",
-   "joints": "Elbow about 135°.",
-   "active": "Bellies at their shortest and thickest. With a free weight the load on the elbow is small here.",
-   "cite": "[4]"
+   "joints": "Elbow at its most bent for the position (120° to 135°).",
+   "active": "Bellies at their shortest and thickest. With a free weight and the upper arm vertical, the load's leverage at 135° is still about 70% of its greatest; on a preacher pad it is small, because the forearm is nearly upright. A cable from in front keeps more of it.",
+   "cite": "[4] attachments; the leverage figures are worked out from the angles drawn, not measured."
   },
   {
    "from": 50,
    "to": 95,
    "name": "Lowering",
    "short": "Lower",
-   "joints": "Elbow 135° back to 12°.",
+   "joints": "Elbow back to nearly straight.",
    "active": "The same muscles lengthen under load (eccentric), at lower activity than when lifting the same weight.",
-   "cite": "[1] reports the lowering phase separately; the size of the drop is from memory."
+   "cite": "[1] and [5] report the lowering phase separately, and [5] found it lower in all three dumbbell curls, with no clear difference between its thirds in the standing and incline curls; the size of the drop drawn is from memory."
   },
   {
    "from": 95,
    "to": 100,
    "name": "Bottom",
    "short": "",
-   "joints": "Elbow about 12°.",
-   "active": "Biceps at its longest. Little activity.",
-   "cite": "[4]"
+   "joints": "Elbow nearly straight.",
+   "active": "Biceps at its longest, longest of all with the arm behind the trunk. Little activity, except on a preacher pad, where the weight still pulls hard.",
+   "cite": "[4] attachments; [5] high preacher activity at the start of the lift."
   }
  ],
  "sources": [
@@ -246,18 +559,38 @@
    "text": "Attachments and actions: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System).",
    "url": "",
    "checked": false
+  },
+  {
+   "n": 5,
+   "text": "Oliveira LF, Matta TT, Alves DS, Garcia MAC, Vieira TMM. Effect of the shoulder position on the biceps brachii EMG in different dumbbell curls. Journal of Sports Science and Medicine 2009;8(1):24-29. 22 trained men; seated with the shoulder flexed 50° (called the preacher curl in the introduction and discussion; the methods labels are inconsistent), seated with the trunk reclined 50° (incline), and standing; 40% of maximal isometric force; long head only. Full text read.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3737788/",
+   "checked": true
+  },
+  {
+   "n": 6,
+   "text": "Parpa K and others. An exploratory study of biceps brachii electromyographic activity during traditional dumbbell versus Bayesian cable curls. Muscles 2025;4:45. 11 trained men, 80% of one-repetition maximum, facing away from the pulley with the shoulder slightly extended; overall amplitude 111% (dumbbell) against 93% (cable) of reference; not split by part of the range. Full text read.",
+   "url": "https://doi.org/10.3390/muscles4040045",
+   "checked": true
   }
  ],
  "simplified": [
   "A true side view hides the short head behind the long head. It is drawn slightly forward so that it shows.",
   "Activity bars are relative (low, moderate, high), built from the studies listed. They are not measurements of you.",
-  "Brachialis is hard to record with surface electrodes, so its bar rests on anatomy more than on measurement.",
-  "Bones are simplified to rods and joints; the shoulder blade is a sketch.",
+  "Brachialis is hard to record with surface electrodes, so its bar rests on anatomy more than on measurement. No study read here recorded it in the incline, preacher or cable positions.",
+  "The activity curve for the standing and incline curls follows one study's measurements by thirds of the lift [5]: one muscle (the long head of the biceps), surface electrodes, a moderate load. The curves for the preacher and the two cable positions are reasoned from the direction of the load (how far its line passes from the elbow at each angle), not measured; the standing curl shows that activity does not follow leverage exactly, so they are less certain. The preacher study [5] supports that curve's shape only in outline, by thirds of the range.",
+  "The pulleys are drawn low, about 40 cm in front of the shoulder or 60 cm behind it. Standing nearer or further changes where a cable curl is hardest. The cable-behind study [6] describes its pulley both as low and as at hip height.",
+  "The incline is drawn at 50° from upright, as in [5]; the preacher pad holds the arm at 45°, where [5] used 50°. Benches vary.",
+  "Bones are simplified to rods and joints; the shoulder blade is a sketch. Bench and pad are outlines.",
   "The range of movement, and the lower activity on the way down, are typical values and not measurements."
  ],
  "swole": {
   "B01": "neutral",
+  "B02": "incline",
   "B03": "supinated",
+  "B04": "cable",
+  "B05": "cable",
+  "B06": "cable-behind",
+  "B07": "preacher",
   "B08": "supinated"
  },
  "checked": false
