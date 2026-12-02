@@ -1,0 +1,481 @@
+{
+ "id": "crunch",
+ "title": "Crunch",
+ "subtitle": "A bend of the spine, not of the hips",
+ "categories": [
+  "Core"
+ ],
+ "exercises": [
+  "Crunch machine",
+  "Cable crunch"
+ ],
+ "rig": "trunk-side",
+ "view": "Right side; spine and deep muscles seen through.",
+ "loopSeconds": 5,
+ "thumbAt": 45,
+ "brief": "The rib cage curls down towards the pelvis while the hips stay still: rectus abdominis pulls the ribs and pubic bone together.",
+ "summary": [
+  "A crunch is a forward bend of the spine. The lower back (lumbar spine, five vertebrae) and the lowest part of the upper back (thoracic spine) curl, so the rib cage tips down towards the pelvis. The hips should hardly move. On a crunch machine you sit with the thighs held under a pad and the hands on handles beside the head; in the kneeling cable crunch you kneel facing a high pulley and hold a rope beside the head. In both the resistance pulls the upper body upwards, and the abdominal muscles curl it down against that pull.",
+  "Rectus abdominis is the long, flat muscle down the front of the abdomen, from the pubic bone at the front of the pelvis to the cartilages of ribs five to seven and the lower end of the breastbone. Three tendinous bands cross it. It crosses no limb joint: it spans the joints between the lumbar vertebrae at a distance in front of them, and that distance is its leverage for bending the spine. As the spine bends it shortens; the readout shows its drawn length against its length standing upright. The obliques (external and internal oblique) form the side wall of the abdomen between the lower ribs and the crest of the hip bone; they help to bend the spine and to turn and side-bend it. Erector spinae, the long muscle along the back of the spine, lengthens as the spine bends.",
+  "In electrical recordings of muscle activity (electromyography, EMG), the floor crunch was among the exercises with the highest activity in both the upper and lower parts of rectus abdominis and in both obliques, in fourteen people [1]. In two other studies the lumbar back muscles stayed low and similar across abdominal exercises, below 10% of a maximal effort in one of them [2][3]. Pure spine bending (the curl-up) activated the abdominal muscles well above half of a maximal effort in ten people [10].",
+  "The hip flexors are the muscles that bend the hip: iliopsoas (psoas from the lumbar vertebrae and iliacus from the inside of the hip bone, ending on the thigh bone) and rectus femoris (from the front of the hip bone, down the thigh). With fine-wire electrodes in the psoas, every kind of sit-up activated it more (15% to 35% of a maximal effort) than the curl-up (below 10%) in eight people [5]. Adding hip bending to spine bending, as in a sit-up, raised the abdominal peaks too [10]. If the trunk folds at the hips with a straight spine, the hip flexors are doing the moving and the abdominal muscles only hold the trunk; compare the spine and hip readouts.",
+  "One study measured the machine itself: 42 untrained adults on a seated crunch machine at a load they could lift ten times. Rectus abdominis reached 84% of its maximal-effort activity on the machine, against 104% in a crunch on a ball with elastic bands; rectus femoris reached 65% on the machine, against 27% on the ball [9]. So on that machine the hip flexors worked hard as well. No study of the kneeling cable crunch was found; its bars are shaped from floor crunch and curl-up studies [1][2][3][10].",
+  "Whether the upper and lower parts of rectus abdominis can be worked separately is disputed. Two studies found no difference between the parts in any exercise tested [6][7]. A third found more upper activity in the curl-up, and more lower activity in a backward tilt of the pelvis, but only in people who did the exercises correctly [8]. The drawing treats the muscle as one.",
+  "How far the spine bends in a crunch was not found in the sources read; the drawn amounts (30° on the machine, 40° in the cable crunch, shared over eight joints) are a drawing choice. For comparison, in full standing forward bending one motion-analysis study measured about 42° of lumbar bending on average, and noted earlier reports from 24° to 60° [11]. On loading of the lower back: a study of twelve abdominal exercises in nine people found that partial curl-ups gave the most abdominal effort for the spinal compression they caused, and that no single exercise trained all the abdominal muscles while keeping the joint loads lowest [4]."
+ ],
+ "structures": [
+  {
+   "id": "rectus_abdominis",
+   "name": "Rectus abdominis",
+   "latin": "M. rectus abdominis",
+   "colour": "#c0504d",
+   "act": "abs"
+  },
+  {
+   "id": "obliques",
+   "name": "Obliques",
+   "latin": "Mm. obliquus externus et internus abdominis",
+   "colour": "#4e9a5a",
+   "act": "obl"
+  },
+  {
+   "id": "iliopsoas",
+   "name": "Iliopsoas",
+   "latin": "Mm. psoas major et iliacus",
+   "colour": "#8a5fb0",
+   "act": "hipf"
+  },
+  {
+   "id": "rectus_femoris",
+   "name": "Rectus femoris",
+   "latin": "M. rectus femoris",
+   "colour": "#d0872a",
+   "act": "hipf"
+  },
+  {
+   "id": "erector_spinae",
+   "name": "Erector spinae",
+   "latin": "M. erector spinae",
+   "colour": "#3a9a9a",
+   "act": "es"
+  }
+ ],
+ "drawOrder": [
+  "erector_spinae",
+  "obliques",
+  "iliopsoas",
+  "rectus_abdominis",
+  "rectus_femoris"
+ ],
+ "variantLabel": "Type",
+ "variants": [
+  {
+   "id": "machine",
+   "label": "Machine",
+   "pose": {
+    "mode": "seat",
+    "seat": [
+     150,
+     318
+    ],
+    "scale": 3.0,
+    "thigh": -4,
+    "knee": 95,
+    "hand": [
+     38,
+     -126
+    ],
+    "track": {
+     "spine": "spineMachine",
+     "pelvis": "pelvisMachine"
+    },
+    "props": [
+     "seat",
+     "thigh-pad",
+     "handles"
+    ],
+    "frame": [
+     0,
+     14,
+     400,
+     416
+    ]
+   },
+   "gain": {},
+   "note": "Seated, thighs under a pad, hands on handles beside the head. Drawn: spine 0° to 30° bent, pelvis tucked under up to 5°, thighs fixed. One study of a seated machine found high rectus femoris activity as well as rectus abdominis [9]."
+  },
+  {
+   "id": "cable",
+   "label": "Kneeling cable",
+   "pose": {
+    "mode": "kneel",
+    "knee": [
+     190,
+     394
+    ],
+    "scale": 3.0,
+    "thigh": 92,
+    "base": -50,
+    "hand": [
+     38,
+     -126
+    ],
+    "pulley": [
+     382,
+     74
+    ],
+    "props": [
+     "cable",
+     "floor"
+    ],
+    "floorY": 412
+   },
+   "gain": {
+    "iliopsoas": 0.5,
+    "rectus_femoris": 0.4
+   },
+   "note": "Kneeling facing a high pulley, rope beside the head, hips held still. Drawn: spine 0° to 40° bent, pelvis tucked under up to 8°. No study of this exercise was found; the hip flexor bars are set low, as in floor crunches [3], not measured."
+  }
+ ],
+ "tracks": {
+  "spineMachine": [
+   [
+    0,
+    0
+   ],
+   [
+    45,
+    30
+   ],
+   [
+    55,
+    30
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "pelvisMachine": [
+   [
+    0,
+    0
+   ],
+   [
+    45,
+    5
+   ],
+   [
+    55,
+    5
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "spine": [
+   [
+    0,
+    0
+   ],
+   [
+    45,
+    40
+   ],
+   [
+    55,
+    40
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "pelvis": [
+   [
+    0,
+    0
+   ],
+   [
+    45,
+    8
+   ],
+   [
+    55,
+    8
+   ],
+   [
+    100,
+    0
+   ]
+  ]
+ },
+ "activity": {
+  "abs": [
+   [
+    0,
+    0.25
+   ],
+   [
+    20,
+    0.6
+   ],
+   [
+    45,
+    0.95
+   ],
+   [
+    55,
+    0.9
+   ],
+   [
+    75,
+    0.6
+   ],
+   [
+    100,
+    0.25
+   ]
+  ],
+  "obl": [
+   [
+    0,
+    0.2
+   ],
+   [
+    20,
+    0.5
+   ],
+   [
+    45,
+    0.8
+   ],
+   [
+    55,
+    0.75
+   ],
+   [
+    75,
+    0.5
+   ],
+   [
+    100,
+    0.2
+   ]
+  ],
+  "hipf": [
+   [
+    0,
+    0.25
+   ],
+   [
+    20,
+    0.45
+   ],
+   [
+    45,
+    0.6
+   ],
+   [
+    55,
+    0.55
+   ],
+   [
+    75,
+    0.4
+   ],
+   [
+    100,
+    0.25
+   ]
+  ],
+  "es": [
+   [
+    0,
+    0.08
+   ],
+   [
+    45,
+    0.05
+   ],
+   [
+    55,
+    0.05
+   ],
+   [
+    100,
+    0.08
+   ]
+  ]
+ },
+ "readouts": [
+  "spine",
+  "hip",
+  "abs"
+ ],
+ "readoutLabels": {
+  "spine": "Spine",
+  "hip": "Hip",
+  "abs": "Rectus abdominis"
+ },
+ "labels": [
+  {
+   "text": "Rib cage",
+   "anchor": "ribs",
+   "dx": -80,
+   "dy": -8,
+   "align": "end",
+   "by": {
+    "cable": {
+     "dx": -70,
+     "dy": -62,
+     "align": "end"
+    }
+   }
+  },
+  {
+   "text": "Pubic bone",
+   "anchor": "pubis",
+   "dx": 85,
+   "dy": -70,
+   "align": "start",
+   "by": {
+    "cable": {
+     "dx": 40,
+     "dy": 24,
+     "align": "start"
+    }
+   }
+  }
+ ],
+ "evidence": {
+  "claim": "Can the Upper and Lower Parts of Rectus Abdominis Be Worked Separately?",
+  "for": [
+   "Among people who did the exercises correctly, the curl-up produced more upper than lower activity, and a backward tilt of the pelvis worked the lower part harder than the curl-up did in the more active group [8]."
+  ],
+  "against": [
+   "Eleven lean, athletic people showed no difference between the upper and lower parts within or between curl-ups, leg raises and other exercises, with spine posture controlled [6].",
+   "Eight adults showed no difference between the parts in any of six exercises, including curl-ups and leg lowering [7]."
+  ],
+  "verdict": "Two of three studies found no difference, and the third found one only in correct performers. Any difference appears small; the drawing shows the muscle as one."
+ },
+ "phases": [
+  {
+   "from": 0,
+   "to": 45,
+   "name": "Curling down",
+   "short": "Curl",
+   "joints": "Spine from its upright curve to 30° bent (machine) or 40° (cable), most of it in the lumbar spine; pelvis tucks under a few degrees; hips nearly still.",
+   "active": "Rectus abdominis and the obliques shorten under load (concentric work), drawing the rib cage and pubic bone together. Erector spinae lengthens and stays quiet. On the machine the hip flexors work too.",
+   "cite": "High rectus abdominis and oblique activity in crunches [1]; low back muscle activity [2][3]; high rectus femoris on a seated machine [9]. Bend amounts, the share between joints and the bar shapes are from memory and the drawing, not a study."
+  },
+  {
+   "from": 45,
+   "to": 55,
+   "name": "Fully curled",
+   "short": "Hold",
+   "joints": "Spine at its most bent; rectus abdominis at its shortest (about 82% of its standing length as drawn on the machine, 76% in the cable crunch).",
+   "active": "Abdominal activity at its highest, holding the curl against the resistance.",
+   "cite": "Peak timing from memory; the length is measured on the drawing, not taken from a study."
+  },
+  {
+   "from": 55,
+   "to": 100,
+   "name": "Uncurling",
+   "short": "Uncurl",
+   "joints": "Spine straightens back to its upright curve; pelvis returns to level.",
+   "active": "The same muscles lengthen under load (eccentric work) to control the return, with activity falling.",
+   "cite": "No source read measured the return phase; levels from memory."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Escamilla RF and others (authors from memory). An electromyographic analysis of commercial and common abdominal exercises: implications for rehabilitation and training. Journal of Orthopaedic and Sports Physical Therapy 2006;36(2):45-57. Fourteen people; seven machines, crunch and bent-knee sit-up. Upper and lower rectus abdominis highest for Ab Slide, Torso Track, crunch and Ab Roller; external and internal obliques highest for Ab Slide, Torso Track, crunch and bent-knee sit-up; rectus femoris highest for the bent-knee sit-up and several machines. Abstract read through a page-fetch tool.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16494072/",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Escamilla RF, Babb E, DeWitt R, and others. Electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training. Physical Therapy 2006;86(5):656-671. Twenty-one adults. Lumbar paraspinal activity low and similar among exercises; rectus femoris highest for Power Wheel pike and knee-up, reverse crunch inclined 30 degrees and bent-knee sit-up. Abstract read.",
+   "url": "https://doi.org/10.1093/ptj/86.5.656",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Escamilla RF, Lewis C, Bell D, and others. Core muscle activation during Swiss ball and traditional abdominal exercises. Journal of Orthopaedic and Sports Physical Therapy 2010;40(5):265-276. Eighteen people. Rectus femoris least with the crunch and three other exercises (6% to 10% MVIC); lumbar paraspinals below 10% in all exercises. Abstract read.",
+   "url": "https://doi.org/10.2519/jospt.2010.3073",
+   "checked": true
+  },
+  {
+   "n": 4,
+   "text": "Axler CT, McGill SM. Low back loads over a variety of abdominal exercises: searching for the safest abdominal challenge. Medicine and Science in Sports and Exercise 1997;29(6):804-811. Nine volunteers, twelve exercises; partial curl-ups gave the highest muscle challenge to spine compression indices; no single exercise trained all abdominal muscles with minimal joint loads. Abstract read; no compression figures in it.",
+   "url": "https://doi.org/10.1097/00005768-199706000-00011",
+   "checked": true
+  },
+  {
+   "n": 5,
+   "text": "Juker D, McGill S, Kropf P, Steffen T. Quantitative intramuscular myoelectric activity of lumbar portions of psoas and the abdominal wall during a wide variety of tasks. Medicine and Science in Sports and Exercise 1998;30(2):301-310. Eight people, fine-wire electrodes. All forms of sit-up activated psoas (15% to 35% MVC) more than the curl-up (below 10%); psoas most active in maximal hip flexion efforts. Abstract read.",
+   "url": "https://doi.org/10.1097/00005768-199802000-00020",
+   "checked": true
+  },
+  {
+   "n": 6,
+   "text": "Lehman GJ, McGill SM. Quantification of the differences in electromyographic activity magnitude between the upper and lower portions of the rectus abdominis muscle during selected trunk exercises. Physical Therapy 2001;81(5):1096-1101. Eleven athletic people with low body fat; curl-ups, leg raises and others; no differences between upper and lower portions within or between exercises. Abstract read.",
+   "url": "https://doi.org/10.1093/ptj/81.5.1096",
+   "checked": true
+  },
+  {
+   "n": 7,
+   "text": "Clark KM, Holt LE, Sinyard J. Electromyographic comparison of the upper and lower rectus abdominis during abdominal exercises. Journal of Strength and Conditioning Research 2003;17(3):475-483. Eight adults, six exercises; no significant upper against lower difference in any. Abstract read.",
+   "url": "https://doi.org/10.1519/1533-4287(2003)017<0475:ecotua>2.0.co;2",
+   "checked": true
+  },
+  {
+   "n": 8,
+   "text": "Sarti MA, Monfort M, Fuster MA, Villaplana LA. Muscle activity in upper and lower rectus abdominus during abdominal exercises. Archives of Physical Medicine and Rehabilitation 1996;77(12):1293-1297. Thirty-three volunteers; among correct performers the curl-up produced greater upper activity; in the high-activity group the posterior pelvic tilt was more strenuous than the curl-up on the lower part. Abstract read.",
+   "url": "https://doi.org/10.1016/s0003-9993(96)90195-1",
+   "checked": true
+  },
+  {
+   "n": 9,
+   "text": "Sundstrup E, Jakobsen MD, Andersen CH, Jay K, Andersen LL. Swiss ball abdominal crunch with added elastic resistance is an effective alternative to training machines. International Journal of Sports Physical Therapy 2012;7(4):372-380. Forty-two untrained adults, 10RM, seated crunch machine (Technogym) against ball with elastic: rectus abdominis 84 against 104% nEMG, rectus femoris 65 against 27%. Abstract read; the full text could not be opened, so the machine's handles or pad are not known.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3414069",
+   "checked": true
+  },
+  {
+   "n": 10,
+   "text": "Konrad P, Schmitz K, Denner A. Neuromuscular evaluation of trunk-training exercises. Journal of Athletic Training 2001;36(2):109-118. Ten people; pure spine flexion such as the curl-up gave isolated abdominal activation above 50% MVC; combining spine flexion with hip flexion (sit-up) increased the peak. Abstract read.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC155519",
+   "checked": true
+  },
+  {
+   "n": 11,
+   "text": "Esola MA, McClure PW, Fitzgerald GK, Siegler S. Analysis of lumbar spine and hip motion during forward bending in subjects with and without a history of low back pain. Spine 1996;21(1):71-78. Forty-one people; mean forward bending 111 degrees, 41.6 from the lumbar spine and 69.4 from the hips; reported earlier values for lumbar motion 23.9 to 60 degrees. Abstract read.",
+   "url": "https://doi.org/10.1097/00007632-199601010-00017",
+   "checked": true
+  },
+  {
+   "n": 12,
+   "text": "Attachments and actions of the muscles drawn (rectus abdominis to ribs five to seven and the lower breastbone, with three tendinous bands; the obliques' fibre directions; iliopsoas to the lesser trochanter; erector spinae): standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System). The share of spine bending between joints, the drawn bend amounts and the shapes of the activity bars. From memory.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "Activity bars are relative (low, moderate, high), shaped from whole-exercise figures in the studies; no source read gave activity through the movement. The machine's hip flexor bars rest on one study of one machine [9]; the cable crunch's are not measured.",
+  "Iliopsoas was not measured on the machine; its bar there follows the high rectus femoris activity [9] and is an inference.",
+  "The spine's bend is shared over eight joints, lumbar 65% and lower thoracic 35%, by a fixed rule chosen for the drawing; the rib cage and upper thoracic spine move as one rigid piece. Real people share the bend differently.",
+  "How far the spine bends in either exercise is not taken from a study: 30° on the machine and 40° in the cable crunch are drawing choices.",
+  "The pelvis outline and thigh are the leg rig's. In it the spine sits further back than in life, so the distance from the spine to rectus abdominis, and the depth of the abdomen, are drawn larger than real. No leverage figure is taken from the drawing.",
+  "The obliques are drawn as one side wall with fibres in both directions (external darker, internal fainter and dashed); transversus abdominis, the deepest layer, is not drawn.",
+  "The machine's arm, the weight stack and the cable's frame are not drawn; the handle is shown end on at the hand. The thighs are held still under a pad on the machine and by the kneeling position on the cable.",
+  "The arm is a faint outline and the head and neck ride with the rib cage; the other side of the body is not drawn."
+ ],
+ "swole": {
+  "A01": "machine",
+  "A02": "cable"
+ },
+ "checked": false
+}

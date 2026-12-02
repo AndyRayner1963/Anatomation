@@ -1,0 +1,394 @@
+{
+ "id": "leg-raise",
+ "title": "Leg Raise",
+ "subtitle": "The hip flexors lift the legs; the abdominal wall holds the pelvis",
+ "categories": [
+  "Core"
+ ],
+ "exercises": [
+  "Leg raise on a bench"
+ ],
+ "rig": "trunk-side",
+ "view": "Right side, lying on the back; deep muscles seen through.",
+ "loopSeconds": 6,
+ "thumbAt": 20,
+ "brief": "Lying on a bench, straight legs are lifted from near level to upright. The hip flexors do the lifting. The abdominal wall holds the pelvis still against their pull, hardest with the legs low.",
+ "summary": [
+  "In the leg raise you lie on your back on a flat bench, hold the bench behind your head and lift both straight legs from just above level to upright, then lower them. The movement of the legs happens at the hips (hip flexion, bending the hip).",
+  "The hip flexors do the lifting. Iliopsoas is two muscles that share one tendon: psoas, from the sides of the lumbar vertebrae (the five vertebrae of the lower back), and iliacus, from the inner face of the hip bone. Together they pass over the front rim of the pelvis and in front of the hip joint to a knob on the inner back of the thigh bone just below its head (the lesser trochanter). Rectus femoris, one of the quadriceps, runs from the front of the hip bone down the thigh to the kneecap, so it crosses the hip and the knee. A review from one laboratory states that psoas activity is set by how much hip flexion effort is needed, not by the demands on the spine [5].",
+  "The abdominal muscles do not move the legs: none of them crosses the hip. Their work is to hold the pelvis. The hip flexors pull on the pelvis and the lumbar spine as well as on the thighs, and the weight of the legs hangs from the hips; together these tend to tip the top of the pelvis forwards and hollow the lower back. Rectus abdominis (the long flat muscle down the front of the abdomen, from the pubic bone to the lower ribs) and the obliques (the side wall between the ribs and the hip crest) hold the pelvis against that.",
+  "That hold is hardest with the legs low. The legs' weight acts at their centre of mass, here placed 42% of the way from the hip joint to the ankle. On the drawing its horizontal distance from the hip joint (the readout's leg lever) is about 33 cm with the legs 10° above level, about 24 cm at 45° and close to nothing with the legs upright. Wherever the centre of mass lies along the straight leg, the distance falls in the same way, so the low position is always the hardest. Measured activity does not simply follow this: in ten men holding one straight leg up, psoas and iliacus activity was higher with the leg at 60° than at 30° or 45° [6]. That abstract gives no reason.",
+  "At the top, if the pelvis curls up off the bench (posterior tilt: the top of the pelvis tips back and the tail tucks under), the lower back bends forward and rectus abdominis shortens: the abdominal muscles then move the pelvis rather than only hold it. The drawing curls the pelvis 10° at the top. A backward tilt of the pelvis is one of the movements that worked rectus abdominis in the studies [3][4].",
+  "Measured activity in leg raises is patchy. Leg raises were among the tasks in two studies of the upper and lower parts of rectus abdominis, and neither part differed from the other [3][4]; in the second, leg lowering produced less rectus abdominis activity than curl-ups [4]. With straps on a bar, the hanging knee-up was among the exercises with the highest rectus abdominis, internal oblique and external oblique activity in twenty-one adults [2]. The laboratory review states that leg raises cause even higher muscle activity and also spinal compression, in its passage comparing abdominal exercises; its table of figures could not be read [5]. Psoas activity rose with every form of sit-up compared with the curl-up [1]. No study read measured the supine straight-leg raise on a bench as drawn, or the movement of the pelvis and lumbar spine during leg lowering."
+ ],
+ "structures": [
+  {
+   "id": "iliopsoas",
+   "name": "Iliopsoas",
+   "latin": "Mm. psoas major et iliacus",
+   "colour": "#8a5fb0",
+   "act": "hipf"
+  },
+  {
+   "id": "rectus_femoris",
+   "name": "Rectus femoris",
+   "latin": "M. rectus femoris",
+   "colour": "#d0872a",
+   "act": "rf"
+  },
+  {
+   "id": "rectus_abdominis",
+   "name": "Rectus abdominis",
+   "latin": "M. rectus abdominis",
+   "colour": "#c0504d",
+   "act": "abs"
+  },
+  {
+   "id": "obliques",
+   "name": "Obliques",
+   "latin": "Mm. obliquus externus et internus abdominis",
+   "colour": "#4e9a5a",
+   "act": "obl"
+  }
+ ],
+ "drawOrder": [
+  "obliques",
+  "rectus_abdominis",
+  "iliopsoas",
+  "rectus_femoris"
+ ],
+ "variantLabel": "Position",
+ "variants": [
+  {
+   "id": "bench",
+   "label": "Lying on a bench",
+   "pose": {
+    "mode": "supine",
+    "back": [
+     118,
+     262
+    ],
+    "scale": 1.9,
+    "hand": [
+     70,
+     268
+    ],
+    "knee": 0,
+    "ankle": -15,
+    "props": [
+     "bench",
+     "floor"
+    ],
+    "bench": [
+     12,
+     262
+    ],
+    "floorY": 340,
+    "frame": [
+     0,
+     12,
+     400,
+     334
+    ]
+   },
+   "gain": {},
+   "note": "Hands hold the bench behind the head; straight legs from 10° above level to upright. The pelvis curls 10° off the bench at the top."
+  }
+ ],
+ "tracks": {
+  "hip": [
+   [
+    0,
+    10
+   ],
+   [
+    40,
+    90
+   ],
+   [
+    55,
+    90
+   ],
+   [
+    100,
+    10
+   ]
+  ],
+  "pelvis": [
+   [
+    0,
+    0
+   ],
+   [
+    34,
+    0
+   ],
+   [
+    44,
+    10
+   ],
+   [
+    51,
+    10
+   ],
+   [
+    61,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ]
+ },
+ "activity": {
+  "hipf": [
+   [
+    0,
+    0.8
+   ],
+   [
+    15,
+    0.8
+   ],
+   [
+    30,
+    0.6
+   ],
+   [
+    42,
+    0.3
+   ],
+   [
+    52,
+    0.3
+   ],
+   [
+    70,
+    0.5
+   ],
+   [
+    88,
+    0.7
+   ],
+   [
+    100,
+    0.8
+   ]
+  ],
+  "rf": [
+   [
+    0,
+    0.6
+   ],
+   [
+    15,
+    0.6
+   ],
+   [
+    30,
+    0.45
+   ],
+   [
+    42,
+    0.25
+   ],
+   [
+    52,
+    0.25
+   ],
+   [
+    70,
+    0.4
+   ],
+   [
+    88,
+    0.55
+   ],
+   [
+    100,
+    0.6
+   ]
+  ],
+  "abs": [
+   [
+    0,
+    0.55
+   ],
+   [
+    15,
+    0.52
+   ],
+   [
+    32,
+    0.38
+   ],
+   [
+    44,
+    0.5
+   ],
+   [
+    51,
+    0.5
+   ],
+   [
+    62,
+    0.33
+   ],
+   [
+    85,
+    0.47
+   ],
+   [
+    100,
+    0.55
+   ]
+  ],
+  "obl": [
+   [
+    0,
+    0.48
+   ],
+   [
+    15,
+    0.45
+   ],
+   [
+    32,
+    0.33
+   ],
+   [
+    44,
+    0.42
+   ],
+   [
+    51,
+    0.42
+   ],
+   [
+    62,
+    0.28
+   ],
+   [
+    85,
+    0.4
+   ],
+   [
+    100,
+    0.48
+   ]
+  ]
+ },
+ "readouts": [
+  "hip",
+  "pelvis",
+  "lever"
+ ],
+ "readoutLabels": {
+  "hip": "Hip",
+  "pelvis": "Pelvis",
+  "lever": "Leg lever"
+ },
+ "labels": [
+  {
+   "text": "Lesser trochanter",
+   "anchor": "trochanter",
+   "dx": 24,
+   "dy": 74,
+   "align": "start"
+  },
+  {
+   "text": "Pubic bone",
+   "anchor": "pubis",
+   "dx": -30,
+   "dy": -58,
+   "align": "end"
+  }
+ ],
+ "phases": [
+  {
+   "from": 0,
+   "to": 40,
+   "name": "Raising",
+   "short": "Up",
+   "joints": "Hips from 10° to 90° bent, knees straight; pelvis level on the bench. Leg lever about 33 cm falling to near nothing.",
+   "active": "Iliopsoas and rectus femoris shorten under load (concentric work), hardest at the start, when the legs' weight acts furthest from the hip. Rectus abdominis and the obliques hold the pelvis level against the hip flexors' pull.",
+   "cite": "Hip flexors as the movers and psoas set by hip flexion demand [5]. The leg lever is measured on the drawing (centre of mass placed at 42% of hip to ankle, a choice from memory). Bar shapes from memory; one study found more psoas and iliacus activity at 60° than at 30° or 45° of a single straight-leg raise [6], which the bars do not follow."
+  },
+  {
+   "from": 40,
+   "to": 55,
+   "name": "Top",
+   "short": "Top",
+   "joints": "Legs upright; the pelvis curls 10° off the bench (posterior tilt), bending the lower back.",
+   "active": "Little hip flexor effort with the legs upright. If the pelvis curls, rectus abdominis shortens and moves it.",
+   "cite": "The curl at the top and its size are a drawing choice; no study read measured it. Pelvic tilt as an abdominal exercise [3][4]."
+  },
+  {
+   "from": 55,
+   "to": 100,
+   "name": "Lowering",
+   "short": "Down",
+   "joints": "Pelvis back on the bench; hips from 90° to 10° bent.",
+   "active": "The hip flexors lengthen under load (eccentric work) as the legs are lowered, their effort rising as the legs near level. The abdominal hold rises with it.",
+   "cite": "Leg lowering below curl-ups for rectus abdominis [4]. No study read measured pelvis or lumbar movement during lowering; levels from memory."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Juker D, McGill S, Kropf P, Steffen T. Quantitative intramuscular myoelectric activity of lumbar portions of psoas and the abdominal wall during a wide variety of tasks. Medicine and Science in Sports and Exercise 1998;30(2):301-310. Eight people, fine-wire electrodes. All forms of sit-up activated psoas (15% to 35% MVC) more than the curl-up (below 10%); psoas most active in maximal hip flexion efforts. Abstract read.",
+   "url": "https://doi.org/10.1097/00005768-199802000-00020",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Escamilla RF, Babb E, DeWitt R, and others. Electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training. Physical Therapy 2006;86(5):656-671. Twenty-one adults. Lumbar paraspinal activity low and similar among exercises; rectus femoris highest for Power Wheel pike and knee-up, reverse crunch inclined 30 degrees and bent-knee sit-up. Abstract read.",
+   "url": "https://doi.org/10.1093/ptj/86.5.656",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Lehman GJ, McGill SM. Quantification of the differences in electromyographic activity magnitude between the upper and lower portions of the rectus abdominis muscle during selected trunk exercises. Physical Therapy 2001;81(5):1096-1101. Eleven athletic people with low body fat; curl-ups, leg raises and others; no differences between upper and lower portions within or between exercises. Abstract read.",
+   "url": "https://doi.org/10.1093/ptj/81.5.1096",
+   "checked": true
+  },
+  {
+   "n": 4,
+   "text": "Clark KM, Holt LE, Sinyard J. Electromyographic comparison of the upper and lower rectus abdominis during abdominal exercises. Journal of Strength and Conditioning Research 2003;17(3):475-483. Eight adults, six exercises; no significant upper against lower difference in any. Abstract read.",
+   "url": "https://doi.org/10.1519/1533-4287(2003)017<0475:ecotua>2.0.co;2",
+   "checked": true
+  },
+  {
+   "n": 5,
+   "text": "McGill SM. Low back exercises: evidence for improving exercise regimens. Physical Therapy 1998;78(7):754-765. Review of the author's laboratory work (cites Axler and McGill 1997 and Juker and others 1998). Quoted: psoas activity is determined by hip flexion demands and is not linked with lumbar sagittal moment; the challenge to psoas was lowest during curl-ups; leg raises cause even higher muscle activity and also spinal compression. Full-text copy read through a page-fetch tool; the values in its tables could not be read.",
+   "url": "https://doi.org/10.1093/ptj/78.7.754",
+   "checked": true
+  },
+  {
+   "n": 6,
+   "text": "Yamane M, Aoki M, Sasaki Y, Kawaji H. Understanding the muscle activity pattern of the hip flexors during straight leg raising in healthy subjects. Progress in Rehabilitation Medicine 2019;4:20190007. Ten men, one leg, fine-wire electrodes in psoas major and iliacus; activity at 60° of hip flexion larger than at 30° or 45°; rectus femoris and the other hip muscles did not change. Abstract read.",
+   "url": "https://doi.org/10.2490/prm.20190007",
+   "checked": true
+  },
+  {
+   "n": 7,
+   "text": "Attachments and actions of the muscles drawn (iliopsoas to the lesser trochanter, rectus femoris, rectus abdominis, the obliques); the forward tilting pull of the hip flexors on the pelvis; the legs' centre of mass at about 42% of hip to ankle: standard anatomy and biomechanics texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System). The shapes of the activity bars. From memory.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "Activity bars are relative (low, moderate, high) and shaped from the drawn leverage of the legs, not from a measured trace: no study read recorded the supine straight-leg raise through the movement. One single-leg study found hip flexor activity rising towards 60° [6], against the leverage; the bars do not show that.",
+  "The legs' centre of mass is placed at 42% of the distance from hip joint to ankle, from memory. The leg lever readout depends on that choice, but which position is hardest does not.",
+  "The pelvis is drawn level on the bench until the top, then curled 10°. In life it may tip forward as the legs are lowered if the abdominal hold is not enough; no study read measured this, so it is not drawn.",
+  "The spine bends only as the pelvis curls, by the rig's fixed share between joints. The rib cage stays fixed on the bench.",
+  "The pelvis outline and thigh are the leg rig's; in it the spine sits further back than in life, so the abdomen is drawn deeper than real.",
+  "Both legs are drawn as one. The arm is a faint outline gripping the bench; the bench is not drawn to a measured height. The figure is drawn smaller than the crunch (1.9 px to the centimetre) so that it fits.",
+  "The obliques are drawn as one side wall with fibres in both directions; transversus abdominis is not drawn. No second variant with bent knees is shown: no study read measured the difference."
+ ],
+ "swole": {
+  "A05": "bench"
+ },
+ "checked": false
+}

@@ -969,8 +969,8 @@
    "thumbAt": 0
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "crunch",
+   "state": "live",
    "title": "Crunch",
    "categories": [
     "Core"
@@ -981,17 +981,29 @@
    ],
    "muscles": [
     "Rectus abdominis",
-    "Obliques"
+    "Obliques",
+    "Iliopsoas",
+    "Rectus femoris",
+    "Erector spinae"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
+   "latin": [
+    "M. rectus abdominis",
+    "Mm. obliquus externus et internus abdominis",
+    "Mm. psoas major et iliacus",
+    "M. rectus femoris",
+    "M. erector spinae"
+   ],
+   "rig": "trunk-side",
+   "file": "content/crunch.json",
+   "swole": [
+    "A01",
+    "A02"
+   ],
+   "thumbAt": 45
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "leg-raise",
+   "state": "live",
    "title": "Leg Raise",
    "categories": [
     "Core"
@@ -1000,14 +1012,23 @@
     "Leg raise on a bench"
    ],
    "muscles": [
-    "Hip flexors",
-    "Rectus abdominis"
+    "Iliopsoas",
+    "Rectus femoris",
+    "Rectus abdominis",
+    "Obliques"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
+   "latin": [
+    "Mm. psoas major et iliacus",
+    "M. rectus femoris",
+    "M. rectus abdominis",
+    "Mm. obliquus externus et internus abdominis"
+   ],
+   "rig": "trunk-side",
+   "file": "content/leg-raise.json",
+   "swole": [
+    "A05"
+   ],
+   "thumbAt": 20
   },
   {
    "id": null,
