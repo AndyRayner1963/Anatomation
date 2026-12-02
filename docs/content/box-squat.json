@@ -298,11 +298,13 @@
  "readouts": [
   "hip",
   "knee",
-  "ankle"
+  "ankle",
+  "trunk"
  ],
  "readoutLabels": {
   "hip": "Hip",
-  "knee": "Knee"
+  "knee": "Knee",
+  "trunk": "Trunk"
  },
  "phases": [
   {
@@ -319,9 +321,9 @@
    "to": 50,
    "name": "Bottom",
    "short": "Bottom",
-   "joints": "Knee about 104° bent; hip about 117° bent as drawn (106° in the study); ankle about 14° foot-up; trunk about 27° forward; shin about 14° from upright.",
+   "joints": "Knee about 104° bent; hip about 117° bent between thigh and trunk (the study gives 106°, probably measured to the pelvis); ankle about 14° foot-up; trunk about 27° forward; shin about 14° from upright.",
    "active": "Sitting on the box with a pause of about 1.7 s on average. Part of the load rests on the box, so muscle effort is lower for a moment, then rises as the push starts.",
-   "cite": "Angles and pause length from [1]. How much the box takes off the muscles was not measured in any source read; the dip in the bars is from memory [3]."
+   "cite": "Angles and pause length from [1]; why the hip figures differ is set out under What Is Simplified. How much the box takes off the muscles was not measured in any source read; the dip in the bars is from memory [3]."
   },
   {
    "from": 50,
@@ -345,7 +347,7 @@
  "sources": [
   {
    "n": 1,
-   "text": "Swinton PA, Stewart AD, Lloyd R, Keogh JWL, Agouris I. A biomechanical comparison of the traditional squat, powerlifting squat, and box squat. Journal of Strength and Conditioning Research 2012;26(7):1805-1816. Twelve male powerlifters at 30%, 50% and 70% of one-repetition maximum. Abstract and results tables read through a page-summary tool (a repository copy); values at the start of the push: torso flexion 26.9° box against 33.5° traditional, shank 76.3° against 53.2° from horizontal, knee 103.8° against 121.1°, hip 105.7° against 104.3°, ankle 14.4° against 37.2° (the tool labelled these 'ankle flexion'; read as foot-up, which agrees with the shank angles). Moments at 30%: hip 193 and 200 N·m, knee 197 and 166, ankle 41 and 82.",
+   "text": "Swinton PA, Stewart AD, Lloyd R, Keogh JWL, Agouris I. A biomechanical comparison of the traditional squat, powerlifting squat, and box squat. Journal of Strength and Conditioning Research 2012;26(7):1805-1816. Twelve male powerlifters at 30%, 50% and 70% of one-repetition maximum. Abstract and results tables read through a page-summary tool (a repository copy); values at the start of the push: torso flexion 26.9° box against 33.5° traditional, shank 76.3° against 53.2° from horizontal, knee 103.8° against 121.1°, hip 105.7° against 104.3°, ankle 14.4° against 37.2° (the tool labelled these 'ankle flexion'; read as foot-up, which agrees with the shank angles). Moments at 30%: hip 193 and 200 N·m, knee 197 and 166, ankle 41 and 82. Methods and Table 2 re-read by the manager through a page-fetch tool (the Robert Gordon University repository copy): angles taken at the first frame of the push, from a lower-body model (Kadaba and others) and an upper-body model (Gutierrez-Farewik and others); the paper does not define what the hip angle is measured against; Table 2 values as above, with the hip not significantly different between the box and traditional squats.",
    "url": "https://doi.org/10.1519/JSC.0b013e3182577067",
    "checked": true
   },
@@ -365,7 +367,7 @@
  "simplified": [
   "Activity bars are relative (low, moderate, high). No source read here measured individual muscles in a box squat; the shapes follow the joint efforts in one study [1] and standard anatomy, and are not measurements.",
   "The brief point, that the box squat moves work from the knee and ankle towards the hip, is only partly supported: the study found lower ankle and lower-back effort, close hip effort, and equal or higher knee effort than the traditional squat [1]. The bars do not claim more hip work than that.",
-  "Joint angles are those of one study of powerlifters [1], from the start of the push and averaged over loads. The knee (104°), ankle (14°) and trunk (27°) are set to the study; the hip comes out at about 117° in this drawing's body proportions, against 106° in the study, because the two measure segments differently. The mismatch is not resolved.",
+  "Joint angles are those of one study of powerlifters [1], from the start of the push and averaged over loads. The knee (104°), shin (76° from the horizontal, so the ankle 14° foot-up) and trunk (27° forward) are set to the study. With those three fixed, the angle between thigh and trunk can only be about 117°, which is what the drawing and the readout show. The study's own hip figure is 106°. It took its hip angle from a lower-body model and its trunk angle from a separate upper-body model, and does not say what the hip angle is measured against [1]; lower-body models of that kind usually measure the hip between thigh and pelvis (from memory). The 11° between the two figures would then be the pelvis tilted back relative to the trunk, which this drawing, with pelvis and trunk in one piece, does not show.",
   "The drawn stance and the box height are not from the study, which gave no box height. A side view cannot show the wide stance.",
   "The box is drawn at the height of the sitting bone at the bottom. The barbell is not drawn.",
   "Gluteus maximus lies on the outer side of the hip. From the inside it would be hidden by the pelvis, so it is drawn as if seen through.",

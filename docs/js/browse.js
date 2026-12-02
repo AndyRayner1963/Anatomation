@@ -19,7 +19,7 @@ function browse(app,index,loaded){
     var q=input.value.trim().toLowerCase(),words=q?q.split(/\s+/):[];
     var hit=items.filter(function(it){if(cur!=='All'&&it.categories.indexOf(cur)<0)return false;var hay=(it.title+' '+it.categories.join(' ')+' '+it.exercises.join(' ')+' '+it.muscles.join(' ')+' '+it.latin.join(' ')).toLowerCase();return words.every(function(w){return hay.indexOf(w)>=0;});});
     out.replaceChildren();
-    count.textContent=hit.length+' of '+items.length+' shown. '+nLive+' built; the rest are planned.';
+    count.textContent=hit.length+' of '+items.length+' shown.'+(nLive<items.length?' '+nLive+' built; the rest are planned.':'');
     if(!hit.length){out.append(h('p',{class:'none',text:'Nothing matches. Try a muscle name such as soleus, or an exercise such as leg press.'}));return;}
     var order=cur==='All'?cats.slice(1):[cur],seen=[];
     order.forEach(function(c){var list=hit.filter(function(it){return it.categories.indexOf(c)>=0&&seen.indexOf(it)<0&&(cur!=='All'||it.categories[0]===c);});if(!list.length)return;list.forEach(function(it){seen.push(it);});

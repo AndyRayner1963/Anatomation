@@ -179,11 +179,13 @@
  },
  "readouts": [
   "hip",
-  "knee"
+  "knee",
+  "rectus"
  ],
  "readoutLabels": {
   "hip": "Hip",
-  "knee": "Knee"
+  "knee": "Knee",
+  "rectus": "Rectus femoris length"
  },
  "phases": [
   {
@@ -246,6 +248,7 @@
  "simplified": [
   "Activity bars are relative (low, moderate, high). They follow one older study of where in the range the quadriceps are most active [1] and are otherwise from memory. They are not measurements.",
   "The bars are the same for both seat angles. The only study read on seat angle measured muscle growth, not activity [2]. The reclined seat is drawn at 40° of hip bend to match that study; machines differ.",
+  "The rectus femoris length in the readout is the length of the drawn muscle and tendon as a percentage of its length standing upright. It comes from the drawing's geometry, not from a measurement.",
   "Rectus femoris is drawn as a single ribbon from the front lower spine of the hip bone to the shin bone, passing over the kneecap. The vasti are drawn as one ribbon from the thigh to the shin.",
   "Which of the three vasti works most, and how foot or knee turn changes that, is not shown.",
   "The pad against the shin sits at a fixed height; moving it changes the lever, not the muscles' work much, but this is not drawn.",
