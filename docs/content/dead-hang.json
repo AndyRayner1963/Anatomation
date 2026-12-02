@@ -1,0 +1,280 @@
+{
+ "id": "dead-hang",
+ "title": "Dead Hang",
+ "subtitle": "Hanging from a bar with straight arms: the grip holds the body, the shoulder is pulled open",
+ "categories": [
+  "Shoulders",
+  "Back"
+ ],
+ "exercises": [
+  "Dead hang"
+ ],
+ "rig": "torso-front",
+ "view": "Right side from the front; the right arm is on your left.",
+ "loopSeconds": 6,
+ "thumbAt": 50,
+ "brief": "The grip muscles hold the whole body up. At the shoulder a relaxed hang is held mostly by stretched tissue, not by effort; the shoulder blade is turned fully upwards and lifted.",
+ "summary": [
+  "The picture shows the right side of the body from the front, hanging from a bar by the hands with the arms straight. Each loop the weight passes slowly from the feet to the hands, is held, and goes back to the feet, so that the activity bars rise and fall with the load. The body is drawn still and the bar moves with the hand; in life the bar is fixed and the body drops a little.",
+  "The grip muscles (the flexors of the fingers and wrist) start on the inner side of the lower end of the upper arm bone (the medial epicondyle, the bony bump on the inner side of the elbow) and on the front of the forearm bones, and run as tendons across the wrist and the finger joints to the fingers [4]. In a hang they are the muscles that must work hard, since they carry the whole body. In 17 climbers hanging from a narrow edge by the fingers, the activity of the finger flexors was the same with the arms straight or the elbows bent, while the biceps, trapezius and latissimus were far more active with the elbows bent than with the arms straight [2]. No study read here measured how long the grip lasts in a bar hang.",
+  "Latissimus dorsi (the broad back muscle) runs from the lower back, round the side of the chest below the armpit, to the front of the upper arm bone just below its head [4]. From the front only its outer edge shows, as the back wall of the armpit. With the arm overhead it is stretched: it is the muscle that links the arm to the trunk and pelvis, and it is the one that would pull the body up.",
+  "With the arm fully raised the shoulder blade (scapula) is turned upwards on the chest wall, so that its socket faces up; in a bone-pin study it had turned about 50° at full elevation [1]. In a hang the weight of the body also pulls the shoulder girdle up towards the ears. That lift, and the usual description of a relaxed hang as held by the joint capsule, the ligaments and stretched muscle rather than by contraction, are standard teaching [4], not measured in any study read here.",
+  "The lower trapezius runs from the spine of the middle back up and out to the inner end of the ridge of the shoulder blade, and draws the shoulder blade down [4]. In 25 people doing pull-ups and chin-ups, the order of peak activity suggested that the movement was begun by the lower trapezius and the chest muscle and finished by the biceps and latissimus [3]. So the lower trapezius is the muscle that would set the shoulder blade down at the start of a pull-up, or in an 'active' hang with the shoulders drawn down. It is drawn here at a low level.",
+  "No study of the dead hang itself was found. The 'active' hang is not drawn as a separate variant, because no study read here measured it against the relaxed hang."
+ ],
+ "structures": [
+  {
+   "id": "forearm_flexors",
+   "name": "Forearm flexors (grip)",
+   "latin": "Mm. flexores digitorum et carpi",
+   "colour": "#3a9a9a",
+   "act": "grip"
+  },
+  {
+   "id": "latissimus",
+   "name": "Latissimus dorsi",
+   "latin": "M. latissimus dorsi",
+   "colour": "#4f63c6",
+   "act": "lat"
+  },
+  {
+   "id": "trapezius_lower",
+   "name": "Lower trapezius",
+   "latin": "M. trapezius, pars ascendens",
+   "colour": "#4e9a5a",
+   "act": "lowtrap"
+  }
+ ],
+ "drawOrder": [
+  "latissimus",
+  "trapezius_lower",
+  "forearm_flexors"
+ ],
+ "variantLabel": "Hang",
+ "variants": [
+  {
+   "id": "relaxed",
+   "label": "Relaxed",
+   "pose": {
+    "scale": 3.4,
+    "notch": [
+     335,
+     300
+    ],
+    "frame": [
+     0,
+     0,
+     400,
+     430
+    ],
+    "load": "bar",
+    "loadTrack": "load",
+    "lift": "lift"
+   },
+   "gain": {
+    "forearm_flexors": 1,
+    "latissimus": 1,
+    "trapezius_lower": 1
+   },
+   "note": "A relaxed hang: arms straight, shoulders let go, the shoulder girdle pulled up by the weight of the body."
+  }
+ ],
+ "tracks": {
+  "arm": [
+   [
+    0,
+    166
+   ],
+   [
+    50,
+    174
+   ],
+   [
+    100,
+    166
+   ]
+  ],
+  "elbow": [
+   [
+    0,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "blade": [
+   [
+    0,
+    48
+   ],
+   [
+    50,
+    52
+   ],
+   [
+    100,
+    48
+   ]
+  ],
+  "lift": [
+   [
+    0,
+    0
+   ],
+   [
+    50,
+    1.5
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "load": [
+   [
+    0,
+    0
+   ],
+   [
+    50,
+    1
+   ],
+   [
+    100,
+    0
+   ]
+  ]
+ },
+ "activity": {
+  "grip": [
+   [
+    0,
+    0.15
+   ],
+   [
+    50,
+    0.9
+   ],
+   [
+    100,
+    0.15
+   ]
+  ],
+  "lat": [
+   [
+    0,
+    0.08
+   ],
+   [
+    50,
+    0.15
+   ],
+   [
+    100,
+    0.08
+   ]
+  ],
+  "lowtrap": [
+   [
+    0,
+    0.08
+   ],
+   [
+    50,
+    0.1
+   ],
+   [
+    100,
+    0.08
+   ]
+  ]
+ },
+ "readouts": [
+  "load",
+  "blade"
+ ],
+ "readoutLabels": {
+  "load": "Weight on the hands",
+  "blade": "Shoulder blade"
+ },
+ "labels": [
+  {
+   "text": "Shoulder blade,",
+   "text2": "behind the ribs",
+   "anchor": "blade",
+   "dx": 44,
+   "dy": -64,
+   "align": "start"
+  }
+ ],
+ "stageNote": "The shoulder blade and lower trapezius lie behind the rib cage; they are drawn as if seen through it.",
+ "phases": [
+  {
+   "from": 0,
+   "to": 40,
+   "name": "Into the Hang",
+   "short": "Hang",
+   "joints": "Arm from the side 166° to 174°; shoulder blade turned about 48° to 52° and lifted about 1.5 cm; elbow straight.",
+   "active": "The grip takes the body's weight as the feet come off. The shoulder is pulled further open and the shoulder girdle rises.",
+   "cite": "[1] shoulder blade about 50° at full elevation; [4] the lift, from memory. The arm angles, the lift and the rate are drawn, not measured."
+  },
+  {
+   "from": 40,
+   "to": 60,
+   "name": "Hanging",
+   "short": "Hold",
+   "joints": "Arm 174°, shoulder blade 52°, lifted; elbow straight.",
+   "active": "Grip high: it holds the whole body. Latissimus stretched, little active. Lower trapezius low. The shoulder is held mostly by the capsule, ligaments and stretched muscle.",
+   "cite": "[2] finger flexors as active with straight arms as with bent, and latissimus and trapezius much less active with straight arms; [3] lower trapezius starts a pull-up; [4] passive holding of the shoulder, from memory. No study of the dead hang itself was found."
+  },
+  {
+   "from": 60,
+   "to": 100,
+   "name": "Back onto the Feet",
+   "short": "Off",
+   "joints": "Back to 166°; the shoulder girdle drops.",
+   "active": "The grip lets go as the feet take the weight.",
+   "cite": "Drawn to close the loop; not from a study."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "McClure PW, Michener LA, Sennett BJ, Karduna AR. Direct 3-dimensional measurement of scapular kinematics during dynamic movements in vivo. Journal of Shoulder and Elbow Surgery 2001;10:269-277. Pins in the shoulder blade, 8 people; upward rotation 50° (SD 4.8) in the plane of the shoulder blade; little in the first 30°; the rate of upward rotation increases at the extreme of elevation. Full text read.",
+   "url": "https://pages.uoregon.edu/biomech/obl/articles/2001_mcclure_jses2001.pdf",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Exel J, Deimel D, Koller W, Werle C, Baca A, Maffiodo D, Sesana R, Colombo A, Kainz H. Neuromechanics of finger hangs with arm lock-offs: analyzing joint moments and muscle activations to improve practice guidelines for climbing. Frontiers in Sports and Active Living 2023;5:1251089. 17 climbers; 12 s hangs from a 22 mm edge with the elbows at 180°, 135° and 90°; surface electrodes; activity normalised to the straight-arm hang; finger flexors about 102% to 103% in all three; latissimus 100%, 212% and 315%, trapezius 103%, 158% and 278%. Full-text page read through a page-fetch tool, which returns a summary of the page.",
+   "url": "https://doi.org/10.3389/fspor.2023.1251089",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Youdas JW, Amundson CL, Cicero KS, Hahn JJ, Harezlak DT, Hollman JH. Surface electromyographic activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise. Journal of Strength and Conditioning Research 2010;24(12):3404-3414. 25 people; surface electrodes; pull-ups and chin-ups were begun by the lower trapezius and pectoralis major and completed with biceps and latissimus. Abstract read.",
+   "url": "https://doi.org/10.1519/jsc.0b013e3181f1598c",
+   "checked": true
+  },
+  {
+   "n": 4,
+   "text": "Attachments, routes and actions (forearm flexors, latissimus dorsi, trapezius), the lift of the shoulder girdle in hanging, and the passive holding of the shoulder in a relaxed hang: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System).",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "The body is drawn still and the bar moves with the hand. In life the bar is fixed and the body drops a little as the weight comes onto the hands.",
+  "Everything moves in the plane of the page. An overhand grip turns the forearm and arm out of the page; the drawing does not show that turn.",
+  "The shoulder blade is drawn turned about 50°, as measured at full active elevation in [1]; how far a hang turns it is not known. Its lift of about 1.5 cm is drawn from the usual description, not from a measurement, and its tilt is left out.",
+  "The latissimus and lower trapezius bars are low because a relaxed hang is usually described as held by stretched tissue; no study read here measured them in a hang against a maximum effort. [2] was a finger hang from an edge, normalised to the hang itself.",
+  "The latissimus is drawn as a flat fan from a line low on the side of the trunk; its true origin, on the lower back and the back of the pelvis, is out of sight behind the trunk.",
+  "The finger and wrist flexors are drawn as one muscle, over the front of the forearm. The grip bar is reasoned from the load, not measured; grip endurance in a bar hang was not found measured."
+ ],
+ "swole": {
+  "F03": "relaxed"
+ },
+ "checked": false
+}

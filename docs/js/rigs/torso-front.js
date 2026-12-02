@@ -50,10 +50,26 @@
      arrowLen  number  Arrow length in px (default 40).
      forceText text    Label at the arrow's tip (default 'pull of the weight', 'pull of the cable' or
                        'bar holds the hand').
+     loadTrack text    Optional name of a track (0 to 1) that scales the arrow, and the edge arrow below: 0 = no load
+                       yet (no arrow), 1 = the full arrowLen.  Shows a weight being taken up and set down.  Absent = 1.
+     edge      object  Optional arrow and label at the frame's edge for a load the frame does not show (a weight
+                       in the person's left hand): {x, y, len, text, text2?}.  x, y: view-box position of the top of
+                       the arrow; it points straight down, len px long (scaled by loadTrack); the text, right-aligned,
+                       sits to the left of the arrow's top (text2 on a second line).  Drawn only in variants that
+                       give it; hidden in thumbnails.
+     lift      text    Optional name of a track: the shoulder blade lifted (elevation), cm, moved straight up the
+                       page together with the socket, acromion and arm; the collarbone turns up about its breastbone
+                       end to follow.  Absent = 0 (no lift).
+     hip       bool    FIRST variant only.  Draw the right half of the pelvis (hip bone with its crest, the sacrum's
+                       edge and the pubic bone) and widen the trunk outline at the waist and hips to hold it.  Needed by
+                       obliques.  Crest top 37.5 cm below the sternal notch and 15 cm from the midline; the hip
+                       socket about 50 cm down.  Set the frame tall enough (the hand hangs about 64 cm below the notch).
 
-   TRACKS (data.tracks): arm, elbow, blade as above, and any track a variant names.
+   TRACKS (data.tracks): arm, elbow, blade as above, and any track a variant names (loadTrack, lift, or its own
+     arm, elbow, blade).
    READOUT KEYS the rig fills: arm ('85°'), blade ('22°'), joint (arm bone on the socket, '63°'),
-     elbow ('straight' or '90° bent').  The player has a label for elbow only: give readoutLabels for the others.
+     elbow ('straight' or '90° bent'), load (the variant's loadTrack as a percentage, '100%' without one).
+     The player has a label for elbow only: give readoutLabels for the others.
 
    STRUCTURE IDS (one colour table shared with the other shoulder rigs; draw only those the family lists)
      deltoid_mid      violet #8a5fb0  Deltoid, middle part: point of the shoulder (acromion) over the outside of
@@ -85,15 +101,38 @@
      trapezius_lower  green  #4e9a5a  Lower trapezius: spine of the mid-back up and out to the inner end of the
                                       ridge of the shoulder blade.  Behind the rib cage, drawn as if seen through.
                                       Fan.  Ring: at that inner end.  Only in families that do not list triceps.
+     forearm_flexors  teal   #3a9a9a  The finger and wrist flexors of the forearm (the grip muscles) as one: from the
+                                      inner side of the lower end of the arm bone (medial epicondyle, drawn on the
+                                      same side of the elbow as triceps), down the front of the forearm (over the two
+                                      forearm bones), as tendons across the wrist into the fist.  Belly about 13 cm,
+                                      tendons from about halfway down the forearm.
+                                      Rings: elbow, wrist.  Only in families that do not list serratus_ant.
+     obliques         green  #4e9a5a  The side wall of the abdomen (external and internal obliques, with quadratus
+                                      lumborum behind them) as one band: from the lower ribs at the side of the chest
+                                      (22 cm below the notch) down to the crest of the hip bone (38 cm).  Seen edge on
+                                      from the front, so drawn as a ribbon, not a fan.  Needs pose.hip.
+                                      Ring: at the waist, level with the lumbar spine (31 cm below the notch), where
+                                      it spans the side of the spine.  Only in families that do not list triceps or
+                                      trapezius_lower.
+     latissimus       blue   #4f63c6  Latissimus dorsi: from the lower back (its origin is out of sight behind the
+                                      trunk; drawn as a line 32 to 36 cm below the notch, running from behind the
+                                      trunk out to its side), round the side of the chest below the armpit, to the
+                                      front of the arm bone 3.4 to 5.6 cm below the centre of its head.  Fan, drawn
+                                      behind the ribs: from the front only its outer edge shows, as the back wall of
+                                      the armpit.  Ring: shoulder joint.  Only in families that do not list deltoid_ant.
      Ids the rig does not know are ignored (their activity is still reported to the key).
-     Drawn behind the ribs (seen through): trapezius_lower, supraspinatus, trapezius_upper.  serratus_ant is drawn
-     over the ribs, a little transparent: its slips lie on the outside of the ribs; the part running back to the
-     shoulder blade is seen through.
-     Drawn in front: pec_sternal, pec_clav, triceps, deltoid_ant, deltoid_mid (in that order unless drawOrder says).
+     Drawn behind the ribs (seen through): latissimus, trapezius_lower, supraspinatus, trapezius_upper.
+     serratus_ant is drawn over the ribs, a little transparent: its slips lie on the outside of the ribs; the part
+     running back to the shoulder blade is seen through.
+     Drawn in front: obliques, pec_sternal, pec_clav, triceps, deltoid_ant, deltoid_mid, forearm_flexors (in that
+     order unless drawOrder says).
+     Every new id is opt-in: a family that lists none of forearm_flexors, obliques, latissimus and gives none of
+     loadTrack, edge, lift, hip draws exactly as before.
 
    LABEL ANCHORS (data.labels, each {text, text2?, anchor, dx, dy, align?, by?:{variantId:{dx,dy,align}}}):
      acromion, clavicle, sternum, ribs, socket, spine (ridge of the shoulder blade), blade (its lower corner),
-     humerus, elbow, fist, neck.
+     humerus, elbow, fist, neck, wrist, waist (side of the trunk 31 cm below the notch), crest (top of the
+     hip-bone crest; with pose.hip).
 */
 (function(){
 'use strict';
@@ -121,12 +160,14 @@ function torsoFront(svg,A,opt){
   var T={},act={},k;for(k in A.tracks)T[k]=mkTrack(A.tracks[k]);for(k in A.activity)act[k]=mkTrack(A.activity[k]);
   var byId={};A.structures.forEach(function(x){byId[x.id]=x;});
   var variants=A.variants&&A.variants.length?A.variants:[{id:'-',pose:{},gain:{}}];
-  var KNOWN={serratus_ant:1,trapezius_lower:1,supraspinatus:1,trapezius_upper:1,pec_sternal:1,pec_clav:1,triceps:1,deltoid_ant:1,deltoid_mid:1};
-  var DEEP=['serratus_ant','trapezius_lower','supraspinatus','trapezius_upper'],FRONT=['pec_sternal','pec_clav','triceps','deltoid_ant','deltoid_mid'];
+  var KNOWN={forearm_flexors:1,obliques:1,latissimus:1,serratus_ant:1,trapezius_lower:1,supraspinatus:1,trapezius_upper:1,pec_sternal:1,pec_clav:1,triceps:1,deltoid_ant:1,deltoid_mid:1};
+  var DEEP=['latissimus','serratus_ant','trapezius_lower','supraspinatus','trapezius_upper'],FRONT=['obliques','pec_sternal','pec_clav','triceps','deltoid_ant','deltoid_mid','forearm_flexors'];
   var listed=A.structures.map(function(x){return x.id;}).filter(function(id){return KNOWN[id];});
   function ordered(group){var o=(A.drawOrder||[]).filter(function(id){return group.indexOf(id)>=0&&listed.indexOf(id)>=0;});
     group.forEach(function(id){if(listed.indexOf(id)>=0&&o.indexOf(id)<0)o.push(id);});return o;}
   var deepOrder=ordered(DEEP),frontOrder=ordered(FRONT);
+  /* side of the trunk below the armpit; wider at the waist and hips when the pelvis is drawn */
+  var WAIST=V0.hip?[[-14.9,20],[-15.4,31],[-16.3,41],[-16.9,52],[-16.6,80]]:[[-14.6,20],[-13.4,36],[-14.6,52],[-15.4,80]];
 
   /* ---------- layers ---------- */
   var gFO=s('g',{},svg),gFF=s('g',{},svg),gScap=s('g',{},svg),gDeep=s('g',{},svg),gRib=s('g',{},svg),gSerr=s('g',{opacity:0.85},svg),gClav=s('g',{},svg),
@@ -154,6 +195,14 @@ function torsoFront(svg,A,opt){
   var ST=[[-2.6,0.2],[-1.0,0.9],[1.0,0.9],[2.6,0.2],[2.2,4.6],[1.7,5.2],[1.8,12],[1.5,16.2],[0.7,17.6],[0,19.4],[-0.7,17.6],[-1.5,16.2],[-1.8,12],[-1.7,5.2],[-2.2,4.6]];
   s('path',{d:'M'+WL(ST).map(f1).join('L')+'Z',fill:'#e6e4df',stroke:'#98958e','stroke-width':1.4,'stroke-linejoin':'round'},gRib);
   s('path',{d:'M'+f1(W([-1.9,5.0]))+'L'+f1(W([1.9,5.0])),stroke:'#98958e','stroke-width':0.8,fill:'none'},gRib);
+  /* right half of the pelvis (pose.hip): hip bone with its crest, and the sacrum between the two hip bones */
+  if(V0.hip){
+    var HB=[[-5.4,40.4],[-9,37.8],[-12.6,37.3],[-14.9,38.4],[-14.6,41.5],[-13.6,44.2],[-13.0,46],[-12.3,47.6],[-12.6,50.2],[-11.6,54.6],[-9.0,57.6],[-6.2,57.2],[-4.0,56.0],[-0.6,55.6],[-0.6,52.6],[-3.6,51.8],[-7.2,50.6],[-6.4,47.4],[-5.0,45.2]];
+    var SAC=[[0,40.2],[-4.6,40.8],[-4.4,45.6],[-3.2,49.6],[-1.4,51.6],[0,52.0]];
+    s('path',{d:closedSpline(WL(HB)),fill:'#e6e4df',stroke:'#98958e','stroke-width':1.4,'stroke-linejoin':'round'},gRib);
+    s('ellipse',{cx:W([-7.0,54.0])[0],cy:W([-7.0,54.0])[1],rx:1.7*K,ry:1.2*K,fill:'#f6f5f2',stroke:'#98958e','stroke-width':1.1},gRib);
+    s('path',{d:'M'+WL(SAC).map(f1).join('L')+'Z',fill:'#e6e4df',stroke:'#98958e','stroke-width':1.3,'stroke-linejoin':'round'},gRib);
+  }
   /* collarbone (moves with the shoulder blade) */
   var clavO=s('path',{fill:'none',stroke:'#98958e','stroke-width':1.75*K+2.4,'stroke-linecap':'round','stroke-linejoin':'round'},gClav),
       clavF=s('path',{fill:'none',stroke:'#e6e4df','stroke-width':1.75*K,'stroke-linecap':'round','stroke-linejoin':'round'},gClav);
@@ -170,8 +219,8 @@ function torsoFront(svg,A,opt){
     else if(id==='supraspinatus')mus[id]=musclePair(gDeep,c);else mus[id]=U.fanPair(gDeep,c);});
   frontOrder.forEach(function(id){var c=byId[id].colour;
     if(id==='pec_sternal')mus[id]=[U.fanPair(gFront,c),U.fanPair(gFront,c)];
-    else if(id==='triceps')mus[id]=musclePair(gFront,c);else mus[id]=U.fanPair(gFront,c);});
-  var RING={deltoid_mid:['S'],deltoid_ant:['S'],triceps:['S','E'],supraspinatus:['S'],pec_clav:['S'],pec_sternal:['S'],trapezius_upper:['I'],trapezius_lower:['I'],serratus_ant:['I']},rings={};
+    else if(id==='triceps'||id==='forearm_flexors'||id==='obliques')mus[id]=musclePair(gFront,c);else mus[id]=U.fanPair(gFront,c);});
+  var RING={deltoid_mid:['S'],deltoid_ant:['S'],triceps:['S','E'],supraspinatus:['S'],pec_clav:['S'],pec_sternal:['S'],trapezius_upper:['I'],trapezius_lower:['I'],serratus_ant:['I'],forearm_flexors:['E','W'],obliques:['I'],latissimus:['S']},rings={};
   if(!opt.thumb)deepOrder.concat(frontOrder).forEach(function(id){rings[id]=RING[id].map(function(j){return {j:j,ring:U.crossing(gX,byId[id].colour)};});});
   /* loads and hand */
   var DK='#3c4045',MD='#62676d',LD={};
@@ -185,6 +234,9 @@ function torsoFront(svg,A,opt){
   var hasArrow=variants.some(function(v){return v.pose&&v.pose.arrow;});
   var arrow=hasArrow?s('path',{fill:'none',stroke:'#1e2226','stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round'},gOver):null,
       arrowT=hasArrow?s('text',{'font-size':10.5,fill:'#1e2226'},gOver):null;
+  var hasEdge=variants.some(function(v){return v.pose&&v.pose.edge;}),edgeA=null,edgeT=null,edgeT1=null,edgeT2=null;
+  if(hasEdge){edgeA=s('path',{fill:'none',stroke:'#1e2226','stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round'},gOver);
+    edgeT=s('text',{'font-size':10.5,fill:'#1e2226','text-anchor':'end'},gOver);edgeT1=s('tspan',{},edgeT);edgeT2=s('tspan',{dy:12},edgeT);}
   if(opt.thumb)gOver.style.display='none';
   var labels=(opt.thumb?[]:(A.labels||[])).map(function(L){var g=s('g',{},gLab);var ln=s('path',{stroke:'#9a9892','stroke-width':0.8,fill:'none'},g);var dot2=s('circle',{r:2.2,fill:'#55595e'},g);
     var tx=s('text',{'font-size':10.5,fill:'#55595e','text-anchor':L.align||'middle'},g);var t1=s('tspan',{},tx);t1.textContent=L.text;var t2=null;if(L.text2){t2=s('tspan',{dy:12},tx);t2.textContent=L.text2;}
@@ -195,11 +247,12 @@ function torsoFront(svg,A,opt){
   function solve(t,v){
     var P=v.pose||{},th=trk(P.arm||'arm',t,0),el=trk(P.elbow||'elbow',t,0),rh=P.rhythm||[25,0.4],bl;
     bl=T[P.blade||'blade']?T[P.blade||'blade'](t):rh[1]*soft(th-rh[0],8);
-    return {th:th,el:el,bl:bl};
+    var o={th:th,el:el,bl:bl};if(P.lift&&T[P.lift])o.lf=T[P.lift](t);
+    return o;
   }
   function frames(o){
     var g={o:o},b=rad(o.bl),th=rad(o.th),ps=rad(o.th+o.el);
-    g.sc=function(p){return rot(p,PIV,b);};
+    g.sc=o.lf?function(p){var q=rot(p,PIV,b);return [q[0],q[1]-o.lf];}:function(p){return rot(p,PIV,b);};
     g.scw=function(p,w){var q=g.sc(p);if(w){var ov=-13-q[0];if(ov>-3){var wr=-13-3*Math.tanh(ov/3);q=[q[0]+w*(Math.max(q[0],wr)-q[0]),q[1]];}}return q;};
     g.S=g.sc(H0);g.AC=g.sc(ACJ);
     g.u=[-Math.sin(th),Math.cos(th)];g.nf=[-Math.cos(th),-Math.sin(th)];
@@ -241,16 +294,23 @@ function torsoFront(svg,A,opt){
       return {fs:fs,ip:g.scw([-9.2,16.4],1)};},
     supraspinatus:function(g){var o=g.th-g.bl,w2=1-sm((o-20)/40),ins=g.H(-0.9,2.5),w1=g.sc([-16.4,0.95]),w2p=mixP(mixP(w1,ins,0.5),g.sc([-18.6,1.2]),w2);
       return {r:ribbon(WL([g.sc([-8.8,0.9]),g.sc([-12.2,0.9]),w1,w2p,ins]),{tp:0.6*K,td:5.2*K,wt:0.24*K,wb:0.95*K,Lb0:REST.supraspinatus,kmax:1.35}),j:g.S};},
+    forearm_flexors:function(g){var P=[g.H(LH-1.0,-2.3),g.F(2.5,-1.3),g.F(8,-0.9),g.F(15,-0.4),g.F(LF-0.3,0),g.F(FC-1.8,0.2)];
+      return {r:ribbon(WL(P),{tp:0.8*K,td:12.5*K,wt:0.3*K,wb:1.55*K,Lb0:REST.forearm_flexors,kmax:1.25}),j:g.E};},
+    obliques:function(){var P=[[-13.5,22],[-14.1,26.5],[-14.5,31],[-14.7,35],[-14.8,38.2]];
+      return {r:ribbon(WL(P),{tp:0.6*K,td:0.8*K,wt:0.5*K,wb:1.25*K,Lb0:REST.obliques,kmax:1.2}),ip:[-14.5,31]};},
+    latissimus:function(g){var O=[[-8.4,36.0],[-11.6,34.4],[-14.1,32.0]],I=[g.H(3.4,-0.1),g.H(5.6,-0.1)];
+      return {f:fanAt(O,I,{n:6,b0:0.06,rest:REST.latissimus}),j:g.S};},
     triceps:function(g){var bisE=unit([-g.nf[0]-g.nff[0],-g.nf[1]-g.nff[1]]),P=[g.sc([-15.4,6.6]),g.H(2.0,-(RH+0.55)),g.H(9,-2.6),g.H(19,-2.5),g.H(LH-3.5,-2.0),add(g.E,bisE,1.5)];
       return {r:ribbon(WL(P),{tp:2.6*K,td:5.5*K,wt:0.42*K,wb:1.75*K,Lb0:REST.triceps,kmax:1.3}),j:g.S};}
   };
   /* resting shapes: arm hanging, elbow straight */
   var REST={};
-  (function(){var g=frames({th:0,el:0,bl:0}),G={sc:g.sc,scw:g.scw,S:g.S,H:g.H,C:g.C,E:g.E,nf:g.nf,nff:g.nff,th:0,bl:0};
-    ['deltoid_mid','deltoid_ant','pec_clav','trapezius_upper','trapezius_lower'].forEach(function(id){REST[id]=DEF[id](G).f;});
+  (function(){var g=frames({th:0,el:0,bl:0}),G={sc:g.sc,scw:g.scw,S:g.S,H:g.H,C:g.C,E:g.E,F:g.F,nf:g.nf,nff:g.nff,th:0,bl:0};
+    ['deltoid_mid','deltoid_ant','pec_clav','trapezius_upper','trapezius_lower','latissimus'].forEach(function(id){REST[id]=DEF[id](G).f;});
     var p=DEF.pec_sternal(G);REST.pec_sternal=p.f;REST.pec_sternal2=p.f2;
     DEF.serratus_ant(G).fs.forEach(function(f,i){REST['serratus_ant'+i]=f;});
-    REST.supraspinatus=DEF.supraspinatus(G).r.Lb;REST.triceps=DEF.triceps(G).r.Lb;})();
+    REST.supraspinatus=DEF.supraspinatus(G).r.Lb;REST.triceps=DEF.triceps(G).r.Lb;
+    REST.forearm_flexors=DEF.forearm_flexors(G).r.Lb;REST.obliques=DEF.obliques(G).r.Lb;})();
 
   function line(pr,a,b){var d='M'+f1(a)+'L'+f1(b);pr[0].setAttribute('d',d);pr[1].setAttribute('d',d);}
   function at(pr,p){pr[0].setAttribute('cx',p[0].toFixed(1));pr[0].setAttribute('cy',p[1].toFixed(1));pr[1].setAttribute('cx',p[0].toFixed(1));pr[1].setAttribute('cy',p[1].toFixed(1));}
@@ -261,8 +321,8 @@ function torsoFront(svg,A,opt){
     vi=vi||0;var v=variants[vi]||variants[0],P=v.pose||{},o=solve(t,v),g=frames(o);g.th=o.th;g.bl=o.bl;
     var S=g.S,E=g.E;
     /* trunk outline: neck, the slope of the shoulder to the acromion, the side of the chest; the left side at rest */
-    var top=g.sc([-18.6,-2.4]),arm=[-15.0,9.5],R=[[-5.2,-13.5],[-5.9,-7.2],mixP([-10.5,-4.6],top,0.25),top,g.sc([-21.2,1.5]),[-16.5,6.5],arm,[-14.6,20],[-13.4,36],[-14.6,52],[-15.4,80]];
-    var Lf=[[15.4,80],[14.6,52],[13.4,36],[14.6,20],[15.0,9.5],[16.5,6.5],[21.2,0.6],[18.6,-2.6],[10.5,-4.6],[5.9,-7.2],[5.2,-13.5]];
+    var top=g.sc([-18.6,-2.4]),arm=[-15.0,9.5],R=[[-5.2,-13.5],[-5.9,-7.2],mixP([-10.5,-4.6],top,0.25),top,g.sc([-21.2,1.5]),[-16.5,6.5],arm].concat(WAIST);
+    var Lf=WAIST.map(function(q){return [-q[0],q[1]];}).reverse().concat([[15.0,9.5],[16.5,6.5],[21.2,0.6],[18.6,-2.6],[10.5,-4.6],[5.9,-7.2],[5.2,-13.5]]);
     var td=closedSpline(WL(R.concat(Lf)));trunkO.setAttribute('d',td);trunkF.setAttribute('d',td);
     /* arm flesh */
     var Sp=W(S),Ep=W(E);
@@ -287,7 +347,7 @@ function torsoFront(svg,A,opt){
       else if(id==='pec_sternal'){mus[id][0].set(r.f,a);mus[id][1].set(r.f2,a);pts=r.f.pts;}
       else if(r.r){mus[id].set(r.r,a);pts=r.r.pts;}else{mus[id].set(r.f,a);pts=r.f.pts;}
       if(!pts&&r.f)pts=r.f.pts;
-      (rings[id]||[]).forEach(function(x){if(x.j==='S')x.ring.at(pts,Sp);else if(x.j==='E')x.ring.at(pts,Ep);else x.ring.put(W(r.ip));});});
+      (rings[id]||[]).forEach(function(x){if(x.j==='S')x.ring.at(pts,Sp);else if(x.j==='E')x.ring.at(pts,Ep);else if(x.j==='W')x.ring.at(pts,W(g.F(LF,0)));else x.ring.put(W(r.ip));});});
     /* hand and load */
     var fc=W(g.F(FC,0)),uf=g.uf,nff=g.nff;
     fist.setAttribute('cx',fc[0].toFixed(1));fist.setAttribute('cy',fc[1].toFixed(1));
@@ -303,18 +363,27 @@ function torsoFront(svg,A,opt){
       LD.dbp.setAttribute('d','M'+f1(W(add(add(c0,nff,-7.4),uf,-4.6)))+'L'+f1(W(add(add(c0,nff,-7.4),uf,4.6)))+'M'+f1(W(add(add(c0,nff,7.4),uf,-4.6)))+'L'+f1(W(add(add(c0,nff,7.4),uf,4.6))));}
     else if(ld==='handle'){var c1=g.F(FC,0),e1=add(c1,nff,6.5),e2=add(c1,nff,-6.5);if(e2[0]>e1[0]){var tq=e1;e1=e2;e2=tq;}var lv=add(e2,[0,1],9);
       LD.grip.setAttribute('d','M'+f1(W(e1))+'L'+f1(W(e2)));LD.lever.setAttribute('d','M'+f1(W(e2))+'L'+f1(W(lv))+'L'+f1(W(add(lv,[-1,0.3],7))));}
+    var lk=1;if(P.loadTrack&&T[P.loadTrack])lk=Math.max(0,Math.min(1,T[P.loadTrack](t)));
     if(arrow){show(arrow,P.arrow);show(arrowT,P.arrow);
-      if(P.arrow){var len=P.arrowLen||40,a0p=add(fc,pull,FR*K+(ld==='dumbbell'?2.4*K:3)),b0p=add(a0p,pull,len),nn=[-pull[1],pull[0]],h1=add(add(b0p,pull,-7),nn,5),h2=add(add(b0p,pull,-7),nn,-5);
+      if(P.arrow){var len=(P.arrowLen||40)*lk,a0p=add(fc,pull,FR*K+(ld==='dumbbell'?2.4*K:3)),b0p=add(a0p,pull,len),nn=[-pull[1],pull[0]],hk=Math.min(1,len/14),h1=add(add(b0p,pull,-7*hk),nn,5*hk),h2=add(add(b0p,pull,-7*hk),nn,-5*hk);
         arrow.setAttribute('d','M'+f1(a0p)+'L'+f1(b0p)+'M'+f1(h1)+'L'+f1(b0p)+'L'+f1(h2));
         var tp2=add(b0p,pull,6),al=Math.abs(pull[0])<0.35?'middle':pull[0]<0?'end':'start';arrowT.setAttribute('x',tp2[0].toFixed(1));arrowT.setAttribute('y',(tp2[1]+(pull[1]>0.35?9:pull[1]<-0.35?-2:4)).toFixed(1));arrowT.setAttribute('text-anchor',al);
-        arrowT.textContent=P.forceText||(ld==='cable'?'pull of the cable':ld==='bar'?'bar holds the hand':'pull of the weight');}}
+        arrowT.textContent=P.forceText||(ld==='cable'?'pull of the cable':ld==='bar'?'bar holds the hand':'pull of the weight');
+        if(P.loadTrack){arrowT.setAttribute('opacity',sm(lk*2.5).toFixed(3));arrow.setAttribute('opacity',sm(lk*4).toFixed(3));}}}
+    if(edgeA){var Ed=P.edge;show(edgeA,!!Ed);show(edgeT,!!Ed);
+      if(Ed){var el2=(Ed.len||40)*lk,ek=Math.min(1,el2/14),ex=Ed.x,ey=Ed.y,eb=ey+el2;
+        edgeA.setAttribute('d','M'+ex+' '+ey+'L'+ex+' '+eb.toFixed(1)+'M'+(ex-5*ek).toFixed(1)+' '+(eb-7*ek).toFixed(1)+'L'+ex+' '+eb.toFixed(1)+'L'+(ex+5*ek).toFixed(1)+' '+(eb-7*ek).toFixed(1));
+        edgeT.setAttribute('x',ex-6);edgeT.setAttribute('y',ey+4);edgeT1.textContent=Ed.text||'';edgeT2.setAttribute('x',ex-6);edgeT2.textContent=Ed.text2||'';
+        if(P.loadTrack){edgeT.setAttribute('opacity',sm(lk*2.5).toFixed(3));edgeA.setAttribute('opacity',sm(lk*4).toFixed(3));}}}
     /* labels */
     var anchors={acromion:W(g.sc([-19.4,-1.3])),clavicle:W(g.C(0.42,0)),sternum:W([0,9]),ribs:W([-12.6,13.4]),socket:W(g.sc([-15.0,3.9])),spine:W(g.sc([-10.5,2.6])),
-      blade:W(g.scw([-9.4,16.6],1)),humerus:W(g.H(LH*0.6,0)),elbow:Ep,fist:fc,neck:W([-4.6,-10])};
+      blade:W(g.scw([-9.4,16.6],1)),humerus:W(g.H(LH*0.6,0)),elbow:Ep,fist:fc,neck:W([-4.6,-10]),
+      wrist:W(g.F(LF,0)),waist:W([-14.5,31]),crest:W([-12.6,37.4])};
     labels.forEach(function(lb){var LL=(lb.L.by&&lb.L.by[v.id])||lb.L,p=anchors[lb.L.anchor]||[0,0],q=[p[0]+LL.dx,p[1]+LL.dy];lb.tx.setAttribute('text-anchor',LL.align||lb.L.align||'middle');lb.dot.setAttribute('cx',p[0].toFixed(1));lb.dot.setAttribute('cy',p[1].toFixed(1));
       lb.ln.setAttribute('d','M'+f1(p)+'L'+f1(q));var ty=q[1]+(LL.dy<0?-(lb.t2?16:4):11);lb.tx.setAttribute('x',q[0].toFixed(1));lb.tx.setAttribute('y',ty.toFixed(1));if(lb.t2)lb.t2.setAttribute('x',q[0].toFixed(1));});
     out.read.arm=Math.round(o.th)+'°';out.read.blade=Math.round(o.bl)+'°';out.read.joint=Math.round(o.th-o.bl)+'°';
     out.read.elbow=o.el<0.6?'straight':Math.round(o.el)+'° bent';
+    out.read.load=Math.round(lk*100)+'%';
     return out;
   }
   var fr=V0.frame;

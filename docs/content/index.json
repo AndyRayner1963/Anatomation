@@ -1072,47 +1072,66 @@
    "thumbAt": 0
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "carry",
+   "state": "live",
    "title": "Carry",
    "categories": [
-    "Core"
+    "Core",
+    "Shoulders"
    ],
    "exercises": [
     "Farmer's carry",
     "Suitcase carry"
    ],
    "muscles": [
-    "Forearm flexors",
-    "Trapezius",
-    "Obliques"
+    "Forearm flexors (grip)",
+    "Upper trapezius",
+    "Supraspinatus",
+    "Deltoid, middle part",
+    "Obliques (side wall)"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
+   "latin": [
+    "Mm. flexores digitorum et carpi",
+    "M. trapezius, pars descendens",
+    "M. supraspinatus",
+    "M. deltoideus, pars acromialis",
+    "Mm. obliqui abdominis, m. quadratus lumborum"
+   ],
+   "rig": "torso-front",
+   "file": "content/carry.json",
+   "swole": [
+    "F01",
+    "F02"
+   ],
+   "thumbAt": 50
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "dead-hang",
+   "state": "live",
    "title": "Dead Hang",
    "categories": [
-    "Back",
-    "Shoulders"
+    "Shoulders",
+    "Back"
    ],
    "exercises": [
     "Dead hang"
    ],
    "muscles": [
-    "Forearm flexors",
-    "Latissimus dorsi"
+    "Forearm flexors (grip)",
+    "Latissimus dorsi",
+    "Lower trapezius"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
+   "latin": [
+    "Mm. flexores digitorum et carpi",
+    "M. latissimus dorsi",
+    "M. trapezius, pars ascendens"
+   ],
+   "rig": "torso-front",
+   "file": "content/dead-hang.json",
+   "swole": [
+    "F03"
+   ],
+   "thumbAt": 50
   }
  ]
 }
