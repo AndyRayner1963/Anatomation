@@ -1,0 +1,313 @@
+{
+ "id": "straight-arm-pull",
+ "title": "Straight-Arm Pull",
+ "subtitle": "Drawing the straight arm down from overhead to the thighs against a high cable",
+ "categories": [
+  "Back"
+ ],
+ "exercises": [
+  "Straight-arm pulldown",
+  "Single-arm cable pull"
+ ],
+ "rig": "arm-side",
+ "thumbAt": 25,
+ "loopSeconds": 5,
+ "view": "Right side.",
+ "brief": "Every muscle that moves the arm here crosses the shoulder, behind the joint. The latissimus dorsi (the wide back muscle) is longest overhead and shortest at the thighs.",
+ "summary": [
+  "The picture shows the right side of a person facing a high pulley, leaning forward about 15°, with the elbow held about 15° bent all the way. The two-handed pulldown and the single-arm pull look the same from the side, so one version serves both.",
+  "Latissimus dorsi (the wide back muscle) starts on the spines of the lower chest vertebrae (the backbone behind the ribs), on the lumbar fascia (a sheet of tough tissue over the lower back) and on the back of the crest of the hip bone [3]. Its fibres run up the side of the trunk, across the lower corner of the shoulder blade, and gather under the armpit. Its tendon turns round the inner side of the upper arm bone (humerus) to end on its front, just below the head. From the outside that last part is hidden, so it is drawn ending where it meets the bone. It crosses the shoulder joint only, behind and below its centre, so it draws the arm down and back (extension).",
+  "Teres major runs from the lower corner of the shoulder blade to the same part of the humerus and works with the latissimus. The rear part of the deltoid (the cap muscle of the shoulder) runs from the ridge on the back of the shoulder blade, round the back of the joint, to the outside of the humerus halfway down. The long head of the triceps starts just below the shoulder socket and ends on the point of the elbow, so it crosses the shoulder as well as the elbow and helps draw the arm back [3]. The elbow hardly moves, so the muscles that cross only the elbow do no moving; they only hold it still.",
+  "From the overhead position down to about level, the lower fibres of the chest muscle (pectoralis major) also help. In cadaver arms they drew the arm down only weakly, with their largest leverage at about 98° of arm lift [2]; in maximal holds in the pulldown position, chest muscle activity was highest between 90° and 135° [1]. The chest muscle is not drawn on this view.",
+  "The muscles' own leverage changes with the arm's angle. In eight cadaver arms, measured from 10° to 120° of lift, the upper latissimus fibres had most leverage for this movement at about 45° (22 mm) and almost none at 120°; teres major had the most of any muscle (54 mm at 56°, still 20 mm at 120°); the rear deltoid had 33 mm at 30° and 16 mm at 120° [2]. So with the arm high the latissimus has little leverage and teres major keeps much of its own. In maximal holds against a fixed bar with straight arms, 15 trained men pulled hardest between 45° and 90°, and latissimus and rear deltoid activity was highest with the arm near the body, between 0° and 45° [1].",
+  "What follows is worked out from the drawing, not measured. The cable's turning effort at the shoulder is its pull multiplied by the distance from the shoulder joint to the line of the cable (the cable lever in the readout). In the drawing the pulley is 75 cm in front of and 85 cm above the shoulder joint, the arm is 62 cm from shoulder to grip, and the movement starts where the arm points at the pulley. The cable lever is near zero at the start, greatest (about 62 cm, the arm's length) where the cable crosses the arm at a right angle, near level, and about half that (31 cm) at the thighs.",
+  "Those figures depend on the set-up, so it was varied: the pulley 60 to 135 cm in front of the shoulder and 50 to 110 cm above it, the lean 5° to 25°, the elbow 5° to 25° bent and the end position 0° to 20°, each time starting where the arm points at the pulley (810 set-ups). In every one the lever was greatest part-way down and smaller at both ends. Where it peaked moved a lot, from about 38° to 117° of arm lift, and at the thighs it was anywhere from under a tenth to nearly all of the peak. So, with a steady pull, the cable is hardest to hold part-way through the arc and easiest at the top; how hard at the thighs depends on where the pulley stands.",
+  "No study of muscle activity during the straight-arm pulldown or the single-arm cable pull was found. The activity bars therefore follow the cable lever in the drawing: highest near level, lowest at the top, and lower when the arm returns than when it pulls."
+ ],
+ "structures": [
+  {
+   "id": "latissimus",
+   "name": "Latissimus dorsi",
+   "latin": "M. latissimus dorsi",
+   "colour": "#4f63c6",
+   "act": "pull"
+  },
+  {
+   "id": "teres_major",
+   "name": "Teres major",
+   "latin": "M. teres major",
+   "colour": "#8a5fb0",
+   "act": "pull"
+  },
+  {
+   "id": "deltoid_post",
+   "name": "Deltoid, rear part",
+   "latin": "M. deltoideus, pars spinalis",
+   "colour": "#3a9a9a",
+   "act": "pull"
+  },
+  {
+   "id": "triceps_long",
+   "name": "Triceps, long head",
+   "latin": "M. triceps brachii, caput longum",
+   "colour": "#c0504d",
+   "act": "pull"
+  }
+ ],
+ "drawOrder": [
+  "triceps_long",
+  "latissimus",
+  "teres_major",
+  "deltoid_post"
+ ],
+ "variantLabel": "Version",
+ "variants": [
+  {
+   "id": "straight",
+   "label": "Straight arms",
+   "pose": {
+    "shoulder": [
+     200,
+     270
+    ],
+    "shoulderFlex": 12,
+    "shoulderTrack": "shoulder",
+    "lean": -15,
+    "trunk": "long",
+    "load": "cable",
+    "anchor": [
+     560,
+     -138
+    ],
+    "handle": "bar",
+    "act": "pull",
+    "frame": [
+     40,
+     14,
+     520,
+     572
+    ]
+   },
+   "gain": {
+    "latissimus": 1,
+    "teres_major": 0.9,
+    "deltoid_post": 0.6,
+    "triceps_long": 0.6
+   },
+   "note": "Both hands or one: from the side the picture is the same. In the drawing the pulley is 75 cm in front of and 85 cm above the shoulder joint."
+  }
+ ],
+ "tracks": {
+  "elbow": [
+   [
+    0,
+    15
+   ],
+   [
+    100,
+    15
+   ]
+  ],
+  "shoulder": [
+   [
+    0,
+    145
+   ],
+   [
+    45,
+    12
+   ],
+   [
+    50,
+    12
+   ],
+   [
+    95,
+    145
+   ],
+   [
+    100,
+    145
+   ]
+  ]
+ },
+ "activity": {
+  "pull": [
+   [
+    0,
+    0.22
+   ],
+   [
+    5,
+    0.37
+   ],
+   [
+    10,
+    0.68
+   ],
+   [
+    15,
+    0.93
+   ],
+   [
+    20,
+    1
+   ],
+   [
+    25,
+    0.95
+   ],
+   [
+    30,
+    0.85
+   ],
+   [
+    35,
+    0.73
+   ],
+   [
+    40,
+    0.64
+   ],
+   [
+    45,
+    0.6
+   ],
+   [
+    50,
+    0.55
+   ],
+   [
+    55,
+    0.53
+   ],
+   [
+    60,
+    0.61
+   ],
+   [
+    65,
+    0.72
+   ],
+   [
+    70,
+    0.81
+   ],
+   [
+    75,
+    0.85
+   ],
+   [
+    80,
+    0.79
+   ],
+   [
+    85,
+    0.57
+   ],
+   [
+    90,
+    0.3
+   ],
+   [
+    95,
+    0.18
+   ],
+   [
+    100,
+    0.22
+   ]
+  ]
+ },
+ "readouts": [
+  "shoulder",
+  "lever"
+ ],
+ "readoutLabels": {
+  "lever": "Cable lever"
+ },
+ "labels": [
+  {
+   "text": "Latissimus starts on",
+   "text2": "the spine and hip crest",
+   "anchor": "spine",
+   "dx": -86,
+   "dy": -140,
+   "align": "start"
+  }
+ ],
+ "phases": [
+  {
+   "from": 0,
+   "to": 45,
+   "name": "Pulling down",
+   "short": "Pull",
+   "joints": "Shoulder from about 145° raised to about 12°, measured from the line of the trunk. Elbow held about 15° bent. Trunk leaning forward about 15°.",
+   "active": "Latissimus, teres major, rear deltoid and triceps long head shorten under load (concentric) and draw the arm down and back. Hardest near level, where the cable lever is longest. The lower chest fibres help from overhead to about level. The elbow muscles only hold the elbow.",
+   "cite": "[3] attachments and actions, from memory; [2] the muscles' leverage by arm angle (cadavers, 10° to 120°); [1] chest muscle highest 90° to 135°, latissimus and rear deltoid highest 0° to 45° (maximal holds, not a cable set). The activity curve is reasoned from the drawing's cable lever, not measured."
+  },
+  {
+   "from": 45,
+   "to": 50,
+   "name": "Hands at the thighs",
+   "short": "Bottom",
+   "joints": "Shoulder about 12° raised; elbow about 15° bent.",
+   "active": "Latissimus at its shortest in this movement. The cable lever is still about 31 cm, so the muscles keep holding against the cable.",
+   "cite": "[3]; lever worked out from the drawing."
+  },
+  {
+   "from": 50,
+   "to": 95,
+   "name": "Returning",
+   "short": "Return",
+   "joints": "Shoulder from about 12° back to 145° raised.",
+   "active": "The same muscles lengthen under load (eccentric) and let the arm rise. Activity drawn lower than when pulling.",
+   "cite": "[3]; lower activity when lowering is from memory; lever worked out from the drawing."
+  },
+  {
+   "from": 95,
+   "to": 100,
+   "name": "Overhead, stretched",
+   "short": "",
+   "joints": "Shoulder about 145° raised; arm pointing at the pulley.",
+   "active": "Latissimus at its longest. The cable lever is near zero, so little effort is needed to hold the arm here.",
+   "cite": "Lever worked out from the drawing; [2] the latissimus has little leverage of its own with the arm high (measured up to 120°)."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Teixeira LFM, Gomes WA, da Silva JJ, Magalhaes RA, Marchetti PH. Differences between pullover and pulldown exercises on maximal isometric force and myoelectric activity in recreationally-trained men. International Journal of Exercise Science 2022;15(4):797-807. 15 trained men, straight arms on a short bar on a cable, maximal isometric holds at 0°, 45°, 90°, 135° and 180° (0° with the arm in line with the greater trochanter of the thigh bone); surface EMG of pectoralis major, latissimus dorsi and posterior deltoid. Force highest between 45° and 90° in both exercises; latissimus and posterior deltoid activity highest between 0° and 45°; pectoralis major highest between 90° and 135°. Not a dynamic straight-arm pulldown. Full-text page read through a page-fetch tool (summary), twice.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9362894",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Ackland DC, Pak P, Richardson M, Pandy MG. Moment arms of the muscles crossing the anatomical shoulder. Journal of Anatomy 2008;213(4):383-390. Eight cadaver arms (aged 81 to 98), tendon excursion method, flexion in the sagittal plane from 2.5° to 120° (latissimus and teres major from 10°). Extensor moment arms: latissimus superior 22.1 mm at 45° falling to about 0.1 mm at 120°, middle 7.8 mm at 30°, inferior 10.8 mm at 53°; teres major 54.4 mm at 56°, 19.7 mm at 120°; posterior deltoid 33.0 mm at 30°, 16.3 mm at 120°; pectoralis major inferior part a weak extensor, 9.3 mm at 98°. Full-text page read through a page-fetch tool (summary).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/2644775/",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Attachments, routes and actions of latissimus dorsi, teres major, the rear deltoid and the triceps long head; the spine, rib cage and pelvis outlines; the shoulder joint about 49 cm above the hip joint: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System). From memory; not opened in this session.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "No study of muscle activity in the straight-arm pulldown or the single-arm cable pull was found. The activity bars follow the cable lever in the drawing with a steady pull; the split between the muscles is an estimate.",
+  "One version serves both the two-handed pulldown and the single-arm pull, because they look the same from the side. A single-arm pull done with the elbow bending would bring in the elbow benders; that is not drawn. The handle is drawn as a bar seen end on, whichever handle is used.",
+  "The latissimus and teres major are drawn in the plane of the page. Much of their pull runs across the body, drawing the arm in towards the side, which a side view cannot show. In the drawing the latissimus passes 5 to 7 cm behind and below the joint; in cadavers its leverage for this movement was at most about 2 cm, and very little at 120° [2]. The drawing shows which side of the joint it passes, not how much leverage it has.",
+  "The tendons of the latissimus and teres major turn round the inner side of the humerus to its front. That part is hidden from the outside and is drawn ending where they meet the bone. Teres major is drawn over the latissimus so that it shows; in life the latissimus covers part of it, and the triceps long head covers part of the latissimus tendon.",
+  "The rear deltoid is drawn behind and below the joint at every angle, because it drew the arm down at every angle measured, up to 120° [2]. Above 120° no measurement was read. Its path round the joint is a sketch.",
+  "The trunk, ribs, spine and pelvis are a sketch, with the hip joint 49 cm below the shoulder joint (from memory). The latissimus's slips from the lower ribs and the lower corner of the shoulder blade are left out. The chest muscle is not drawn.",
+  "The shoulder blade turns by a fifth of the arm's angle and does not slide. In life it turns more with the arm overhead.",
+  "The cable lever is worked out from the drawing, with the pulley 75 cm in front of and 85 cm above the shoulder joint. The statement about where it peaks held across the range of set-ups tried, which is not every possible set-up.",
+  "The lean and the elbow angle are held fixed; in practice they change a little."
+ ],
+ "swole": {
+  "R07": "straight",
+  "R08": "straight"
+ },
+ "checked": false
+}

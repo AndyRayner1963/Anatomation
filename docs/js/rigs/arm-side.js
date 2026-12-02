@@ -23,9 +23,29 @@
                            Default: the curve 'flex' if present, otherwise 'ext'.  variant.gain still scales it.
      head          bool    Accepted and ignored (the head is always drawn).
 
+   OPT-IN FIELDS (each does nothing unless a variant names it)
+     shoulderTrack text    Name of a track in data.tracks giving shoulderFlex (degrees, same sign) over the loop,
+                           in place of the fixed number, so the upper arm swings at the shoulder.  The shoulder
+                           readout and the shoulder blade's turn (a fifth of the arm's angle) follow it.
+     leanTrack     text    Name of a track in data.tracks giving lean (degrees, same sign) over the loop, in place of
+                           the fixed number.  lean may be negative: trunk leaning FORWARDS (towards the front, right).
+     trunk         text    'long': the trunk drawn down to the thighs, at the rig's scale, with the back of the rib
+                           cage (ribs 5 to 12 as lines), the spine from the 5th thoracic vertebra (T5) to the sacrum,
+                           the top of the pelvis (the hip bone's wing and crest seen from the side), the hip joint
+                           and the top of the thigh bone.  Trunk-frame measures (x forwards, y down the trunk, px,
+                           from the shoulder joint): T7 at y 55, T12 at y 118, top of the hip crest (about L4) at
+                           y 183, hip joint at [2, 236] (49 cm below the shoulder joint).  The thighs hang straight
+                           down the page from the hip joint, whatever the lean.  Needed by 'latissimus'.
+     frame         [x,y,w,h] Read from the FIRST variant only: the view box (default [0, 0, 400, 440]).  A figure that
+                           does not fit (the long trunk with the arm overhead) may use a larger frame, keeping h/w
+                           near 1.1: the stage scales to the phone, so a larger frame only draws the figure smaller.
+
+   SCALE: about 4.8 px to the centimetre (humerus 150 px = 31 cm; forearm 128 px).
+
    TRACKS (data.tracks)
      elbow         Elbow flexion in degrees (0 = straight), keyframed over 0 to 100.  Any other track may be
                    named by pose.elbow for one variant.
+     (any name)    Shoulder or lean tracks named by pose.shoulderTrack or pose.leanTrack.
    ACTIVITY CURVES (data.activity)
      flex or ext   The family's activity curve, 0 to 1.  Further curves may be named by pose.act.
 
@@ -39,11 +59,29 @@
                       and elbow.
      triceps_lateral  Back of the upper humerus to the olecranon.  Crosses the elbow.
      triceps_medial   Back of the lower humerus to the olecranon.  Crosses the elbow.
+     latissimus       Latissimus dorsi (blue #4f63c6; needs trunk 'long'): a fan from the spinous processes of T7
+                      to L5 (through the lumbar fascia) and the back of the hip crest, up the side of the trunk,
+                      across the lower corner of the shoulder blade, converging under the armpit; then a flat
+                      tendon to the arm bone 6.5 cm below the centre of its head.  In life the tendon wraps round
+                      the inner side of the bone to its front (the groove between the two tubercles); from the
+                      outside that part is hidden, so the drawing stops where the tendon meets the bone.  It
+                      passes behind and below the shoulder joint's centre at every arm angle.  Ring: shoulder.
+     teres_major      Teres major (violet #8a5fb0): lower corner of the shoulder blade to the arm bone just below
+                      the latissimus (same hidden wrap).  Behind and below the joint.  Ring: shoulder.
+     deltoid_post     Deltoid, rear part (teal #3a9a9a): ridge (spine) of the shoulder blade, round the back and
+                      underside of the humeral head, along the back of the arm to the deltoid tuberosity halfway
+                      down the outside of the humerus.  Behind and below the joint at every angle.  Ring: shoulder.
 
-   LABEL ANCHORS (data.labels[].anchor): radius, ulna, scapula, tubercle, olecranon, elbow, shoulder.
+   LABEL ANCHORS (data.labels[].anchor): radius, ulna, scapula, tubercle, olecranon, elbow, shoulder;
+     with trunk 'long' also spine (T10), crest (back of the hip crest), armpit (where the latissimus converges).
      A label may carry by: {variantId: {dx, dy, align}} to move it for one variant.
    READOUTS: elbow ('N° bent'), shoulder ('N° raised', or 'N° behind the trunk' when shoulderFlex is
-     negative), longhead (triceps long head length as a percentage of its length at rest by the side). */
+     negative), longhead (triceps long head length as a percentage of its length at rest by the side),
+     lever (load 'cable' only, and only when data.readouts lists it): the cable's leverage at the shoulder, the
+     perpendicular distance in cm from the centre of the drawn shoulder joint to the drawn cable line (grip to
+     pose.anchor): 'N cm, lifts arm' when the pull tends to raise the arm (resisted by the muscles that draw it
+     down and back), 'N cm, lowers arm' on the other side, 'through the shoulder' under 0.5 cm.  The player
+     has labels for elbow, shoulder and longhead only: give readoutLabels for lever. */
 (function(){
 'use strict';
 var U=window.ANAT,h=U.h,s=U.s,rad=U.rad,deg=U.deg,sm=U.sm,mid=U.mid,mixP=U.mixP,f1=U.f1,hex=U.hex,mixC=U.mixC,mixCHex=U.mixCHex,level=U.level,mkTrack=U.mkTrack,ribbon=U.ribbon,musclePair=U.musclePair,rotM=U.rotM,trM=U.trM,mulM=U.mulM,ap=U.ap,mstr=U.mstr,closedSpline=U.closedSpline;
@@ -54,6 +92,7 @@ function armRig(svg,A,opt){
   for(k in A.tracks)trk[k]=mkTrack(A.tracks[k]);
   for(k in A.activity)act[k]=mkTrack(A.activity[k]);
   var needProps=(A.variants||[]).some(function(v){return v.pose&&(v.pose.bench||v.pose.pad);});
+  var needLong=(A.variants||[]).some(function(v){return v.pose&&v.pose.trunk==='long';});
   var gBack=s('g',{},svg),gCable=s('g',{},svg),gFO=s('g',{stroke:'#d2cfc8',fill:'none','stroke-linecap':'round'},svg),gFF=s('g',{stroke:'#f6f5f2',fill:'none','stroke-linecap':'round'},svg),
       gHead2=s('g',{},svg),gBO=s('g',{stroke:'#98958e',fill:'#98958e','stroke-linecap':'round'},svg),gBF=s('g',{stroke:'#e6e4df',fill:'#e6e4df','stroke-linecap':'round'},svg),
       gMus=s('g',{},svg),gX=s('g',{},svg),gHand=s('g',{},svg),gLab=s('g',{},svg);
@@ -66,6 +105,27 @@ function armRig(svg,A,opt){
     bench=s('path',{fill:'#62676d',stroke:'#3c4045','stroke-width':1.2,'stroke-linejoin':'round'},gBench);
     padLeg=s('path',{stroke:'#55595e','stroke-width':5,fill:'none','stroke-linecap':'round'},gPad);
     pad=s('path',{stroke:'#62676d','stroke-width':14,fill:'none','stroke-linecap':'round'},gPad);}
+  /* Long trunk (opt-in): rib cage, spine and pelvis in trunk-frame units under a group turned with the lean;
+     the thigh bone in page units (it hangs straight down from the hip joint). */
+  var tb=null,HIPJ=[2,236];
+  if(needLong){var gTB=s('g',{},svg);svg.insertBefore(gTB,gCable);tb={};
+    tb.femO=s('path',{stroke:'#98958e','stroke-width':15.4,fill:'none','stroke-linecap':'round'},gTB);
+    tb.femF=s('path',{stroke:'#e6e4df','stroke-width':13,fill:'none','stroke-linecap':'round'},gTB);
+    tb.fhO=s('circle',{r:11.2,fill:'#98958e'},gTB);tb.fhF=s('circle',{r:10,fill:'#e6e4df'},gTB);
+    tb.g=s('g',{},gTB);
+    var rb='',k2;
+    for(k2=0;k2<8;k2++){var ry=40+k2*11.5,len=k2<6?1:k2===6?0.55:0.35;   /* ribs 5 to 12, back half of each */
+      rb+='M-34,'+ry.toFixed(1)+'C-50,'+(ry+4).toFixed(1)+' -40,'+(ry+26*len).toFixed(1)+' '+(-34+46*len).toFixed(1)+','+(ry+40*len).toFixed(1);}
+    s('path',{d:rb,stroke:'#98958e','stroke-width':1.3,fill:'none','stroke-linecap':'round',opacity:0.8},tb.g);
+    var vb=[[-26,40,10,12],[-28,51.5,10,12],[-29,63,10,12],[-30,74.5,10,12],[-30,86,10,12],[-29,97.5,10,12],[-28,109,10,12],[-27,120.5,10,12],
+            [-24,135,14,15],[-20,152,14,16],[-17,169,14,16],[-17,186,14,16],[-20,203,14,15]];
+    vb.forEach(function(q){var i=vb.indexOf(q),bx=q[0]-q[3]/2,sp=i<8?'M'+(q[0]-q[3]/2)+','+q[1]+'L-46,'+(q[1]+6):'M'+(q[0]-q[3]/2)+','+q[1]+'L-44,'+q[1];
+      s('path',{d:sp,stroke:'#98958e','stroke-width':4.4,'stroke-linecap':'round'},tb.g);s('path',{d:sp,stroke:'#e6e4df','stroke-width':2.4,'stroke-linecap':'round'},tb.g);
+      s('rect',{x:bx,y:q[1]-q[2]/2,width:q[3],height:q[2]-2,rx:2.5,fill:'#e6e4df',stroke:'#98958e','stroke-width':1.2},tb.g);});
+    s('path',{d:'M-33,212C-24,210-14,211-9,214C-12,230-20,246-30,254C-36,252-42,246-44,238C-42,228-38,218-33,212Z',fill:'#e6e4df',stroke:'#98958e','stroke-width':1.2},tb.g);
+    s('path',{d:'M-42,214C-44,198-30,186-8,183C14,181 32,190 42,205L37,214C30,222 20,226 15,230C12,238 9,250 3,262C-3,270-12,270-15,262C-18,250-22,240-32,232C-38,227-42,222-42,214Z',
+      fill:'#e6e4df',stroke:'#98958e','stroke-width':1.3,'stroke-linejoin':'round'},tb.g);
+    s('circle',{cx:HIPJ[0],cy:HIPJ[1],r:12.5,fill:'none',stroke:'#98958e','stroke-width':1.3},tb.g);}
   function pair(w){return [s('path',{'stroke-width':w+2.6},gFO),s('path',{'stroke-width':w},gFF)];}
   var front=(A.drawOrder||[]).indexOf('biceps_long')>=0,fOff=front?9:-8;
   var fUp=pair(front?78:72),fFo=pair(48),fCap=pair(74);
@@ -78,9 +138,15 @@ function armRig(svg,A,opt){
   var bHum=bone(13),kHead=knob(14),kCond=knob(9.5),bUln=bone(7),kOle=knob(6),bRad=bone(6.5),kRad=knob(4.6);
   var mus={},order=A.drawOrder||A.structures.map(function(x){return x.id;}),byId={};
   A.structures.forEach(function(x){byId[x.id]=x;});
-  order.forEach(function(id){mus[id]=musclePair(gMus,byId[id].colour);});
-  /* Which joints each muscle crosses: a ring is drawn at each. */
-  var CROSS={biceps_long:['S','E'],biceps_short:['S','E'],brachialis:['E'],brachioradialis:['E'],triceps_long:['S','E'],triceps_lateral:['E'],triceps_medial:['E']},rings={};
+  /* Which joints each muscle crosses: a ring is drawn at each.  Also the list of ids this rig knows. */
+  var CROSS={biceps_long:['S','E'],biceps_short:['S','E'],brachialis:['E'],brachioradialis:['E'],triceps_long:['S','E'],triceps_lateral:['E'],triceps_medial:['E'],
+             latissimus:['S'],teres_major:['S'],deltoid_post:['S']},rings={};
+  order=order.filter(function(id){return CROSS[id]&&byId[id]&&(id!=='latissimus'||needLong);});
+  /* The latissimus is a fan (ANAT.fan) to the armpit plus a flat tendon ribbon on to the arm bone: the tendon is made
+     first so the fan's narrow end covers its start. */
+  order.forEach(function(id){if(id==='latissimus'){var tp=musclePair(gMus,byId[id].colour),fp=U.fanPair(gMus,byId[id].colour);
+      mus[id]={set:function(r,a){tp.set(r.ten,a);fp.set(r.fan,a);}};}
+    else mus[id]=musclePair(gMus,byId[id].colour);});
   if(!opt.thumb)order.forEach(function(id){rings[id]=(CROSS[id]||[]).map(function(j){return {j:j,ring:U.crossing(gX,byId[id].colour)};});});
   var load=s('g',{},gHand),handO=s('circle',{r:16,fill:'#f6f5f2',stroke:'#c9c6bf','stroke-width':1.4},gHand),thumb=s('path',{fill:'none',stroke:'#c9c6bf','stroke-width':1.2,'stroke-linecap':'round'},gHand);
   var needHandle=(A.variants||[]).some(function(v){return v.pose&&v.pose.handle;}),hRope=null,hBar=null;
@@ -90,8 +156,8 @@ function armRig(svg,A,opt){
     var tx=s('text',{'font-size':10.5,fill:'#55595e','text-anchor':L.align||'middle'},g);var t1=s('tspan',{},tx);t1.textContent=L.text;var t2=null;if(L.text2){t2=s('tspan',{dy:12},tx);t2.textContent=L.text2;}
     return {L:L,ln:ln,dot:dot,tx:tx,t1:t1,t2:t2};});
 
-  function geom(v,thDeg){
-    var S=v.pose.shoulder,phiD=v.pose.shoulderFlex,lam=rad(v.pose.lean||0),phi=rad(phiD)+lam,th=rad(thDeg),psi=phi+th;
+  function geom(v,thDeg,phiO,leanO){
+    var S=v.pose.shoulder,phiD=phiO==null?v.pose.shoulderFlex:phiO,lam=rad(leanO==null?(v.pose.lean||0):leanO),phi=rad(phiD)+lam,th=rad(thDeg),psi=phi+th;
     var u=[Math.sin(phi),Math.cos(phi)],an=[Math.cos(phi),-Math.sin(phi)],f=[Math.sin(psi),Math.cos(psi)],fa=[Math.cos(psi),-Math.sin(psi)];
     var g={S:S,phiDeg:phiD,thDeg:thDeg,u:u,an:an,f:f,fa:fa};
     g.H=function(a,o){return [S[0]+u[0]*a+an[0]*o,S[1]+u[1]*a+an[1]*o];};
@@ -109,24 +175,56 @@ function armRig(svg,A,opt){
     brachioradialis:{P:function(g){var o=g.H(112,3),b=g.F(56,8),w=sm((g.thDeg-50)/75);return [o,mixP(g.F(22,9),mid(o,b),w),b,g.F(LF-6,6)];},tp:3,td:46,wt:2.3,wb:10,kmax:1.25},
     triceps_long:{P:function(g){var o=g.SC(-7,15),p1=g.H(34,-25),w=sm((g.phiDeg-40)/70);return [o,mixP(mid(o,p1),g.H(8,-23),w),p1,g.H(95,-28),g.H(124,-17),g.F(-9,-6)];},tp:10,td:38,wt:2.8,wb:13},
     triceps_lateral:{P:function(g){return [g.H(30,-9),g.H(66,-16),g.H(112,-13),g.F(-9,-6)];},tp:3,td:42,wt:2.8,wb:10.5},
-    triceps_medial:{P:function(g){return [g.H(72,-6),g.H(104,-11),g.H(128,-10),g.F(-9,-6)];},tp:2,td:8,wt:2.8,wb:8}
+    triceps_medial:{P:function(g){return [g.H(72,-6),g.H(104,-11),g.H(128,-10),g.F(-9,-6)];},tp:2,td:8,wt:2.8,wb:8},
+    /* Teres major: lower corner of the shoulder blade; with the arm raised it runs under the armpit (a point fixed to
+       the underside of the arm), so it stays behind and below the joint. */
+    teres_major:{P:function(g){var o=g.SC(-24,58),i=g.H(40,-1),w=sm((g.phiDeg-30)/80);return [o,mixP(mid(o,i),g.H(18,-16),w),i];},tp:4,td:10,wt:2.6,wb:10},
+    /* Rear deltoid: spine of the shoulder blade, round the back and underside of the humeral head (a wrap point on a
+       circle about the joint, midway round the arc from the arm's underside to the origin, so the muscle stays behind
+       and below the joint centre at every angle), along the back of the arm to the tuberosity. */
+    deltoid_post:{P:function(g){var S=g.S,o=g.SC(-22,-22),p2=g.H(28,-17),a1=Math.atan2(p2[1]-S[1],p2[0]-S[0]),a0=Math.atan2(o[1]-S[1],o[0]-S[0]);
+      while(a0<=a1)a0+=2*Math.PI;while(a0-a1>2*Math.PI)a0-=2*Math.PI;var am=(a0+a1)/2;
+      return [o,[S[0]+21*Math.cos(am),S[1]+21*Math.sin(am)],p2,g.H(72,-3)];},tp:6,td:8,wt:2.6,wb:7.5},
+    /* Latissimus: fan origin line (spine T7 to L5 and the back of the hip crest, trunk frame), the armpit point where
+       it converges (by the side: beside the lower shoulder blade; raised: under the arm), and the tendon to the bone. */
+    latissimus:{fan:true,O:function(g){return [g.T(-45,55),g.T(-47,112),g.T(-45,165),g.T(-40,200),g.T(-30,188),g.T(-14,184)];},
+      A:function(g){var w=sm((g.phiDeg-30)/80);return mixP(g.SC(-14,42),g.H(14,-20),w);},I:function(g){return g.H(32,-1);},tp:0,td:12,wt:2.4,wb:7}
   };
+  /* The latissimus in one pose: fan (origin line to a short line across the armpit point) and tendon (from inside the
+     fan's narrow end, through the armpit point, to the bone). */
+  function latGeom(g,rest){var D=DEF.latissimus,O=D.O(g),a=D.A(g),I=D.I(g),om=O[2],dx=a[0]-om[0],dy=a[1]-om[1],dl=Math.hypot(dx,dy)||1;dx/=dl;dy/=dl;
+    var fanR=U.fan(O,[[a[0]-dy*9,a[1]+dx*9],[a[0]+dy*9,a[1]-dx*9]],{n:6,rest:rest&&rest.fan,b0:0.06}),
+        back=[a[0]-dx*16,a[1]-dy*16],ten=ribbon([back,a,mixP(a,I,0.5),I],{tp:D.tp,td:D.td,wt:D.wt,wb:D.wb,Lb0:rest&&rest.Lb});
+    return {fan:fanR,ten:ten,L:fanR.L+Math.hypot(I[0]-a[0],I[1]-a[1]),pts:ten.pts.concat(fanR.pts)};}
   /* Resting lengths: arm by the side, elbow nearly straight. */
   var g0=geom({pose:{shoulder:[0,0],shoulderFlex:5}},10),REST={};
-  order.forEach(function(id){var D=DEF[id],r=ribbon(D.P(g0),{tp:D.tp,td:D.td,wt:D.wt,wb:D.wb});REST[id]={Lb:r.Lb,L:r.L};});
+  order.forEach(function(id){if(id==='latissimus'){var lg=latGeom(g0,null);REST[id]={fan:{L:lg.fan.L,A:lg.fan.A},Lb:lg.ten.Lb,L:lg.L};return;}
+    var D=DEF[id],r=ribbon(D.P(g0),{tp:D.tp,td:D.td,wt:D.wt,wb:D.wb});REST[id]={Lb:r.Lb,L:r.L};});
 
   function line(pr,a,b){var d='M'+f1(a)+'L'+f1(b);pr[0].setAttribute('d',d);pr[1].setAttribute('d',d);}
   function at(pr,p){pr[0].setAttribute('cx',p[0]);pr[0].setAttribute('cy',p[1]);pr[1].setAttribute('cx',p[0]);pr[1].setAttribute('cy',p[1]);}
 
   function update(t,vi){
-    var v=A.variants[vi||0],th=trk[v.pose.elbow||'elbow'](t),g=geom(v,th),S=g.S,E=g.E,W=g.F(LF,0);
+    var v=A.variants[vi||0],th=trk[v.pose.elbow||'elbow'](t),P=v.pose,
+        phiN=P.shoulderTrack?trk[P.shoulderTrack](t):null,leanN=P.leanTrack?trk[P.leanTrack](t):null,
+        g=geom(v,th,phiN,leanN),S=g.S,E=g.E,W=g.F(LF,0);
     /* torso and head, facing right */
-    torso.setAttribute('d','M'+(S[0]-36)+','+(S[1]-44)+'C'+(S[0]-54)+','+(S[1]+40)+' '+(S[0]-52)+','+(S[1]+170)+' '+(S[0]-46)+','+(S[1]+360)+'L'+(S[0]+50)+','+(S[1]+360)+'C'+(S[0]+62)+','+(S[1]+170)+' '+(S[0]+58)+','+(S[1]+30)+' '+(S[0]+34)+','+(S[1]-38)+'C'+(S[0]+20)+','+(S[1]-52)+' '+(S[0]-20)+','+(S[1]-54)+' '+(S[0]-36)+','+(S[1]-44)+'Z');
+    if(P.trunk==='long'){
+      /* trunk outline in trunk-frame points, thigh straight down the page from the hip joint */
+      var hj=g.T(HIPJ[0],HIPJ[1]),TT=function(x,y){return g.T(x,y);},TH=function(x,y){return [hj[0]+x,hj[1]+y];};
+      torso.setAttribute('d',closedSpline([TT(-20,-54),TT(20,-52),TT(38,-34),TT(56,20),TT(62,110),TT(58,170),TT(48,212),TH(46,40),TH(42,200),TH(40,330),
+        TH(-44,330),TH(-50,200),TH(-60,50),TT(-56,226),TT(-48,190),TT(-50,150),TT(-55,90),TT(-55,30),TT(-40,-40)]));
+      tb.g.setAttribute('transform','translate('+S[0].toFixed(2)+','+S[1].toFixed(2)+') rotate('+(-deg(g.lam)).toFixed(3)+')');
+      var fd='M'+f1(hj)+'L'+f1([hj[0]+6,hj[1]+300]);tb.femO.setAttribute('d',fd);tb.femF.setAttribute('d',fd);
+      [tb.fhO,tb.fhF].forEach(function(e){e.setAttribute('cx',hj[0].toFixed(1));e.setAttribute('cy',hj[1].toFixed(1));});
+      [tb.femO,tb.femF,tb.fhO,tb.fhF,tb.g].forEach(function(e){e.style.display='';});}
+    else{if(tb)[tb.femO,tb.femF,tb.fhO,tb.fhF,tb.g].forEach(function(e){e.style.display='none';});
+    torso.setAttribute('d','M'+(S[0]-36)+','+(S[1]-44)+'C'+(S[0]-54)+','+(S[1]+40)+' '+(S[0]-52)+','+(S[1]+170)+' '+(S[0]-46)+','+(S[1]+360)+'L'+(S[0]+50)+','+(S[1]+360)+'C'+(S[0]+62)+','+(S[1]+170)+' '+(S[0]+58)+','+(S[1]+30)+' '+(S[0]+34)+','+(S[1]-38)+'C'+(S[0]+20)+','+(S[1]-52)+' '+(S[0]-20)+','+(S[1]-54)+' '+(S[0]-36)+','+(S[1]-44)+'Z');}
     var hx=S[0]+16,hy=S[1]-104;
     var hd='M'+(hx-44)+','+hy+'a44,52 0 1,1 88,0l9,15l-10,5a44,52 0 0,1 -87,-20Z';head.setAttribute('d',hd);
     if(!head2)head2=s('path',{fill:'none',stroke:'#bdbab3','stroke-width':1.2},gHead2);head2.setAttribute('d',hd);
-    var lean=v.pose.lean||0,rot='rotate('+(-lean)+' '+S[0]+' '+S[1]+')';
-    [torso,head,head2].forEach(function(e){if(lean)e.setAttribute('transform',rot);else e.removeAttribute('transform');});
+    var lean=leanN==null?(v.pose.lean||0):leanN,rot='rotate('+(-lean)+' '+S[0]+' '+S[1]+')';
+    [torso,head,head2].forEach(function(e){if(lean&&!(e===torso&&P.trunk==='long'))e.setAttribute('transform',rot);else e.removeAttribute('transform');});
     if(bench){if(v.pose.bench){bench.setAttribute('d','M'+[g.T(-72,-176),g.T(-56,-176),g.T(-56,330),g.T(-72,330)].map(f1).join('L')+'Z');
         var bl=g.T(-64,250);benchLeg.setAttribute('d','M'+f1(bl)+'L'+f1([bl[0],460]));bench.style.display='';benchLeg.style.display='';}
       else{bench.style.display='none';benchLeg.style.display='none';}
@@ -138,7 +236,9 @@ function armRig(svg,A,opt){
     line(bHum,g.H(6,0),g.H(LH-5,0));at(kHead,S);at(kCond,E);
     line(bUln,g.F(-4,-4),g.F(LF,-3.5));at(kOle,g.F(-8,-5.5));line(bRad,g.F(8,4),g.F(LF,4));at(kRad,g.F(7,4));
     var a0=v.pose.act?act[v.pose.act](t):act.flex?act.flex(t):act.ext(t),out={act:{},len:{}};
-    order.forEach(function(id){var D=DEF[id],r=ribbon(D.P(g),{tp:D.tp,td:D.td,wt:D.wt,wb:D.wb,kmax:D.kmax,Lb0:REST[id].Lb}),a=Math.min(1,a0*(v.gain[id]==null?1:v.gain[id]));
+    order.forEach(function(id){if(id==='latissimus'){var lg=latGeom(g,REST[id]),la=Math.min(1,a0*(v.gain[id]==null?1:v.gain[id]));
+        mus[id].set(lg,la);out.act[id]=la;out.len[id]=lg.L/REST[id].L;(rings[id]||[]).forEach(function(x){x.ring.at(lg.ten.pts,S);});out.latA=lg;return;}
+      var D=DEF[id],r=ribbon(D.P(g),{tp:D.tp,td:D.td,wt:D.wt,wb:D.wb,kmax:D.kmax,Lb0:REST[id].Lb}),a=Math.min(1,a0*(v.gain[id]==null?1:v.gain[id]));
       mus[id].set(r,a);out.act[id]=a;out.len[id]=r.L/REST[id].L;
       (rings[id]||[]).forEach(function(x){x.ring.at(r.pts,x.j==='S'?S:E);});});
     /* hand and load */
@@ -156,14 +256,22 @@ function armRig(svg,A,opt){
         hRope.setAttribute('d','M'+f1(cp)+'L'+f1(r1)+'M'+f1(cp)+'L'+f1(r2));hRope.style.display='';}else hRope.style.display='none';
       if(hd2==='bar'){var bp=g.F(LF+19,2);hBar.setAttribute('transform','translate('+bp[0].toFixed(1)+','+bp[1].toFixed(1)+')');hBar.style.display='';}else hBar.style.display='none';}
     var anchors={radius:g.F(74,6),ulna:g.F(62,-5),scapula:g.SC(-34,20),tubercle:g.SC(-7,15),olecranon:g.F(-9,-6),elbow:E,shoulder:S};
+    if(P.trunk==='long'){anchors.spine=g.T(-46,98);anchors.crest=g.T(-28,188);anchors.armpit=out.latA?DEF.latissimus.A(g):g.H(14,-20);}
     labels.forEach(function(o){var LL=(o.L.by&&o.L.by[v.id])||o.L,p=anchors[o.L.anchor],q=[p[0]+LL.dx,p[1]+LL.dy];o.tx.setAttribute('text-anchor',LL.align||'middle');o.dot.setAttribute('cx',p[0]);o.dot.setAttribute('cy',p[1]);
       o.ln.setAttribute('d','M'+f1(p)+'L'+f1(q));var ty=q[1]+(LL.dy<0?-(o.t2?16:4):11);o.tx.setAttribute('x',q[0]);o.tx.setAttribute('y',ty);if(o.t2)o.t2.setAttribute('x',q[0]);});
-    var sf=Math.round(v.pose.shoulderFlex);
+    var sf=Math.round(phiN==null?v.pose.shoulderFlex:phiN);
     out.read={elbow:Math.round(th)+'° bent',shoulder:sf<0?(-sf)+'° behind the trunk':sf+'° raised'};
     if(out.len.triceps_long)out.read.longhead=Math.round(out.len.triceps_long*100)+'% of resting';
+    delete out.latA;
+    /* the cable's lever at the shoulder: distance from the drawn joint centre to the drawn cable line; positive when the
+       pull tends to raise the arm (anticlockwise on the page, the arm's front being to the right) */
+    if(P.load==='cable'&&(A.readouts||[]).indexOf('lever')>=0){var cg=g.F(LF+22,0),cx=P.anchor[0]-cg[0],cy=P.anchor[1]-cg[1],cl=Math.hypot(cx,cy)||1,
+        lc=-((cg[0]-S[0])*cy-(cg[1]-S[1])*cx)/cl/4.8;
+      out.read.lever=Math.abs(lc)<0.5?'through the shoulder':Math.round(Math.abs(lc))+' cm, '+(lc>0?'lifts arm':'lowers arm');}
     return out;
   }
-  return {update:update,viewBox:'0 0 400 440'};
+  var fr=A.variants&&A.variants[0]&&A.variants[0].pose&&A.variants[0].pose.frame;
+  return {update:update,viewBox:fr?fr.join(' '):'0 0 400 440'};
 }
 
 U.rigs['arm-side']=armRig;

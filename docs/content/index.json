@@ -958,8 +958,8 @@
    "thumbAt": 30
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "straight-arm-pull",
+   "state": "live",
    "title": "Straight-Arm Pull",
    "categories": [
     "Back"
@@ -970,13 +970,23 @@
    ],
    "muscles": [
     "Latissimus dorsi",
+    "Teres major",
+    "Deltoid, rear part",
     "Triceps, long head"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
+   "latin": [
+    "M. latissimus dorsi",
+    "M. teres major",
+    "M. deltoideus, pars spinalis",
+    "M. triceps brachii, caput longum"
+   ],
+   "rig": "arm-side",
+   "file": "content/straight-arm-pull.json",
+   "swole": [
+    "R07",
+    "R08"
+   ],
+   "thumbAt": 25
   },
   {
    "id": "crunch",
