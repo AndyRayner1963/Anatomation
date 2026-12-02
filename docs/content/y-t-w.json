@@ -1,0 +1,468 @@
+{
+ "id": "y-t-w",
+ "title": "Y-T-W",
+ "subtitle": "Lifting the arms back into a Y, a T and a W, lying face down",
+ "categories": [
+  "Shoulders",
+  "Back"
+ ],
+ "exercises": [
+  "Shoulder Y-T-W"
+ ],
+ "rig": "torso-behind",
+ "view": "From behind, looking down on the back; the right arm is on your right.",
+ "loopSeconds": 5,
+ "thumbAt": 43,
+ "brief": "Lying face down, the arms lift back into a Y, a T or a W while the trapezius draws the shoulder blades together and down.",
+ "summary": [
+  "The Y-T-W is done lying face down on a bench, or leaning well forward, with light weights or none. The arms start hanging towards the floor and lift backwards until they are level with the back; the shoulder blades (scapulae) are drawn together and down. The picture looks down on the back, so the person's right arm is on your right. The lift itself is towards you, out of the page: the arm is drawn shortened while it hangs and full length at the top. What the picture does show is the shape of the arms and how the shoulder blade moves.",
+  "In the Y the arms go up and out at about 125° from the sides, thumbs up. In the T they go straight out at 90°, thumbs up. In the W the upper arms are drawn down and back to about 45° from the sides, with the elbows bent 90° and the forearms turned out (outward rotation of the arm bone).",
+  "The trapezius is the large diamond of muscle over the upper back. Its lower part runs from the spines of the mid and lower chest vertebrae up and out to the inner end of the ridge (spine) of the shoulder blade; its middle part runs straight out from the upper chest vertebrae to the ridge and the acromion (the bony point of the shoulder) [5]. The rhomboids, under it, run from the spine down and out to the inner border of the shoulder blade and help draw it in; they share the amber colour here. The rings for these muscles sit where they reach the shoulder blade: they cross the gliding joint between the shoulder blade and the chest wall, not a joint with a socket.",
+  "In 30 healthy people, a prone arm raise overhead in line with the lower trapezius fibres (the Y) gave the most lower trapezius activity of ten exercises, and it and horizontal extension with the arm turned out (close to the T with the thumb up) gave the most middle trapezius activity [2]. In a study of six lift-and-hold positions lying face down, the arm at 120° with the thumb up gave the most lower trapezius activity (about 72% of maximum) and also the most middle trapezius (about 77%); at 90° with the thumb up the figures were about 43% and 66%, and with the arm at 45° and the elbow bent 90° about 50% and 66% [1]. So the Y works the lower trapezius hardest; the T and the W keep the middle trapezius high with less from the lower part. The upper trapezius was also high in the Y (about 72%), which this picture does not draw [1].",
+  "The shoulder blade moves differently in each shape. In the same study the shoulder blade was turned upwards (its socket tilted up) about 40° in the Y and about 20° in the T and the W, and the collarbone was drawn back in all of them; in the T and the W the outer end of the collarbone was lower than at rest by about 10°, in the Y by only about 2° [1]. The drawing turns and slides the shoulder blade to match.",
+  "The rear part of the deltoid (from the ridge of the shoulder blade, behind the joint, to halfway down the arm bone) lifts the arm backwards. Measured with fine wires in 10 people, it was most active, at 88% of maximum, lifting the arm back at 100° with the arm turned fully out, which is between the T and the Y with the thumb up [4]. Infraspinatus, from the back of the shoulder blade below its ridge to the back of the head of the arm bone, turns the arm out [5]; in the same study it was most active turning the arm out lying on the side, and no study read here recorded it in a prone Y, T or W. It is drawn a little higher in the W, where the arm is held turned out, which is reasoned, not measured."
+ ],
+ "structures": [
+  {
+   "id": "trapezius_lower",
+   "name": "Lower trapezius",
+   "latin": "M. trapezius, pars ascendens",
+   "colour": "#4e9a5a",
+   "act": "hold"
+  },
+  {
+   "id": "trapezius_mid",
+   "name": "Middle trapezius, rhomboids",
+   "latin": "M. trapezius, pars transversa; Mm. rhomboidei",
+   "colour": "#d0872a",
+   "act": "hold"
+  },
+  {
+   "id": "deltoid_post",
+   "name": "Deltoid, rear part",
+   "latin": "M. deltoideus, pars spinalis",
+   "colour": "#3a9a9a",
+   "act": "hold"
+  },
+  {
+   "id": "infraspinatus",
+   "name": "Infraspinatus, teres minor",
+   "latin": "M. infraspinatus; M. teres minor",
+   "colour": "#c0504d",
+   "act": "hold"
+  }
+ ],
+ "drawOrder": [
+  "trapezius_lower",
+  "trapezius_mid",
+  "deltoid_post"
+ ],
+ "variantLabel": "Shape",
+ "variants": [
+  {
+   "id": "y",
+   "label": "Y",
+   "pose": {
+    "scale": 3.1,
+    "origin": [
+     62,
+     214
+    ],
+    "frame": [
+     0,
+     28,
+     400,
+     362
+    ],
+    "tracks": {
+     "arm": "arm_y",
+     "out": "lift",
+     "blade": "blade_y",
+     "retract": "retract",
+     "lift": "lift_y",
+     "fout": "lift"
+    }
+   },
+   "gain": {
+    "trapezius_lower": 1,
+    "trapezius_mid": 1,
+    "deltoid_post": 0.9,
+    "infraspinatus": 0.6
+   },
+   "note": "Arms up and out at about 125°, thumbs up. Most lower trapezius of the three, and the most upward turn of the shoulder blade."
+  },
+  {
+   "id": "t",
+   "label": "T",
+   "pose": {
+    "tracks": {
+     "arm": "arm_t",
+     "out": "lift",
+     "blade": "blade_tw",
+     "retract": "retract",
+     "lift": "lift_tw",
+     "fout": "lift"
+    }
+   },
+   "gain": {
+    "trapezius_lower": 0.6,
+    "trapezius_mid": 0.85,
+    "deltoid_post": 1,
+    "infraspinatus": 0.6
+   },
+   "note": "Arms straight out at 90°, thumbs up. Middle trapezius stays high; lower trapezius is less active than in the Y."
+  },
+  {
+   "id": "w",
+   "label": "W",
+   "pose": {
+    "tracks": {
+     "arm": "arm_w",
+     "out": "lift",
+     "elbow": "elbow_w",
+     "fout": "lift",
+     "blade": "blade_tw",
+     "retract": "retract",
+     "lift": "lift_tw"
+    }
+   },
+   "gain": {
+    "trapezius_lower": 0.7,
+    "trapezius_mid": 0.85,
+    "deltoid_post": 0.6,
+    "infraspinatus": 0.7
+   },
+   "note": "Upper arms at about 45°, elbows bent 90°, forearms turned out. Middle trapezius high; the shoulder blade is drawn down most."
+  }
+ ],
+ "tracks": {
+  "arm_y": [
+   [
+    0,
+    125
+   ],
+   [
+    100,
+    125
+   ]
+  ],
+  "arm_t": [
+   [
+    0,
+    90
+   ],
+   [
+    100,
+    90
+   ]
+  ],
+  "arm_w": [
+   [
+    0,
+    45
+   ],
+   [
+    100,
+    45
+   ]
+  ],
+  "lift": [
+   [
+    0,
+    80
+   ],
+   [
+    40,
+    0
+   ],
+   [
+    46,
+    0
+   ],
+   [
+    98,
+    80
+   ],
+   [
+    100,
+    80
+   ]
+  ],
+  "elbow_w": [
+   [
+    0,
+    0
+   ],
+   [
+    40,
+    90
+   ],
+   [
+    46,
+    90
+   ],
+   [
+    98,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "blade_y": [
+   [
+    0,
+    15
+   ],
+   [
+    40,
+    40
+   ],
+   [
+    46,
+    40
+   ],
+   [
+    98,
+    15
+   ],
+   [
+    100,
+    15
+   ]
+  ],
+  "blade_tw": [
+   [
+    0,
+    15
+   ],
+   [
+    40,
+    20
+   ],
+   [
+    46,
+    20
+   ],
+   [
+    98,
+    15
+   ],
+   [
+    100,
+    15
+   ]
+  ],
+  "retract": [
+   [
+    0,
+    -1
+   ],
+   [
+    40,
+    2
+   ],
+   [
+    46,
+    2
+   ],
+   [
+    98,
+    -1
+   ],
+   [
+    100,
+    -1
+   ]
+  ],
+  "lift_y": [
+   [
+    0,
+    0
+   ],
+   [
+    40,
+    -0.5
+   ],
+   [
+    46,
+    -0.5
+   ],
+   [
+    98,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "lift_tw": [
+   [
+    0,
+    0
+   ],
+   [
+    40,
+    -2.5
+   ],
+   [
+    46,
+    -2.5
+   ],
+   [
+    98,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ]
+ },
+ "activity": {
+  "hold": [
+   [
+    0,
+    0.12
+   ],
+   [
+    34,
+    0.72
+   ],
+   [
+    40,
+    0.8
+   ],
+   [
+    46,
+    0.8
+   ],
+   [
+    52,
+    0.7
+   ],
+   [
+    96,
+    0.13
+   ],
+   [
+    98,
+    0.12
+   ],
+   [
+    100,
+    0.12
+   ]
+  ]
+ },
+ "readouts": [
+  "out",
+  "blade",
+  "retract"
+ ],
+ "readoutLabels": {
+  "out": "Arm below the line of the back",
+  "blade": "Shoulder blade turned up",
+  "retract": "Shoulder blade"
+ },
+ "labels": [
+  {
+   "text": "Ridge of the",
+   "text2": "shoulder blade",
+   "anchor": "ridge",
+   "dx": 70,
+   "dy": 84,
+   "align": "start",
+   "by": {
+    "w": {
+     "dx": 118,
+     "dy": 96,
+     "align": "start"
+    }
+   }
+  },
+  {
+   "text": "Spine",
+   "anchor": "spine",
+   "dx": -34,
+   "dy": 30,
+   "align": "middle"
+  }
+ ],
+ "stageNote": "Looking down on the back. The arms lift towards you, out of the page, so a hanging arm is drawn short.",
+ "phases": [
+  {
+   "from": 0,
+   "to": 40,
+   "name": "Lifting",
+   "short": "Lift",
+   "joints": "Arms from hanging towards the floor to level with the back, into the Y, T or W shape; shoulder blade turns up to about 40° (Y) or 20° (T and W), slides about 3 cm towards the spine and is drawn down.",
+   "active": "Middle and lower trapezius and the rhomboids draw the shoulder blade in and down; rear deltoid lifts the arm back; infraspinatus holds the arm turned out.",
+   "cite": "[1] activity of the trapezius parts and shoulder blade angles at the top of each shape (held positions); [2] which shapes favour which part of the trapezius; [4] rear deltoid; [5] attachments and actions, from memory. Starting angles, the sliding distance and the curve shapes are reasoned."
+  },
+  {
+   "from": 40,
+   "to": 46,
+   "name": "Holding at the top",
+   "short": "Hold",
+   "joints": "Arms level with the back in the chosen shape.",
+   "active": "The muscles hold the arms up against their weight and keep the shoulder blades together and down.",
+   "cite": "[1] measured these as held positions; figures in the summary come from it."
+  },
+  {
+   "from": 46,
+   "to": 100,
+   "name": "Lowering",
+   "short": "Lower",
+   "joints": "Arms back down until they hang towards the floor.",
+   "active": "The same muscles lengthen under load (eccentric), less active than when lifting; little activity once the arms hang.",
+   "cite": "Lower activity when lowering is from memory, not from a study read here."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Oyama S, Myers JB, Wassinger CA, Lephart SM. Three-dimensional scapular and clavicular kinematics and scapular muscle activity during retraction exercises. Journal of Orthopaedic and Sports Physical Therapy 2010;40:169-179. Healthy young adults lying face down, lifting and holding the arms in six positions: 90° and 120° from the side with palm down or thumb up, 45° with the elbow bent 90°, and full extension. Lower trapezius (% of maximum): 90° thumb up 43.1, 120° thumb up 71.9, 45° elbow bent 50.3; middle trapezius 65.8, 77.4, 66.0; upper trapezius 49.0, 72.2, 45.4. Upward rotation of the shoulder blade: 20.2°, 40.0°, 19.7° (rest 0.9°); collarbone elevation -2.5°, 6.1°, -2.4° (rest 8.2°); collarbone drawn back 29.2°, 33.0°, 31.3° (rest 16.2°). Infraspinatus not recorded. Abstract read through the Europe PMC service; full-text PDF read through a page-fetch tool (tables returned).",
+   "url": "https://doi.org/10.2519/jospt.2010.3018",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Ekstrom RA, Donatelli RA, Soderberg GL. Surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles. Journal of Orthopaedic and Sports Physical Therapy 2003;33(5):247-258. 30 healthy people, 10 exercises; middle trapezius greatest with horizontal extension with outward rotation and with the prone overhead arm raise in line with the lower trapezius; lower trapezius greatest with the prone overhead arm raise. Abstract read.",
+   "url": "https://doi.org/10.2519/jospt.2003.33.5.247",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Arlotta M, Lovasco G, McLean L. Selective recruitment of the lower fibers of the trapezius muscle. Journal of Electromyography and Kinesiology 2011;21:403-410. 18 healthy people, five held exercises including a prone V-raise; the prone row and a modified prone cobra gave the most lower trapezius activity, and the V-raise less. Abstract read through the Europe PMC service.",
+   "url": "https://doi.org/10.1016/j.jelekin.2010.11.006",
+   "checked": true
+  },
+  {
+   "n": 4,
+   "text": "Reinold MM and others. Electromyographic analysis of the rotator cuff and deltoid musculature during common shoulder external rotation exercises. Journal of Orthopaedic and Sports Physical Therapy 2004;34:385-394. Fine-wire electrodes, 10 healthy people, 7 exercises; infraspinatus (62%) and teres minor (67%) most active in side-lying outward rotation; rear deltoid (88%) most active in prone horizontal abduction at 100° with full outward rotation. Abstract read through the Europe PMC service.",
+   "url": "https://doi.org/10.2519/jospt.2004.34.7.385",
+   "checked": true
+  },
+  {
+   "n": 5,
+   "text": "Attachments, routes and actions (trapezius, rhomboids, deltoid, infraspinatus, teres minor): standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System). From memory.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "The lift is towards the viewer, out of the page. The arm is drawn shortened by how far it points towards the floor, and full length at the top; the swing itself is not seen.",
+  "The shoulder blade's upward turn at the top of each shape (about 40° in the Y, 20° in the T and W) and the lowering of the collarbone follow [1]; the turn at the start, with the arms hanging (drawn as 15°), is a guess. The sliding towards the spine is drawn as about 3 cm in the page; in [1] the collarbone was drawn back 13° to 17° from rest, which is mostly a movement towards the viewer and is not seen. The drop of the shoulder blade (about 2.5 cm in the T and W, 0.5 cm in the Y) is worked out from the collarbone angles in [1] with the drawn collarbone length of about 14 cm. Tilting of the shoulder blade is left out.",
+  "The Y in [1] was at 120° from the side and the Y here at 125°; the W in [1] was 45° with the elbow bent, as here, but its thumb direction was not reported.",
+  "The activity bars are relative. Their heights at the top come from [1] for the trapezius parts, scaled so that the Y is highest; the rear deltoid and infraspinatus heights are reasoned from [4] and from their actions, not measured in these shapes. [1] measured held positions, so the curve shapes through the lift and lowering are reasoned.",
+  "The arm turning out on its own axis (thumbs up, forearms turned out) is not shown, and neither is the weight of the arm, which pulls into the page.",
+  "Middle trapezius and the rhomboids share one colour and one bar. The upper trapezius, which was also active in [1], is not drawn."
+ ],
+ "swole": {
+  "M01": "y"
+ },
+ "checked": false
+}

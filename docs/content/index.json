@@ -858,8 +858,8 @@
    "thumbAt": 0
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "y-t-w",
+   "state": "live",
    "title": "Y-T-W",
    "categories": [
     "Shoulders",
@@ -869,15 +869,23 @@
     "Shoulder Y-T-W"
    ],
    "muscles": [
-    "Trapezius",
-    "Rhomboids",
-    "Rotator cuff"
+    "Lower trapezius",
+    "Middle trapezius, rhomboids",
+    "Deltoid, rear part",
+    "Infraspinatus, teres minor"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
+   "latin": [
+    "M. trapezius, pars ascendens",
+    "M. trapezius, pars transversa; Mm. rhomboidei",
+    "M. deltoideus, pars spinalis",
+    "M. infraspinatus; M. teres minor"
+   ],
+   "rig": "torso-behind",
+   "file": "content/y-t-w.json",
+   "swole": [
+    "M01"
+   ],
+   "thumbAt": 43
   },
   {
    "id": null,
@@ -905,26 +913,39 @@
    "thumbAt": 0
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "pulldown",
+   "state": "live",
    "title": "Pulldown",
    "categories": [
     "Back"
    ],
    "exercises": [
-    "Narrow-grip pulldown",
-    "Wide-grip pulldown"
+    "Wide-grip pulldown",
+    "Narrow-grip pulldown"
    ],
    "muscles": [
     "Latissimus dorsi",
-    "Biceps",
-    "Brachialis"
+    "Lower trapezius",
+    "Middle trapezius, rhomboids",
+    "Deltoid, rear part",
+    "Infraspinatus",
+    "Biceps"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
+   "latin": [
+    "M. latissimus dorsi",
+    "M. trapezius, pars ascendens",
+    "M. trapezius, pars transversa; Mm. rhomboidei",
+    "M. deltoideus, pars spinalis",
+    "M. infraspinatus",
+    "M. biceps brachii"
+   ],
+   "rig": "torso-behind",
+   "file": "content/pulldown.json",
+   "swole": [
+    "R04",
+    "R05"
+   ],
+   "thumbAt": 30
   },
   {
    "id": null,

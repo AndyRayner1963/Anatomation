@@ -1,0 +1,755 @@
+{
+ "id": "pulldown",
+ "title": "Pulldown",
+ "subtitle": "Pulling a cable bar down to the upper chest, wide or close grip",
+ "categories": [
+  "Back"
+ ],
+ "exercises": [
+  "Wide-grip pulldown",
+  "Narrow-grip pulldown"
+ ],
+ "rig": "torso-behind",
+ "view": "Seen from behind; the right arm is on your right.",
+ "loopSeconds": 5,
+ "thumbAt": 30,
+ "brief": "Latissimus dorsi pulls the arm down and in; the trapezius and rhomboids turn the shoulder blade down and draw it back; biceps bends the elbow.",
+ "summary": [
+  "The pulldown starts with the arms reaching up to the bar and ends with the bar at the top of the chest. The picture is seen from behind, so the person's right arm is on your right. Bar, handle and cable are in front of the body: where the body hides them they are drawn dashed.",
+  "Latissimus dorsi (the wide back muscle) is a broad sheet. It starts on the spines of the lower six chest vertebrae, on the sheet of tough tissue over the lower back (the lumbar fascia) and on the back of the crest of the hip bone. Its fibres run up and out, across the lower corner of the shoulder blade, and its tendon turns round the inner side of the upper arm bone (humerus) to end on its front, just below the head [6]. From behind that tendon passes out of sight, so it is drawn ending at the inner edge of the bone. It crosses the shoulder joint only, not the elbow, so it pulls the arm bone down and in (adduction) and does not bend the elbow. Teres major, from the lower corner of the shoulder blade to the same part of the arm bone, works with it; it is not drawn separately here.",
+  "The shoulder blade (scapula) moves too. With the arms overhead it is turned upwards on the chest wall, so that its socket faces up; as the bar comes down it turns back downwards (downward rotation), and it is drawn down and back towards the spine [6]. The lower trapezius runs from the spines of the mid and lower chest vertebrae up to the inner end of the ridge (spine) of the shoulder blade; the middle trapezius runs straight out from the upper chest vertebrae to that ridge and the acromion (the bony point of the shoulder); the rhomboids, under the trapezius, run down and out from the spine to the inner border of the shoulder blade. The rings for them sit where they reach the shoulder blade: they cross the gliding joint between the shoulder blade and the chest wall, not a joint with a socket. How far the shoulder blade turns and slides in a pulldown was not measured in anything read here; the drawing follows a rule taken from raising the arm [5], and the sliding is drawn by reasoning.",
+  "Biceps lies in front of the arm bone, so from behind it is hidden; it is drawn pale and dashed, as if seen through. It bends the elbow. The rear part of the deltoid (the cap of the shoulder), from the ridge of the shoulder blade behind the joint to halfway down the arm bone, and infraspinatus, from the back of the shoulder blade below its ridge to the back of the head of the arm bone, both pass behind the shoulder joint and were recorded in the pulldown studies [2] [4].",
+  "Does the grip matter? Less than is often said. In 15 men using three pronated grips (palms forward) at 1, 1.5 and 2 times shoulder width, latissimus, trapezius and infraspinatus were similarly active over the whole movement; only in the lowering phase were latissimus and infraspinatus more active with the wide grip than the narrow one [2]. In 12 men, palms forward gave more latissimus activity than palms back, whatever the width; grip type made no difference to the middle trapezius or biceps [1]. In 40 trained men, seven versions of the pulldown (wide and narrow, palms forward, palms facing each other and palms back) gave no significant difference in latissimus, rear deltoid, biceps, middle or lower trapezius or infraspinatus, except more rear deltoid with a wide grip and the trunk leaned back 30° [4]. An older study of 10 men found most latissimus activity with a wide grip pulled down in front of the head [3]. So both grips here are drawn with the same activity.",
+  "Where in the pull is it hardest? The cable pulls the hands straight up. With the wide bar, the hand stays the same distance outside the shoulder throughout, so the leverage of the cable on the shoulder joint changes little from top to bottom; in the drawing it grows from about 17 cm at the top to about 21 cm at the bottom, mostly because the shoulder blade is drawn sliding towards the spine (without that sliding, about 18 to 19 cm). Tried with the hands from 26 to 48 cm out from the middle of the body, it always grows a little towards the bottom and never reverses. A wider grip puts the hand further out and raises that leverage at every point. This is worked out from the drawing with the pulley straight above the middle of the bar, not measured. The leverage on the elbow depends on how wide the grip is compared with the length of the arm, so no hardest point is claimed for it. Pulling down was more active than lowering in the study that reported both phases [4]."
+ ],
+ "structures": [
+  {
+   "id": "latissimus",
+   "name": "Latissimus dorsi",
+   "latin": "M. latissimus dorsi",
+   "colour": "#4f63c6",
+   "act": "lat"
+  },
+  {
+   "id": "trapezius_lower",
+   "name": "Lower trapezius",
+   "latin": "M. trapezius, pars ascendens",
+   "colour": "#4e9a5a",
+   "act": "blade"
+  },
+  {
+   "id": "trapezius_mid",
+   "name": "Middle trapezius, rhomboids",
+   "latin": "M. trapezius, pars transversa; Mm. rhomboidei",
+   "colour": "#d0872a",
+   "act": "blade"
+  },
+  {
+   "id": "deltoid_post",
+   "name": "Deltoid, rear part",
+   "latin": "M. deltoideus, pars spinalis",
+   "colour": "#3a9a9a",
+   "act": "lat"
+  },
+  {
+   "id": "infraspinatus",
+   "name": "Infraspinatus",
+   "latin": "M. infraspinatus",
+   "colour": "#c0504d",
+   "act": "infra"
+  },
+  {
+   "id": "biceps",
+   "name": "Biceps",
+   "latin": "M. biceps brachii",
+   "colour": "#8a5fb0",
+   "act": "bic"
+  }
+ ],
+ "drawOrder": [
+  "biceps",
+  "latissimus",
+  "trapezius_lower",
+  "trapezius_mid",
+  "deltoid_post"
+ ],
+ "variantLabel": "Grip",
+ "variants": [
+  {
+   "id": "wide",
+   "label": "Wide",
+   "pose": {
+    "scale": 2.8,
+    "origin": [
+     56,
+     182
+    ],
+    "frame": [
+     0,
+     0,
+     400,
+     322
+    ],
+    "ik": {
+     "x": 37
+    },
+    "load": "bar",
+    "arrow": true,
+    "arrowLen": 28
+   },
+   "gain": {
+    "latissimus": 1,
+    "trapezius_lower": 1,
+    "trapezius_mid": 1,
+    "deltoid_post": 0.6,
+    "infraspinatus": 1,
+    "biceps": 1
+   },
+   "note": "Hands about twice shoulder width. The arm comes down in the plane of the picture."
+  },
+  {
+   "id": "narrow",
+   "label": "Close",
+   "pose": {
+    "foreFront": true,
+    "load": "handle",
+    "arrow": false,
+    "arrowLen": 28,
+    "tracks": {
+     "arm": "arm_n",
+     "out": "out_n",
+     "elbow": "elbow_n",
+     "fout": "fout_n"
+    }
+   },
+   "gain": {
+    "latissimus": 1,
+    "trapezius_lower": 1,
+    "trapezius_mid": 1,
+    "deltoid_post": 0.6,
+    "infraspinatus": 1,
+    "biceps": 1
+   },
+   "note": "The elbows come down in front of the body, out of the picture, so the arm looks shorter on the way down. The hands and handle are in front of the chest, drawn dashed; the cable still pulls them straight up."
+  }
+ ],
+ "tracks": {
+  "hand": [
+   [
+    0,
+    60
+   ],
+   [
+    45,
+    -2
+   ],
+   [
+    55,
+    -2
+   ],
+   [
+    100,
+    60
+   ]
+  ],
+  "retract": [
+   [
+    0,
+    -1
+   ],
+   [
+    45,
+    2
+   ],
+   [
+    55,
+    2
+   ],
+   [
+    100,
+    -1
+   ]
+  ],
+  "lift": [
+   [
+    0,
+    1
+   ],
+   [
+    45,
+    -1.5
+   ],
+   [
+    55,
+    -1.5
+   ],
+   [
+    100,
+    1
+   ]
+  ],
+  "arm_n": [
+   [
+    0,
+    174.0
+   ],
+   [
+    5,
+    172.6
+   ],
+   [
+    10,
+    168.0
+   ],
+   [
+    15,
+    158.0
+   ],
+   [
+    20,
+    131.6
+   ],
+   [
+    25,
+    69.3
+   ],
+   [
+    30,
+    32.4
+   ],
+   [
+    35,
+    19.0
+   ],
+   [
+    40,
+    13.1
+   ],
+   [
+    45,
+    11.2
+   ],
+   [
+    55,
+    11.2
+   ],
+   [
+    60,
+    13.1
+   ],
+   [
+    65,
+    19.0
+   ],
+   [
+    70,
+    32.4
+   ],
+   [
+    75,
+    69.3
+   ],
+   [
+    80,
+    131.6
+   ],
+   [
+    85,
+    158.0
+   ],
+   [
+    90,
+    168.0
+   ],
+   [
+    95,
+    172.6
+   ],
+   [
+    100,
+    174.0
+   ]
+  ],
+  "out_n": [
+   [
+    0,
+    21.2
+   ],
+   [
+    5,
+    25.4
+   ],
+   [
+    10,
+    36.5
+   ],
+   [
+    15,
+    52.0
+   ],
+   [
+    20,
+    67.7
+   ],
+   [
+    25,
+    70.9
+   ],
+   [
+    30,
+    57.7
+   ],
+   [
+    35,
+    42.9
+   ],
+   [
+    40,
+    32.1
+   ],
+   [
+    45,
+    28.0
+   ],
+   [
+    55,
+    28.0
+   ],
+   [
+    60,
+    32.1
+   ],
+   [
+    65,
+    42.9
+   ],
+   [
+    70,
+    57.7
+   ],
+   [
+    75,
+    70.9
+   ],
+   [
+    80,
+    67.7
+   ],
+   [
+    85,
+    52.0
+   ],
+   [
+    90,
+    36.5
+   ],
+   [
+    95,
+    25.4
+   ],
+   [
+    100,
+    21.2
+   ]
+  ],
+  "elbow_n": [
+   [
+    0,
+    37.0
+   ],
+   [
+    5,
+    40.1
+   ],
+   [
+    10,
+    49.4
+   ],
+   [
+    15,
+    66.3
+   ],
+   [
+    20,
+    99.1
+   ],
+   [
+    25,
+    162.9
+   ],
+   [
+    30,
+    195.7
+   ],
+   [
+    35,
+    203.1
+   ],
+   [
+    40,
+    204.5
+   ],
+   [
+    45,
+    204.8
+   ],
+   [
+    55,
+    204.8
+   ],
+   [
+    60,
+    204.5
+   ],
+   [
+    65,
+    203.1
+   ],
+   [
+    70,
+    195.7
+   ],
+   [
+    75,
+    162.9
+   ],
+   [
+    80,
+    99.1
+   ],
+   [
+    85,
+    66.3
+   ],
+   [
+    90,
+    49.4
+   ],
+   [
+    95,
+    40.1
+   ],
+   [
+    100,
+    37.0
+   ]
+  ],
+  "fout_n": [
+   [
+    0,
+    -10.4
+   ],
+   [
+    5,
+    -12.4
+   ],
+   [
+    10,
+    -16.8
+   ],
+   [
+    15,
+    -21.5
+   ],
+   [
+    20,
+    -23.8
+   ],
+   [
+    25,
+    -22.3
+   ],
+   [
+    30,
+    -17.1
+   ],
+   [
+    35,
+    -10.0
+   ],
+   [
+    40,
+    -3.8
+   ],
+   [
+    45,
+    -1.1
+   ],
+   [
+    55,
+    -1.1
+   ],
+   [
+    60,
+    -3.8
+   ],
+   [
+    65,
+    -10.0
+   ],
+   [
+    70,
+    -17.1
+   ],
+   [
+    75,
+    -22.3
+   ],
+   [
+    80,
+    -23.8
+   ],
+   [
+    85,
+    -21.5
+   ],
+   [
+    90,
+    -16.8
+   ],
+   [
+    95,
+    -12.4
+   ],
+   [
+    100,
+    -10.4
+   ]
+  ]
+ },
+ "activity": {
+  "lat": [
+   [
+    0,
+    0.45
+   ],
+   [
+    8,
+    0.7
+   ],
+   [
+    20,
+    0.85
+   ],
+   [
+    40,
+    0.85
+   ],
+   [
+    45,
+    0.8
+   ],
+   [
+    55,
+    0.62
+   ],
+   [
+    90,
+    0.5
+   ],
+   [
+    100,
+    0.45
+   ]
+  ],
+  "blade": [
+   [
+    0,
+    0.25
+   ],
+   [
+    20,
+    0.45
+   ],
+   [
+    40,
+    0.7
+   ],
+   [
+    45,
+    0.72
+   ],
+   [
+    55,
+    0.55
+   ],
+   [
+    90,
+    0.3
+   ],
+   [
+    100,
+    0.25
+   ]
+  ],
+  "infra": [
+   [
+    0,
+    0.35
+   ],
+   [
+    20,
+    0.5
+   ],
+   [
+    45,
+    0.5
+   ],
+   [
+    55,
+    0.42
+   ],
+   [
+    100,
+    0.35
+   ]
+  ],
+  "bic": [
+   [
+    0,
+    0.3
+   ],
+   [
+    15,
+    0.65
+   ],
+   [
+    35,
+    0.7
+   ],
+   [
+    45,
+    0.6
+   ],
+   [
+    55,
+    0.35
+   ],
+   [
+    100,
+    0.3
+   ]
+  ]
+ },
+ "readouts": [
+  "arm",
+  "elbow",
+  "blade"
+ ],
+ "readoutLabels": {
+  "arm": "Arm",
+  "blade": "Shoulder blade"
+ },
+ "labels": [
+  {
+   "text": "Lower corner of",
+   "text2": "the shoulder blade",
+   "anchor": "corner",
+   "dx": 185,
+   "dy": 8,
+   "align": "start"
+  },
+  {
+   "text": "Spine",
+   "anchor": "spine",
+   "dx": -30,
+   "dy": 34,
+   "align": "middle"
+  },
+  {
+   "text": "Crest of the hip bone",
+   "anchor": "crest",
+   "dx": 150,
+   "dy": -4,
+   "align": "start"
+  }
+ ],
+ "stageNote": "Seen from behind. Bar, handle and cable are in front of the body; biceps lies in front of the arm bone. Both are dashed where hidden.",
+ "phases": [
+  {
+   "from": 0,
+   "to": 45,
+   "name": "Pulling down",
+   "short": "Pull",
+   "joints": "Arm from about 165° from the side to about 30° to 35°; elbow from nearly straight to bent about 140°; shoulder blade turns down from about 55° to about 5°, slides about 3 cm towards the spine and 3.5 cm down.",
+   "active": "Latissimus shortens under load (concentric) and pulls the arm bone down and in. Lower and middle trapezius and the rhomboids turn the shoulder blade down and draw it back. Biceps bends the elbow. Rear deltoid and infraspinatus work behind the joint.",
+   "cite": "[6] attachments and actions, from memory; [1], [2], [3], [4] which muscles are active and how grips compare (whole movement and phases, not points in the range); [5] the rule for the shoulder blade, measured raising the arm, not in a pulldown. The shape of each activity curve and the shoulder blade's sliding are reasoned, not measured. Leverage worked out from the drawing (pulley straight above the middle of the bar; hand positions from 26 to 48 cm out tried)."
+  },
+  {
+   "from": 45,
+   "to": 55,
+   "name": "Bar at the chest",
+   "short": "",
+   "joints": "Bar at the top of the chest; elbows down and back.",
+   "active": "Shoulder blade drawn furthest down and back; trapezius and rhomboids hold it there.",
+   "cite": "Reasoned from the attachments [6]; not measured in anything read here."
+  },
+  {
+   "from": 55,
+   "to": 100,
+   "name": "Letting the bar up",
+   "short": "Return",
+   "joints": "Back to the arms overhead.",
+   "active": "The same muscles lengthen under load (eccentric), less active than when pulling.",
+   "cite": "[4] reports lower activity in the lowering phase for biceps and implies it for latissimus; [2] wide grip more active than narrow in this phase for latissimus and infraspinatus. Curve shape reasoned."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Lusk SJ, Hale BD, Russell DM. Grip width and forearm orientation effects on muscle activity during the lat pull-down. Journal of Strength and Conditioning Research 2010, pages 1895-1900. 12 men, 70% of one-repetition maximum; wide (carrying width) and narrow (shoulder width) grips, palms forward and back, bar in front of the head; surface EMG of latissimus dorsi, middle trapezius and biceps. Palms forward gave more latissimus activity than palms back; grip type made no difference to middle trapezius or biceps. Abstract read through the Europe PMC service.",
+   "url": "https://doi.org/10.1519/JSC.0b013e3181ddb0ab",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Andersen V, Fimland MS, Wiik E, Skoglund A, Saeterbakken AH. Effects of grip width on muscle strength and activation in the lat pull-down. Journal of Strength and Conditioning Research 2014, pages 1135-1142. 15 men, six-repetition maximum, pronated grips at 1, 1.5 and 2 times shoulder width; similar latissimus, trapezius and infraspinatus activity over the whole movement; in the lowering phase wide more than narrow for latissimus and infraspinatus; medium more biceps than narrow when pulling. Abstract read through the Europe PMC service.",
+   "url": "https://doi.org/10.1097/JSC.0000000000000232",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Signorile JF, Zink AJ, Szwed SP. A comparative electromyographical investigation of muscle utilization patterns using various hand positions during the lat pull-down. Journal of Strength and Conditioning Research 2002;16:539-546. 10 men, 10-repetition maximum; close grip, palms-back grip, wide grip in front of and behind the head; latissimus most active with the wide grip in front of the head when pulling and when lowering; rear deltoid more active with the close grip than the wide grips when lowering. Abstract read through the Europe PMC service.",
+   "url": "https://doi.org/10.1519/1533-4287(2002)016<0539:aceiom>2.0.co;2",
+   "checked": true
+  },
+  {
+   "n": 4,
+   "text": "Buonsenso A and others. Electromyographic analysis of back muscle activation during lat pulldown exercise: effects of grip variations and forearm orientation. Journal of Functional Morphology and Kinesiology 2025;10:345. 40 trained men, 70% of one-repetition maximum, seven variants (wide 1.5 times shoulder width and narrow at shoulder width; palms forward, facing each other or back; trunk upright or leaned back 30°); latissimus, rear deltoid, biceps, middle and lower trapezius, infraspinatus; no significant difference between variants except rear deltoid (wide palms forward leaned back more than wide palms forward or wide neutral). Latissimus about 45% to 50% of maximum over the whole movement and 56% to 62% when pulling; a substantial reduction in biceps when lowering. Did not measure shoulder blade movement or where in the range activity peaked. Abstract read through the Europe PMC service; full-text page read through a page-fetch tool (summary).",
+   "url": "https://doi.org/10.3390/jfmk10030345",
+   "checked": true
+  },
+  {
+   "n": 5,
+   "text": "McClure PW, Michener LA, Sennett BJ, Karduna AR. Direct 3-dimensional measurement of scapular kinematics during dynamic movements in vivo. Journal of Shoulder and Elbow Surgery 2001;10:269-277. Pins in the shoulder blade, 8 people; upward rotation 50° (SD 4.8) in the plane of the shoulder blade; little in the first 30°; the rate of upward rotation increases at the extreme of elevation. Full text read.",
+   "url": "https://pages.uoregon.edu/biomech/obl/articles/2001_mcclure_jses2001.pdf",
+   "checked": true
+  },
+  {
+   "n": 6,
+   "text": "Attachments, routes and actions (latissimus dorsi, teres major, trapezius, rhomboids, deltoid, infraspinatus, teres minor, biceps): standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System). From memory.",
+   "url": "",
+   "checked": false
+  },
+  {
+   "n": 7,
+   "text": "Prinold JA, Bull AM. Scapula kinematics of pull-up techniques: avoiding impingement risk with training changes. Journal of Science and Medicine in Sport 2016;19:629-635. 11 people, skin-fixed tracking of the shoulder blade in three pull-up techniques; the patterns differed between techniques, and the wide grip had a smaller range of the shoulder blade sliding forwards and back. Abstract read through the Europe PMC service (no angles in it); the full text could not be opened.",
+   "url": "https://doi.org/10.1016/j.jsams.2015.08.002",
+   "checked": true
+  }
+ ],
+ "simplified": [
+  "The wide grip moves in the plane of the picture. In the close grip the elbows come down in front of the body; that movement is out of the page, so the upper arm and forearm are drawn shortened by how far they point forwards. Their angles come from a simple model (elbows coming down in a plane about 15° to 20° out from straight forwards, hands close together, about 8 to 16 cm apart in the drawing), not from measurement.",
+  "The shoulder blade turns by a rule taken from raising a straight arm [5]: hardly at all in the first 25° to 30°, then 0.4° for each degree of arm lift. No pulldown measurement of the shoulder blade was read; a pull-up study shows the pattern depends on technique [7]. The sliding towards the spine (about 3 cm) and down (about 3.5 cm) is reasoned, not measured. Tilting of the shoulder blade, and its sliding round the curved chest wall, are left out.",
+  "The latissimus is drawn as one flat fan from the mid-back, lower back and hip crest to the inner edge of the arm bone. Its slips from the lower ribs and the lower corner of the shoulder blade, and the twist in its tendon, are left out. Teres major is not drawn separately.",
+  "Middle trapezius and the rhomboids beneath it share one colour and one activity bar; the upper trapezius is not drawn.",
+  "The activity bars are relative (low, moderate, high). The studies read compare whole movements, or pulling against lowering; none gives activity at each point of the pull. The curves are reasoned. The two grips are drawn the same because the studies found little or no measurable difference [1] [2] [4]; the rear deltoid is drawn lower than the latissimus, which is not from a measurement.",
+  "The arm bone's turning on its own axis, and the forearm turning palms forward or palms facing, are out of the page and are not shown.",
+  "The cable is drawn straight up from the middle of the bar. A pulley set further forward, or leaning back, changes the direction of the pull and the leverage figures."
+ ],
+ "swole": {
+  "R05": "wide",
+  "R04": "narrow"
+ },
+ "checked": false
+}
