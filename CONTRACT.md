@@ -22,6 +22,7 @@ ANAT.rigs['<rig-name>'] = function (svg, data, opt) {
 - `update` must be pure in `t`: the same `t` and variant give the same drawing, so that scrubbing is exact.
 - Adjacent positions must not jump: `tests/` steps through 400 positions and fails on a jump.
 - Everything a rig draws moves in the plane of the page.  Movement out of the page needs a second rig (a second view).
+- `ANAT.fan(originPts, insertionPts, opts)` in `docs/js/fan.js` draws a fan-shaped muscle (pectoral, deltoid, latissimus, trapezius, gluteal): fibres from a broad origin line to a narrow insertion, area roughly constant; `fanPair` mirrors `musclePair`.  `ANAT.crossing(parent, colour)` draws the ring where a muscle or tendon crosses a joint.
 - Helpers on `ANAT`: `s` (make an SVG element), `mkTrack` (smooth curve through keyframes, no overshoot), `ribbon` (a muscle as a ribbon along a centre line: tendon, belly, tendon; the belly keeps its volume), `musclePair`, `rotM`/`trM`/`mulM`/`ap`/`mstr` (2D transforms), `closedSpline`, `mixC`/`mixCHex`.
 - Scale: about 4.8 px to the centimetre in limb rigs (humerus 150 px); about 1 px to the millimetre in foot rigs.  Bones `#e6e4df` with edge `#98958e`; flesh `#f6f5f2` with edge `#d2cfc8`.
 
@@ -47,6 +48,7 @@ ANAT.rigs['<rig-name>'] = function (svg, data, opt) {
 | `tracks` | Joint angles and other curves as keyframes `[[percent, value], ...]`, 0 and 100 included, first and last values equal.  A track that is a position travelled once and used only for part of the loop (the centre of pressure in walking) is exempt, and is named in the checker's allow-list |
 | `activity` | Activity curves as keyframes, 0 to 1 |
 | `readouts` | Keys of the readout line under the key |
+| `readoutLabels` | Optional map from readout key to the label shown, for keys the player does not already know |
 | `labels` | Optional labels drawn on the picture |
 | `stageNote` | Optional line under the controls |
 | `evidence` | Optional box: `{claim, for[], against[], verdict}` |

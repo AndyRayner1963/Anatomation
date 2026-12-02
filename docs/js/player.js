@@ -56,7 +56,7 @@ function player(app,A,vStart){
     now.textContent=A.phases[ph].name+' · '+Math.round(t)+'%';
     headEl.style.left=(st.t*100)+'%';scrub.setAttribute('aria-valuenow',Math.round(t));scrub.setAttribute('aria-valuetext',A.phases[ph].name+', '+Math.round(t)+' percent');
     for(var k in keyRows){var a=o.act[k]||0;keyRows[k].bar.style.width=Math.round(a*100)+'%';keyRows[k].lv.textContent=level(a);}
-    readLine.textContent=(A.readouts||[]).map(function(k){return READ[k]+' '+o.read[k];}).join('  ·  ');
+    readLine.textContent=(A.readouts||[]).map(function(k){return ((A.readoutLabels||{})[k]||READ[k]||k)+' '+o.read[k];}).join('  ·  ');
     pbtn.innerHTML=st.playing?ICON.pause:ICON.play;pbtn.setAttribute('aria-label',st.playing?'Pause':'Play');
     window.__anat={t:t,phase:A.phases[ph].name,frames:(window.__anat&&window.__anat.frames)||[],read:o.read};
   }
