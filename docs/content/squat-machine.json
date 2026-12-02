@@ -1,0 +1,420 @@
+{
+ "id": "squat-machine",
+ "title": "Squat Machine",
+ "subtitle": "How far the ankle bends at the bottom, and what foot position changes",
+ "categories": [
+  "Legs",
+  "Foot and Ankle"
+ ],
+ "exercises": [
+  "Hack squat",
+  "Squat machine"
+ ],
+ "rig": "leg-side",
+ "view": "Left leg from the inside.",
+ "loopSeconds": 5,
+ "thumbAt": 47,
+ "brief": "Back on a pad, feet on a plate. Watch how far the ankle bends at the bottom, and how foot position changes it.",
+ "summary": [
+  "In a back-supported squat machine (a hack squat type) your back rests on a pad that slides on a rail, and your feet stay flat on a fixed plate. Because the foot cannot move, the angles of hip, knee and ankle depend on each other, and on where the feet sit on the plate. The drawing works out the ankle angle from the knee angle and the foot position.",
+  "The quadriceps, the four muscles on the front of the thigh, straighten the knee. Three of them, the vasti, cross only the knee. The fourth, rectus femoris, starts on the front lower spine of the hip bone and so crosses the hip as well. In a model study of nine strength-trained adults doing maximal flywheel squats, the three vasti carried by far the largest forces, up to about 3.5 times body weight in the biggest of them, vastus lateralis, near the bottom; rectus femoris carried about 1.2 times body weight [1]. In older work on ten men, quadriceps activity in the squat and leg press was greatest with the knee near fully bent [2].",
+  "Gluteus maximus, the large buttock muscle, straightens the hip. It carried about 0.73 times body weight in the squat in that model study [1]. Because the pad holds the back, the trunk cannot lean forward as in a free squat, so the hip bends less for the same depth. How that changes gluteus maximus in a hack squat was not found in the studies read here.",
+  "Soleus, the deep calf muscle that crosses only the ankle, carried about 1.7 times body weight in the squat, while gastrocnemius, which starts above the knee and slackens as the knee bends, carried almost nothing [1]. The plate pushes on the sole ahead of the ankle, so the calf muscles must work to keep the foot from rolling forward.",
+  "The ankle must bend foot-up (dorsiflexion) as the knee travels forward over the foot. At the bottom of a free flywheel squat the mean was 42° (knee 98°, hip 81°) [1]. The drawing shows how foot position changes this on a machine. With the feet under the hips the shin leans well forward, and the ankle bends about 33° at the bottom. With the feet pushed forward the shin stays more upright, and the ankle bends about 13°, but the hip bends further (about 90° against 70°). This is the geometry of the drawn machine, not a measurement.",
+  "No study of the hack squat itself was found. A guided-bar machine (Smith machine) squat gave lower muscle activity than a free squat in six people, notably in gastrocnemius, biceps femoris (a hamstring) and vastus medialis [3]. A hack squat is a different machine, so that finding is a pointer, not a result for this one."
+ ],
+ "structures": [
+  {
+   "id": "vasti",
+   "name": "Quadriceps, three vasti",
+   "latin": "Mm. vastus lateralis, medialis et intermedius",
+   "colour": "#c0504d",
+   "act": "quad"
+  },
+  {
+   "id": "rectus_femoris",
+   "name": "Rectus femoris",
+   "latin": "M. rectus femoris",
+   "colour": "#d0872a",
+   "act": "rf"
+  },
+  {
+   "id": "gluteus_max",
+   "name": "Gluteus maximus",
+   "latin": "M. gluteus maximus",
+   "colour": "#4f63c6",
+   "act": "glute"
+  },
+  {
+   "id": "soleus",
+   "name": "Soleus",
+   "latin": "M. soleus",
+   "colour": "#3a9a9a",
+   "act": "soleus"
+  },
+  {
+   "id": "gastrocnemius",
+   "name": "Gastrocnemius",
+   "latin": "M. gastrocnemius",
+   "colour": "#8a5fb0",
+   "act": "gastroc"
+  }
+ ],
+ "drawOrder": [
+  "soleus",
+  "gastrocnemius",
+  "gluteus_max",
+  "vasti",
+  "rectus_femoris"
+ ],
+ "variantLabel": "Feet",
+ "variants": [
+  {
+   "id": "under",
+   "label": "Under hips",
+   "pose": {
+    "mode": "fixed-foot",
+    "foot": [
+     232,
+     375
+    ],
+    "footAngle": -15,
+    "hip": [
+     70,
+     60
+    ],
+    "hipDir": 70,
+    "trunk": -20,
+    "props": [
+     "back-pad",
+     "foot-plate",
+     "rail"
+    ],
+    "forceText": "plate push"
+   },
+   "gain": {},
+   "note": "Feet on the lower part of the plate, close to the line of the back pad. The shin leans well forward: the ankle bends about 33° foot-up at the bottom, knee about 108°, hip about 70°. Drawn from the machine geometry; no study of foot position in a hack squat was found, so the muscle bars are the same as for the other version."
+  },
+  {
+   "id": "forward",
+   "label": "Forward",
+   "pose": {
+    "mode": "fixed-foot",
+    "foot": [
+     285,
+     375
+    ],
+    "footAngle": -15,
+    "hip": [
+     70,
+     60
+    ],
+    "hipDir": 70,
+    "trunk": -20,
+    "props": [
+     "back-pad",
+     "foot-plate",
+     "rail"
+    ],
+    "forceText": "plate push"
+   },
+   "gain": {},
+   "note": "Feet further forward on the plate. The shin stays more upright: the ankle bends about 13° foot-up at the bottom, but the hip bends further, about 90°. Drawn from the machine geometry; muscle bars are the same as for the other version because no study of this was found."
+  }
+ ],
+ "tracks": {
+  "knee": [
+   [
+    0,
+    10
+   ],
+   [
+    40,
+    108
+   ],
+   [
+    50,
+    108
+   ],
+   [
+    90,
+    10
+   ],
+   [
+    100,
+    10
+   ]
+  ],
+  "force": [
+   [
+    0,
+    0.9
+   ],
+   [
+    45,
+    1.1
+   ],
+   [
+    100,
+    0.9
+   ]
+  ],
+  "cop": [
+   [
+    0,
+    0.45
+   ],
+   [
+    45,
+    0.35
+   ],
+   [
+    100,
+    0.45
+   ]
+  ]
+ },
+ "activity": {
+  "quad": [
+   [
+    0,
+    0.3
+   ],
+   [
+    20,
+    0.6
+   ],
+   [
+    40,
+    0.95
+   ],
+   [
+    47,
+    1
+   ],
+   [
+    55,
+    0.92
+   ],
+   [
+    75,
+    0.55
+   ],
+   [
+    90,
+    0.35
+   ],
+   [
+    100,
+    0.3
+   ]
+  ],
+  "rf": [
+   [
+    0,
+    0.2
+   ],
+   [
+    20,
+    0.4
+   ],
+   [
+    40,
+    0.6
+   ],
+   [
+    47,
+    0.65
+   ],
+   [
+    55,
+    0.62
+   ],
+   [
+    75,
+    0.4
+   ],
+   [
+    90,
+    0.25
+   ],
+   [
+    100,
+    0.2
+   ]
+  ],
+  "glute": [
+   [
+    0,
+    0.12
+   ],
+   [
+    20,
+    0.3
+   ],
+   [
+    40,
+    0.52
+   ],
+   [
+    47,
+    0.58
+   ],
+   [
+    60,
+    0.58
+   ],
+   [
+    80,
+    0.32
+   ],
+   [
+    100,
+    0.12
+   ]
+  ],
+  "soleus": [
+   [
+    0,
+    0.35
+   ],
+   [
+    20,
+    0.6
+   ],
+   [
+    40,
+    0.8
+   ],
+   [
+    47,
+    0.85
+   ],
+   [
+    60,
+    0.85
+   ],
+   [
+    85,
+    0.5
+   ],
+   [
+    100,
+    0.35
+   ]
+  ],
+  "gastroc": [
+   [
+    0,
+    0.25
+   ],
+   [
+    30,
+    0.12
+   ],
+   [
+    47,
+    0.08
+   ],
+   [
+    70,
+    0.14
+   ],
+   [
+    90,
+    0.25
+   ],
+   [
+    100,
+    0.25
+   ]
+  ]
+ },
+ "readouts": [
+  "hip",
+  "knee",
+  "ankle"
+ ],
+ "readoutLabels": {
+  "hip": "Hip",
+  "knee": "Knee"
+ },
+ "phases": [
+  {
+   "from": 0,
+   "to": 40,
+   "name": "Lowering",
+   "short": "Lower",
+   "joints": "Knee about 10° to 108° bent; hip from about 17° to 70° bent (feet under hips); ankle from about 12° foot-down to 33° foot-up.",
+   "active": "Quadriceps and gluteus maximus lengthen under load (eccentric). Vasti carry slightly more force when lowering than when pushing. Soleus builds up as the shin leans forward; gastrocnemius is slack.",
+   "cite": "Vasti slightly higher eccentric, rectus femoris and gluteus maximus slightly higher concentric [1]. Joint angles come from the drawn machine; the 98° knee and 42° ankle in [1] were for a free squat."
+  },
+  {
+   "from": 40,
+   "to": 50,
+   "name": "Bottom",
+   "short": "Bottom",
+   "joints": "Knee about 108°, hip about 70° (feet under hips; about 90° with feet forward), ankle about 33° foot-up (about 13° with feet forward).",
+   "active": "The change from lowering to pushing. Quadriceps at their highest, soleus carries about 1.7 times body weight, gastrocnemius almost nothing.",
+   "cite": "Quadriceps greatest near full knee bend [2]; muscle forces at the bottom of a flywheel squat [1]. The size of the effort is from that study, applied to the machine by assumption."
+  },
+  {
+   "from": 50,
+   "to": 90,
+   "name": "Pushing",
+   "short": "Push",
+   "joints": "Knee about 108° back to 10°; hip, knee and ankle straighten together.",
+   "active": "Quadriceps highest early in the push, then falling. Gluteus maximus works at the hip. Soleus stays active until the ankle is nearly level. Gastrocnemius rises a little as the knee straightens.",
+   "cite": "Quadriceps and gluteus maximus pattern [1][2]. Gastrocnemius rising near the top: from memory, as in the leg press, not read for a squat."
+  },
+  {
+   "from": 90,
+   "to": 100,
+   "name": "Top",
+   "short": "",
+   "joints": "Knee about 10° short of straight; ankle about 12° foot-down (feet under hips).",
+   "active": "Low activity everywhere. Stopping short of a locked knee is common advice.",
+   "cite": "From memory."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Sjöberg M and others. Comparison of joint and muscle biomechanics in maximal flywheel squat and leg press. Frontiers in Sports and Active Living 2021;3:686335. Nine adults; motion capture and a musculoskeletal model. Squat peak angles: ankle 42 ± 8° dorsiflexion, knee 98 ± 5°, hip 81 ± 13°. Muscle forces near the bottom (times body weight): vastus lateralis 3.5, vastus medialis 1.5, vastus intermedius 0.89, rectus femoris 1.2, gluteus maximus 0.73, soleus 1.7, gastrocnemius 0.11. Full text read (tables 2 to 4).",
+   "url": "https://doi.org/10.3389/fspor.2021.686335",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Escamilla RF, Fleisig GS, Zheng N, Barrentine SW, Wilk KE, Andrews JR. Biomechanics of the knee during closed kinetic chain and open kinetic chain exercises. Medicine and Science in Sports and Exercise 1998;30(4):556-569. Ten men; squat, leg press, knee extension. Quadriceps activity greatest in the closed-chain exercises with the knee near full flexion. Abstract read.",
+   "url": "https://doi.org/10.1097/00005768-199804000-00014",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Schwanbeck S, Chilibeck PD, Binsted G. A comparison of free weight squat to Smith machine squat using electromyography. Journal of Strength and Conditioning Research 2009;23(9):2588-2591. Six participants. Abstract read. A guided-bar machine, not a hack squat.",
+   "url": "https://doi.org/10.1519/JSC.0b013e3181b1b181",
+   "checked": true
+  },
+  {
+   "n": 4,
+   "text": "Attachments and actions of the muscles drawn, and the drawn machine's geometry (pad slope, plate slope): standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System) and general knowledge. From memory.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "Activity bars are relative (low, moderate, high), shaped from one model study of a free flywheel squat [1] and an older study of the squat and leg press [2]. They are not measurements of this machine, and the two foot positions share the same bars.",
+  "No study of the hack squat or of foot position on a squat machine was found. The ankle, knee and hip angles come from the drawn machine (pad leaning back about 20° from upright, plate sloping about 15°); real machines differ, and so will the angles.",
+  "The drawn hip bends to about 70° (feet under hips) or 90° (feet forward) at the bottom. The free squat in [1] reached 81° on average, with a trunk free to lean forward, so the figures are not directly comparable.",
+  "The ankle bends 33° or 13° foot-up at the bottom in the drawing, against a mean of 42° in the free squat [1]. How far the ankle really bends varies a lot between people.",
+  "The arrow shows the plate pushing on the sole a little ahead of the ankle. Its position and size are illustrative.",
+  "Gluteus maximus lies on the outer side of the hip. From the inside it would be hidden by the pelvis, so it is drawn as if seen through.",
+  "The hip is drawn sliding along the pad's line; in reality the pelvis may tilt or lift off the pad at the bottom, which this side view does not show.",
+  "Bones are simplified. The kneecap slides round the end of the thigh bone by a fixed rule, and the foot is drawn as rigid blocks."
+ ],
+ "swole": {
+  "Q05": "under"
+ },
+ "checked": false
+}

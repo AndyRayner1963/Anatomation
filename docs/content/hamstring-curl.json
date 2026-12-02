@@ -1,0 +1,287 @@
+{
+ "id": "hamstring-curl",
+ "title": "Seated Hamstring Curl",
+ "subtitle": "The bent hip stretches the hamstrings while they bend the knee",
+ "categories": [
+  "Legs"
+ ],
+ "exercises": [
+  "Seated leg curl"
+ ],
+ "rig": "leg-side",
+ "view": "Left leg from the inside.",
+ "loopSeconds": 5,
+ "thumbAt": 48,
+ "brief": "Sitting bends the hip, which stretches the hamstrings before they bend the knee. Gastrocnemius helps from behind.",
+ "summary": [
+  "In the seated leg curl you sit with a pad holding the thigh down and a second pad on the back of the lower leg, and you bend the knee against the load. The hip stays bent at about 90° all the way through, and the hamstrings do the work of bending the knee.",
+  "The hamstrings are three muscles at the back of the thigh: semitendinosus, semimembranosus and the long head of biceps femoris. They start on the sitting bone (ischial tuberosity) and cross the back of both the hip and the knee, so they straighten the hip and bend the knee. Sitting with the hip bent stretches them at the hip before they start to work at the knee; lying face down, with the hip nearly straight, does not. A fourth part, the short head of biceps femoris, starts on the thigh bone and crosses only the knee [1].",
+  "A 12-week training study compared the two positions in 20 untrained young adults. Each person trained one leg on a seated curl (hip about 90° bent) and the other on a lying curl (hip about 30° bent), with the knee moving between straight and 90° bent. The seated leg gained more hamstring muscle (about 14% against 9% for the whole group), and the extra gain was in the three muscles that cross the hip, not in the short head [1]. The authors put this down to training at longer muscle lengths.",
+  "Gastrocnemius, the larger calf muscle, starts on the back of the thigh bone just above the knee and ends on the heel bone through the Achilles tendon. It crosses the back of the knee, so it also bends the knee. In nine men on a dynamometer (a machine that measures turning effort at a joint), the knee bending effort was higher with the foot held fully foot-up (dorsiflexion) than fully foot-down (plantarflexion), at all three speeds tested. A computer model of the same task agreed: pulling the foot up lengthens gastrocnemius, which puts it on a better part of its force-length curve [2]. The three variants show the ankle neutral, foot-up and foot-down.",
+  "No source read for this page measured where in the range each muscle is most active, so the bars follow general expectation, not data. The bars show the hamstrings working throughout, and gastrocnemius most active early, when the knee is straight and the muscle is long, then slackening as the knee bends."
+ ],
+ "structures": [
+  {
+   "id": "hamstrings",
+   "name": "Hamstrings",
+   "latin": "Mm. semitendinosus, semimembranosus et biceps femoris",
+   "colour": "#4e9a5a",
+   "act": "ham"
+  },
+  {
+   "id": "gastrocnemius",
+   "name": "Gastrocnemius",
+   "latin": "M. gastrocnemius",
+   "colour": "#8a5fb0",
+   "act": "gastroc"
+  }
+ ],
+ "variantLabel": "Ankle",
+ "variants": [
+  {
+   "id": "neutral",
+   "label": "Neutral",
+   "pose": {
+    "mode": "open",
+    "hip": [
+     70,
+     215
+    ],
+    "trunk": -8,
+    "hipFlex": 90,
+    "props": [
+     "seat",
+     "thigh-pad",
+     "ankle-pad"
+    ],
+    "seatLen": 125,
+    "thighPadAt": 120,
+    "ankle": 0,
+    "frame": [
+     0,
+     55,
+     400,
+     310
+    ]
+   },
+   "gain": {},
+   "note": "Foot at a right angle to the shin. The usual way to sit on the machine. Hip about 90° bent, knee 0° to 90°, as in the training study [1]."
+  },
+  {
+   "id": "up",
+   "label": "Foot up",
+   "pose": {
+    "mode": "open",
+    "hip": [
+     70,
+     215
+    ],
+    "trunk": -8,
+    "hipFlex": 90,
+    "props": [
+     "seat",
+     "thigh-pad",
+     "ankle-pad"
+    ],
+    "seatLen": 125,
+    "thighPadAt": 120,
+    "ankle": 15
+   },
+   "gain": {
+    "gastrocnemius": 1.3
+   },
+   "note": "Foot pulled up (drawn at 15°, an illustrative figure). Gastrocnemius is longer and in the study the knee bent harder in this position [2]. The size of the bar change is a guess; only its direction comes from the study."
+  },
+  {
+   "id": "down",
+   "label": "Foot down",
+   "pose": {
+    "mode": "open",
+    "hip": [
+     70,
+     215
+    ],
+    "trunk": -8,
+    "hipFlex": 90,
+    "props": [
+     "seat",
+     "thigh-pad",
+     "ankle-pad"
+    ],
+    "seatLen": 125,
+    "thighPadAt": 120,
+    "ankle": -25
+   },
+   "gain": {
+    "gastrocnemius": 0.6
+   },
+   "note": "Foot pointed down (drawn at 25°, an illustrative figure). Gastrocnemius is slacker and contributed less to knee bending in the study [2]. The size of the bar change is a guess; only its direction comes from the study."
+  }
+ ],
+ "tracks": {
+  "knee": [
+   [
+    0,
+    0
+   ],
+   [
+    40,
+    90
+   ],
+   [
+    50,
+    90
+   ],
+   [
+    90,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ]
+ },
+ "activity": {
+  "ham": [
+   [
+    0,
+    0.5
+   ],
+   [
+    20,
+    0.8
+   ],
+   [
+    40,
+    0.95
+   ],
+   [
+    50,
+    1
+   ],
+   [
+    70,
+    0.75
+   ],
+   [
+    90,
+    0.5
+   ],
+   [
+    100,
+    0.5
+   ]
+  ],
+  "gastroc": [
+   [
+    0,
+    0.45
+   ],
+   [
+    25,
+    0.4
+   ],
+   [
+    40,
+    0.2
+   ],
+   [
+    50,
+    0.2
+   ],
+   [
+    75,
+    0.35
+   ],
+   [
+    100,
+    0.45
+   ]
+  ]
+ },
+ "readouts": [
+  "hip",
+  "knee",
+  "gastroc"
+ ],
+ "readoutLabels": {
+  "hip": "Hip",
+  "knee": "Knee",
+  "gastroc": "Gastrocnemius"
+ },
+ "phases": [
+  {
+   "from": 0,
+   "to": 40,
+   "name": "Bending",
+   "short": "Curl",
+   "joints": "Knee 0° to 90° bent; hip held about 90° bent.",
+   "active": "Hamstrings shorten at the knee (concentric work) while the bent hip keeps them stretched at the other end. Gastrocnemius helps most at the start, when it is long, and least as the knee bends and the muscle shortens.",
+   "cite": "Knee range and hip angle from [1]. Gastrocnemius helping to bend the knee, and more with the foot up, from [2]. Which part of the range is hardest was not found: bar shapes are from memory of muscle length and force, not from a study."
+  },
+  {
+   "from": 40,
+   "to": 50,
+   "name": "Fully bent",
+   "short": "Top",
+   "joints": "Knee about 90° bent; hip about 90° bent.",
+   "active": "The hamstrings are at their shortest at the knee but still held long at the hip. Gastrocnemius is shortened at the knee and can add little.",
+   "cite": "Angles from [1]. Muscle lengths follow from the attachments (standard anatomy, from memory [3]); the activity levels are not measured."
+  },
+  {
+   "from": 50,
+   "to": 90,
+   "name": "Straightening",
+   "short": "Return",
+   "joints": "Knee 90° back to 0°; hip about 90° bent.",
+   "active": "The hamstrings lengthen under load (eccentric work) and control the return. Gastrocnemius lengthens with them.",
+   "cite": "Eccentric control and activity levels from memory [3]; no source read measured the return phase."
+  },
+  {
+   "from": 90,
+   "to": 100,
+   "name": "Start",
+   "short": "",
+   "joints": "Knee about 0° (straight); hip about 90° bent.",
+   "active": "Both muscles are at their longest. Hamstrings hold the weight lightly before the next repetition.",
+   "cite": "Angles from [1]; levels from memory [3]."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Maeo S and others. Greater hamstrings muscle hypertrophy but similar damage protection after training at long versus short muscle lengths. Medicine and Science in Sports and Exercise (online 2020). Twenty untrained adults; 12 weeks, one leg trained on a seated curl (hip about 90°) and one on a lying curl (hip about 30°), knee 0° to 90°; MRI muscle volume. Article opened and read through a page-summary tool; figures are as that summary gave them and were not checked against the paper's tables.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7969179",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Gallucci JG, Challis JH. Examining the role of the gastrocnemius during the leg curl exercise. Journal of Applied Biomechanics 2002;18(1):15-27. Nine men on a dynamometer at 30, 75 and 150 degrees per second, ankle braced fully dorsiflexed or fully plantar-flexed; computer model. Abstract read; it reports knee moments only, no electromyography.",
+   "url": "https://doi.org/10.1123/jab.18.1.15",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Attachments and actions of the hamstrings and gastrocnemius, and their changes in length with joint angle: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System). From memory.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "Activity bars are relative (low, moderate, high). No source read here measured hamstring or gastrocnemius activity through the range of a seated curl, so the shapes are from memory of how muscle length affects force, not from measurements.",
+  "The training study [1] shows more hamstring growth after seated curls than lying curls. It is a study of muscle growth, not of activity; it does not show which part of the range the muscles work hardest in.",
+  "The variants differ in direction only. The ankle angles drawn (15° foot-up, 25° foot-down) and the size of the gastrocnemius bar change are illustrative; the study used the foot braced at its limits [2] and gave no activity figures in the abstract read.",
+  "The drawing treats the thigh as fixed by the thigh pad and the pelvis as fixed against the seat. The drawn hip angle is set to the 90° of the study [1]; real machines vary with the seat back and the pad position.",
+  "The short head of biceps femoris, which crosses only the knee, is drawn as part of the hamstrings.",
+  "Bones are simplified. The kneecap moves by a fixed rule, and the foot is drawn as rigid blocks."
+ ],
+ "swole": {
+  "P01": "neutral"
+ },
+ "checked": false,
+ "drawOrder": [
+  "gastrocnemius",
+  "hamstrings"
+ ]
+}

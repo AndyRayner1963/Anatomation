@@ -2,6 +2,429 @@
  "schema": 1,
  "families": [
   {
+   "id": "gait-cycle",
+   "state": "live",
+   "title": "Walking: One Step of One Foot",
+   "categories": [
+    "Foot and Ankle",
+    "Walking"
+   ],
+   "exercises": [
+    "Walking"
+   ],
+   "muscles": [
+    "Tibialis posterior",
+    "Plantar fascia",
+    "Calf and Achilles tendon"
+   ],
+   "latin": [
+    "M. tibialis posterior",
+    "Aponeurosis plantaris",
+    "M. triceps surae, tendo calcaneus"
+   ],
+   "rig": "foot-inside",
+   "file": "content/gait-cycle.json",
+   "swole": [],
+   "thumbAt": 46
+  },
+  {
+   "id": "gait-behind",
+   "state": "live",
+   "title": "Walking From Behind: Heel Tilt",
+   "categories": [
+    "Foot and Ankle",
+    "Walking"
+   ],
+   "exercises": [
+    "Walking"
+   ],
+   "muscles": [
+    "Tibialis posterior",
+    "Peroneus longus",
+    "Calf and Achilles tendon"
+   ],
+   "latin": [
+    "M. tibialis posterior",
+    "M. fibularis (peroneus) longus",
+    "M. triceps surae, tendo calcaneus"
+   ],
+   "rig": "foot-behind",
+   "file": "content/gait-behind.json",
+   "swole": [],
+   "thumbAt": 20
+  },
+  {
+   "id": "gait-underneath",
+   "state": "live",
+   "title": "Walking From Underneath: Pressure Path",
+   "categories": [
+    "Foot and Ankle",
+    "Walking"
+   ],
+   "exercises": [
+    "Walking"
+   ],
+   "muscles": [
+    "Plantar fascia",
+    "Tibialis posterior",
+    "Peroneus longus"
+   ],
+   "latin": [
+    "Aponeurosis plantaris",
+    "M. tibialis posterior",
+    "M. fibularis (peroneus) longus"
+   ],
+   "rig": "foot-under",
+   "file": "content/gait-underneath.json",
+   "swole": [],
+   "thumbAt": 40
+  },
+  {
+   "id": "tibialis-posterior",
+   "state": "live",
+   "title": "Tibialis Posterior: Route and Arch Support",
+   "categories": [
+    "Foot and Ankle"
+   ],
+   "exercises": [
+    "Standing",
+    "Heel raise"
+   ],
+   "muscles": [
+    "Tibialis posterior",
+    "Plantar fascia",
+    "Calf and Achilles tendon"
+   ],
+   "latin": [
+    "M. tibialis posterior",
+    "Aponeurosis plantaris",
+    "M. triceps surae, tendo calcaneus"
+   ],
+   "rig": "foot-inside",
+   "file": "content/tibialis-posterior.json",
+   "swole": [],
+   "thumbAt": 50
+  },
+  {
+   "id": "tibialis-posterior-underneath",
+   "state": "live",
+   "title": "Tibialis Posterior Under the Foot",
+   "categories": [
+    "Foot and Ankle"
+   ],
+   "exercises": [
+    "Standing"
+   ],
+   "muscles": [
+    "Tibialis posterior",
+    "Peroneus longus",
+    "Plantar fascia"
+   ],
+   "latin": [
+    "M. tibialis posterior",
+    "M. fibularis (peroneus) longus",
+    "Aponeurosis plantaris"
+   ],
+   "rig": "foot-under",
+   "file": "content/tibialis-posterior-underneath.json",
+   "swole": [],
+   "thumbAt": 50
+  },
+  {
+   "id": "plantar-fascia-windlass",
+   "state": "live",
+   "title": "Plantar Fascia and the Windlass",
+   "categories": [
+    "Foot and Ankle"
+   ],
+   "exercises": [
+    "Standing toe lift",
+    "Heel raise"
+   ],
+   "muscles": [
+    "Plantar fascia",
+    "Calf and Achilles tendon",
+    "Tibialis posterior"
+   ],
+   "latin": [
+    "Aponeurosis plantaris",
+    "M. triceps surae, tendo calcaneus",
+    "M. tibialis posterior"
+   ],
+   "rig": "foot-inside",
+   "file": "content/plantar-fascia-windlass.json",
+   "swole": [],
+   "thumbAt": 45
+  },
+  {
+   "id": "ankle-tendons-inside",
+   "state": "live",
+   "title": "Tendons Crossing the Ankle: Foot Up and Down",
+   "categories": [
+    "Foot and Ankle"
+   ],
+   "exercises": [
+    "Lifting and pointing the foot"
+   ],
+   "muscles": [
+    "Tibialis anterior",
+    "Long toe extensors",
+    "Tibialis posterior",
+    "Long toe flexors",
+    "Peroneals (far side)",
+    "Calf and Achilles tendon"
+   ],
+   "latin": [
+    "M. tibialis anterior",
+    "Mm. extensor hallucis longus et extensor digitorum longus",
+    "M. tibialis posterior",
+    "Mm. flexor hallucis longus et flexor digitorum longus",
+    "Mm. fibularis (peroneus) longus et brevis",
+    "M. triceps surae, tendo calcaneus"
+   ],
+   "rig": "foot-inside",
+   "file": "content/ankle-tendons-inside.json",
+   "swole": [],
+   "thumbAt": 58
+  },
+  {
+   "id": "ankle-tendons-behind",
+   "state": "live",
+   "title": "Tendons Crossing the Ankle: Tilting In and Out",
+   "categories": [
+    "Foot and Ankle"
+   ],
+   "exercises": [
+    "Tilting the heel in and out"
+   ],
+   "muscles": [
+    "Tibialis posterior",
+    "Long toe flexors",
+    "Calf and Achilles tendon",
+    "Peroneus longus",
+    "Peroneus brevis"
+   ],
+   "latin": [
+    "M. tibialis posterior",
+    "Mm. flexor digitorum longus et flexor hallucis longus",
+    "M. triceps surae, tendo calcaneus",
+    "M. fibularis (peroneus) longus",
+    "M. fibularis (peroneus) brevis"
+   ],
+   "rig": "foot-behind",
+   "file": "content/ankle-tendons-behind.json",
+   "swole": [],
+   "thumbAt": 25
+  },
+  {
+   "id": "calf-raise",
+   "state": "live",
+   "title": "Calf Raise: Gastrocnemius Against Soleus",
+   "categories": [
+    "Foot and Ankle",
+    "Legs"
+   ],
+   "exercises": [
+    "Calf press on leg press",
+    "Seated calf raise"
+   ],
+   "muscles": [
+    "Gastrocnemius",
+    "Soleus",
+    "Tibialis posterior",
+    "Plantar fascia"
+   ],
+   "latin": [
+    "M. gastrocnemius",
+    "M. soleus",
+    "M. tibialis posterior",
+    "Aponeurosis plantaris"
+   ],
+   "rig": "leg-side",
+   "file": "content/calf-raise.json",
+   "swole": [
+    "Q03"
+   ],
+   "thumbAt": 40
+  },
+  {
+   "id": "leg-press",
+   "state": "live",
+   "title": "Leg Press",
+   "categories": [
+    "Legs",
+    "Foot and Ankle"
+   ],
+   "exercises": [
+    "Leg press",
+    "Single-leg press"
+   ],
+   "muscles": [
+    "Quadriceps, three vasti",
+    "Rectus femoris",
+    "Gluteus maximus",
+    "Hamstrings",
+    "Gastrocnemius",
+    "Soleus"
+   ],
+   "latin": [
+    "Mm. vastus lateralis, medialis et intermedius",
+    "M. rectus femoris",
+    "M. gluteus maximus",
+    "Mm. semitendinosus, semimembranosus et biceps femoris",
+    "M. gastrocnemius",
+    "M. soleus"
+   ],
+   "rig": "leg-side",
+   "file": "content/leg-press.json",
+   "swole": [
+    "P02",
+    "Q01",
+    "Q02",
+    "Q08"
+   ],
+   "thumbAt": 44
+  },
+  {
+   "id": "squat-machine",
+   "state": "live",
+   "title": "Squat Machine",
+   "categories": [
+    "Legs",
+    "Foot and Ankle"
+   ],
+   "exercises": [
+    "Hack squat",
+    "Squat machine"
+   ],
+   "muscles": [
+    "Quadriceps, three vasti",
+    "Rectus femoris",
+    "Gluteus maximus",
+    "Soleus",
+    "Gastrocnemius"
+   ],
+   "latin": [
+    "Mm. vastus lateralis, medialis et intermedius",
+    "M. rectus femoris",
+    "M. gluteus maximus",
+    "M. soleus",
+    "M. gastrocnemius"
+   ],
+   "rig": "leg-side",
+   "file": "content/squat-machine.json",
+   "swole": [
+    "Q05"
+   ],
+   "thumbAt": 47
+  },
+  {
+   "id": "box-squat",
+   "state": "live",
+   "title": "Box Squat",
+   "categories": [
+    "Legs"
+   ],
+   "exercises": [
+    "Box squat"
+   ],
+   "muscles": [
+    "Quadriceps, three vasti",
+    "Gluteus maximus",
+    "Hamstrings",
+    "Soleus"
+   ],
+   "latin": [
+    "Mm. vastus lateralis, medialis et intermedius",
+    "M. gluteus maximus",
+    "Mm. semitendinosus, semimembranosus et biceps femoris",
+    "M. soleus"
+   ],
+   "rig": "leg-side",
+   "file": "content/box-squat.json",
+   "swole": [
+    "Q06"
+   ],
+   "thumbAt": 47
+  },
+  {
+   "id": "step-up",
+   "state": "live",
+   "title": "Step-Up",
+   "categories": [
+    "Legs"
+   ],
+   "exercises": [
+    "Step-up"
+   ],
+   "muscles": [
+    "Quadriceps, three vasti",
+    "Rectus femoris",
+    "Gluteus maximus"
+   ],
+   "latin": [
+    "Mm. vastus lateralis, medialis et intermedius",
+    "M. rectus femoris",
+    "M. gluteus maximus"
+   ],
+   "rig": "leg-side",
+   "file": "content/step-up.json",
+   "swole": [
+    "Q09"
+   ],
+   "thumbAt": 22
+  },
+  {
+   "id": "leg-extension",
+   "state": "live",
+   "title": "Leg Extension",
+   "categories": [
+    "Legs"
+   ],
+   "exercises": [
+    "Leg extension machine"
+   ],
+   "muscles": [
+    "Quadriceps, three vasti",
+    "Rectus femoris"
+   ],
+   "latin": [
+    "Mm. vastus lateralis, medialis et intermedius",
+    "M. rectus femoris"
+   ],
+   "rig": "leg-side",
+   "file": "content/leg-extension.json",
+   "swole": [
+    "Q04"
+   ],
+   "thumbAt": 47
+  },
+  {
+   "id": "hamstring-curl",
+   "state": "live",
+   "title": "Seated Hamstring Curl",
+   "categories": [
+    "Legs"
+   ],
+   "exercises": [
+    "Seated leg curl"
+   ],
+   "muscles": [
+    "Hamstrings",
+    "Gastrocnemius"
+   ],
+   "latin": [
+    "Mm. semitendinosus, semimembranosus et biceps femoris",
+    "M. gastrocnemius"
+   ],
+   "rig": "leg-side",
+   "file": "content/hamstring-curl.json",
+   "swole": [
+    "P01"
+   ],
+   "thumbAt": 48
+  },
+  {
    "id": "biceps-curl",
    "state": "live",
    "title": "Biceps Curl",
@@ -74,340 +497,22 @@
    "thumbAt": 0
   },
   {
-   "id": "gait-cycle",
-   "state": "live",
-   "title": "Walking: One Step of One Foot",
-   "categories": [
-    "Foot and Ankle",
-    "Walking"
-   ],
-   "exercises": [
-    "Walking"
-   ],
-   "muscles": [
-    "Tibialis posterior",
-    "Plantar fascia",
-    "Calf and Achilles tendon"
-   ],
-   "latin": [
-    "M. tibialis posterior",
-    "Aponeurosis plantaris",
-    "M. triceps surae, tendo calcaneus"
-   ],
-   "rig": "foot-inside",
-   "file": "content/gait-cycle.json",
-   "swole": [],
-   "thumbAt": 46
-  },
-  {
-   "id": "tibialis-posterior",
-   "state": "live",
-   "title": "Tibialis Posterior: Route and Arch Support",
-   "categories": [
-    "Foot and Ankle"
-   ],
-   "exercises": [
-    "Standing",
-    "Heel raise"
-   ],
-   "muscles": [
-    "Tibialis posterior",
-    "Plantar fascia",
-    "Calf and Achilles tendon"
-   ],
-   "latin": [
-    "M. tibialis posterior",
-    "Aponeurosis plantaris",
-    "M. triceps surae, tendo calcaneus"
-   ],
-   "rig": "foot-inside",
-   "file": "content/tibialis-posterior.json",
-   "swole": [],
-   "thumbAt": 50
-  },
-  {
-   "id": "plantar-fascia-windlass",
-   "state": "live",
-   "title": "Plantar Fascia and the Windlass",
-   "categories": [
-    "Foot and Ankle"
-   ],
-   "exercises": [
-    "Standing toe lift",
-    "Heel raise"
-   ],
-   "muscles": [
-    "Plantar fascia",
-    "Calf and Achilles tendon",
-    "Tibialis posterior"
-   ],
-   "latin": [
-    "Aponeurosis plantaris",
-    "M. triceps surae, tendo calcaneus",
-    "M. tibialis posterior"
-   ],
-   "rig": "foot-inside",
-   "file": "content/plantar-fascia-windlass.json",
-   "swole": [],
-   "thumbAt": 45
-  },
-  {
-   "id": "gait-behind",
-   "state": "live",
-   "title": "Walking From Behind: Heel Tilt",
-   "categories": [
-    "Foot and Ankle",
-    "Walking"
-   ],
-   "exercises": [
-    "Walking"
-   ],
-   "muscles": [
-    "Tibialis posterior",
-    "Peroneus longus",
-    "Calf and Achilles tendon"
-   ],
-   "latin": [
-    "M. tibialis posterior",
-    "M. fibularis (peroneus) longus",
-    "M. triceps surae, tendo calcaneus"
-   ],
-   "rig": "foot-behind",
-   "file": "content/gait-behind.json",
-   "swole": [],
-   "thumbAt": 20
-  },
-  {
-   "id": "gait-underneath",
-   "state": "live",
-   "title": "Walking From Underneath: Pressure Path",
-   "categories": [
-    "Foot and Ankle",
-    "Walking"
-   ],
-   "exercises": [
-    "Walking"
-   ],
-   "muscles": [
-    "Plantar fascia",
-    "Tibialis posterior",
-    "Peroneus longus"
-   ],
-   "latin": [
-    "Aponeurosis plantaris",
-    "M. tibialis posterior",
-    "M. fibularis (peroneus) longus"
-   ],
-   "rig": "foot-under",
-   "file": "content/gait-underneath.json",
-   "swole": [],
-   "thumbAt": 40
-  },
-  {
-   "id": "tibialis-posterior-underneath",
-   "state": "live",
-   "title": "Tibialis Posterior Under the Foot",
-   "categories": [
-    "Foot and Ankle"
-   ],
-   "exercises": [
-    "Standing"
-   ],
-   "muscles": [
-    "Tibialis posterior",
-    "Peroneus longus",
-    "Plantar fascia"
-   ],
-   "latin": [
-    "M. tibialis posterior",
-    "M. fibularis (peroneus) longus",
-    "Aponeurosis plantaris"
-   ],
-   "rig": "foot-under",
-   "file": "content/tibialis-posterior-underneath.json",
-   "swole": [],
-   "thumbAt": 50
-  },
-  {
-   "id": "ankle-tendons-behind",
-   "state": "live",
-   "title": "Tendons Crossing the Ankle: Tilting In and Out",
-   "categories": [
-    "Foot and Ankle"
-   ],
-   "exercises": [
-    "Tilting the heel in and out"
-   ],
-   "muscles": [
-    "Tibialis posterior",
-    "Long toe flexors",
-    "Calf and Achilles tendon",
-    "Peroneus longus",
-    "Peroneus brevis"
-   ],
-   "latin": [
-    "M. tibialis posterior",
-    "Mm. flexor digitorum longus et flexor hallucis longus",
-    "M. triceps surae, tendo calcaneus",
-    "M. fibularis (peroneus) longus",
-    "M. fibularis (peroneus) brevis"
-   ],
-   "rig": "foot-behind",
-   "file": "content/ankle-tendons-behind.json",
-   "swole": [],
-   "thumbAt": 25
-  },
-  {
-   "id": "ankle-tendons-inside",
-   "state": "live",
-   "title": "Tendons Crossing the Ankle: Foot Up and Down",
-   "categories": [
-    "Foot and Ankle"
-   ],
-   "exercises": [
-    "Lifting and pointing the foot"
-   ],
-   "muscles": [
-    "Tibialis anterior",
-    "Long toe extensors",
-    "Tibialis posterior",
-    "Long toe flexors",
-    "Peroneals (far side)",
-    "Calf and Achilles tendon"
-   ],
-   "latin": [
-    "M. tibialis anterior",
-    "Mm. extensor hallucis longus et extensor digitorum longus",
-    "M. tibialis posterior",
-    "Mm. flexor hallucis longus et flexor digitorum longus",
-    "Mm. fibularis (peroneus) longus et brevis",
-    "M. triceps surae, tendo calcaneus"
-   ],
-   "rig": "foot-inside",
-   "file": "content/ankle-tendons-inside.json",
-   "swole": [],
-   "thumbAt": 58
-  },
-  {
    "id": null,
    "state": "planned",
-   "title": "Gastrocnemius Against Soleus: Knee Angle",
+   "title": "Lunge",
    "categories": [
-    "Foot and Ankle",
     "Legs"
    ],
    "exercises": [
-    "Seated calf raise",
-    "Calf press"
-   ],
-   "muscles": [
-    "Gastrocnemius",
-    "Soleus"
-   ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
-  },
-  {
-   "id": null,
-   "state": "planned",
-   "title": "Seated Calf Raise",
-   "categories": [
-    "Foot and Ankle",
-    "Legs"
-   ],
-   "exercises": [
-    "Seated calf raise"
-   ],
-   "muscles": [
-    "Soleus",
-    "Tibialis posterior",
-    "Plantar fascia"
-   ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
-  },
-  {
-   "id": null,
-   "state": "planned",
-   "title": "Calf Press on the Leg Press",
-   "categories": [
-    "Foot and Ankle",
-    "Legs"
-   ],
-   "exercises": [
-    "Calf press on leg press"
-   ],
-   "muscles": [
-    "Gastrocnemius",
-    "Soleus",
-    "Tibialis posterior",
-    "Plantar fascia"
-   ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
-  },
-  {
-   "id": "leg-press",
-   "state": "live",
-   "title": "Leg Press",
-   "categories": [
-    "Legs",
-    "Foot and Ankle"
-   ],
-   "exercises": [
-    "Leg press",
-    "Single-leg press"
-   ],
-   "muscles": [
-    "Quadriceps, three vasti",
-    "Rectus femoris",
-    "Gluteus maximus",
-    "Hamstrings",
-    "Gastrocnemius",
-    "Soleus"
-   ],
-   "latin": [
-    "Mm. vastus lateralis, medialis et intermedius",
-    "M. rectus femoris",
-    "M. gluteus maximus",
-    "Mm. semitendinosus, semimembranosus et biceps femoris",
-    "M. gastrocnemius",
-    "M. soleus"
-   ],
-   "rig": "leg-side",
-   "file": "content/leg-press.json",
-   "swole": [
-    "P02",
-    "Q01",
-    "Q02",
-    "Q08"
-   ],
-   "thumbAt": 44
-  },
-  {
-   "id": null,
-   "state": "planned",
-   "title": "Hack Squat: Ankle Dorsiflexion",
-   "categories": [
-    "Foot and Ankle",
-    "Legs"
-   ],
-   "exercises": [
-    "Hack squat"
+    "Forward lunge",
+    "Backward lunge",
+    "Walking lunge",
+    "Split squat"
    ],
    "muscles": [
     "Quadriceps",
     "Gluteus maximus",
-    "Soleus"
+    "Hamstrings"
    ],
    "latin": [],
    "rig": null,
@@ -418,16 +523,16 @@
   {
    "id": null,
    "state": "planned",
-   "title": "Seated Leg Curl",
+   "title": "Hip Thrust",
    "categories": [
     "Legs"
    ],
    "exercises": [
-    "Seated leg curl"
+    "Hip thrust"
    ],
    "muscles": [
-    "Hamstrings",
-    "Gastrocnemius"
+    "Gluteus maximus",
+    "Hamstrings"
    ],
    "latin": [],
    "rig": null,
@@ -438,12 +543,76 @@
   {
    "id": null,
    "state": "planned",
-   "title": "Neutral-Grip Chest Press Machine",
+   "title": "Cable Pull-Through",
+   "categories": [
+    "Legs"
+   ],
+   "exercises": [
+    "Cable pull-through"
+   ],
+   "muscles": [
+    "Gluteus maximus",
+    "Hamstrings"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Sumo Squat",
+   "categories": [
+    "Legs"
+   ],
+   "exercises": [
+    "Sumo squat"
+   ],
+   "muscles": [
+    "Quadriceps",
+    "Gluteus maximus",
+    "Adductors"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Hip Abduction and Adduction",
+   "categories": [
+    "Legs"
+   ],
+   "exercises": [
+    "Hip abduction machine",
+    "Hip adduction machine"
+   ],
+   "muscles": [
+    "Gluteus medius",
+    "Adductors"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Chest Press",
    "categories": [
     "Chest"
    ],
    "exercises": [
-    "Chest press machine"
+    "Chest press machine",
+    "Incline dumbbell press",
+    "Bench press"
    ],
    "muscles": [
     "Pectoralis major",
@@ -459,12 +628,188 @@
   {
    "id": null,
    "state": "planned",
-   "title": "Neutral-Grip Lat Pulldown",
+   "title": "Cable Fly",
+   "categories": [
+    "Chest"
+   ],
+   "exercises": [
+    "Seated cable fly",
+    "Standing cable fly"
+   ],
+   "muscles": [
+    "Pectoralis major",
+    "Anterior deltoid"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Lateral Raise",
+   "categories": [
+    "Shoulders"
+   ],
+   "exercises": [
+    "Dumbbell lateral raise",
+    "Cable lateral raise"
+   ],
+   "muscles": [
+    "Deltoid",
+    "Supraspinatus"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Overhead Press",
+   "categories": [
+    "Shoulders"
+   ],
+   "exercises": [
+    "Machine shoulder press",
+    "Dumbbell shoulder press"
+   ],
+   "muscles": [
+    "Deltoid",
+    "Triceps",
+    "Trapezius"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Face Pull",
+   "categories": [
+    "Shoulders",
+    "Back"
+   ],
+   "exercises": [
+    "Face pull"
+   ],
+   "muscles": [
+    "Posterior deltoid",
+    "Rotator cuff",
+    "Trapezius"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Shoulder External Rotation",
+   "categories": [
+    "Shoulders"
+   ],
+   "exercises": [
+    "Cable external rotation"
+   ],
+   "muscles": [
+    "Infraspinatus",
+    "Teres minor"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Cable Pull-Apart",
+   "categories": [
+    "Shoulders",
+    "Back"
+   ],
+   "exercises": [
+    "Cable pull-apart"
+   ],
+   "muscles": [
+    "Posterior deltoid",
+    "Rhomboids",
+    "Trapezius"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Y-T-W",
+   "categories": [
+    "Shoulders",
+    "Back"
+   ],
+   "exercises": [
+    "Shoulder Y-T-W"
+   ],
+   "muscles": [
+    "Trapezius",
+    "Rhomboids",
+    "Rotator cuff"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Row",
    "categories": [
     "Back"
    ],
    "exercises": [
-    "Lat pulldown"
+    "Chest-supported row",
+    "High row",
+    "Cable row",
+    "Single-arm row"
+   ],
+   "muscles": [
+    "Latissimus dorsi",
+    "Rhomboids",
+    "Trapezius",
+    "Biceps"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Pulldown",
+   "categories": [
+    "Back"
+   ],
+   "exercises": [
+    "Narrow-grip pulldown",
+    "Wide-grip pulldown"
    ],
    "muscles": [
     "Latissimus dorsi",
@@ -480,17 +825,17 @@
   {
    "id": null,
    "state": "planned",
-   "title": "Chest-Supported Row",
+   "title": "Straight-Arm Pull",
    "categories": [
     "Back"
    ],
    "exercises": [
-    "Machine row"
+    "Straight-arm pulldown",
+    "Single-arm cable pull"
    ],
    "muscles": [
     "Latissimus dorsi",
-    "Rhomboids",
-    "Trapezius"
+    "Triceps, long head"
    ],
    "latin": [],
    "rig": null,
@@ -501,16 +846,121 @@
   {
    "id": null,
    "state": "planned",
-   "title": "Cable Lateral Raise",
+   "title": "Crunch",
    "categories": [
+    "Core"
+   ],
+   "exercises": [
+    "Crunch machine",
+    "Cable crunch"
+   ],
+   "muscles": [
+    "Rectus abdominis",
+    "Obliques"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Leg Raise",
+   "categories": [
+    "Core"
+   ],
+   "exercises": [
+    "Leg raise on a bench"
+   ],
+   "muscles": [
+    "Hip flexors",
+    "Rectus abdominis"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Pallof Press",
+   "categories": [
+    "Core"
+   ],
+   "exercises": [
+    "Pallof press"
+   ],
+   "muscles": [
+    "Obliques",
+    "Transversus abdominis"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Plank",
+   "categories": [
+    "Core"
+   ],
+   "exercises": [
+    "Plank"
+   ],
+   "muscles": [
+    "Rectus abdominis",
+    "Obliques",
+    "Gluteus maximus"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Carry",
+   "categories": [
+    "Core"
+   ],
+   "exercises": [
+    "Farmer's carry",
+    "Suitcase carry"
+   ],
+   "muscles": [
+    "Forearm flexors",
+    "Trapezius",
+    "Obliques"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Dead Hang",
+   "categories": [
+    "Back",
     "Shoulders"
    ],
    "exercises": [
-    "Cable lateral raise"
+    "Dead hang"
    ],
    "muscles": [
-    "Deltoid",
-    "Supraspinatus"
+    "Forearm flexors",
+    "Latissimus dorsi"
    ],
    "latin": [],
    "rig": null,

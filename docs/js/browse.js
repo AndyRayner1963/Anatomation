@@ -5,7 +5,7 @@ var U=window.ANAT,h=U.h,s=U.s,rad=U.rad,deg=U.deg,sm=U.sm,mid=U.mid,mixP=U.mixP,
 function browse(app,index,loaded){
   var items=index.families.map(function(f){return {live:f.state==='live'&&!!loaded[f.id],id:f.id,title:f.title,categories:f.categories,exercises:f.exercises,muscles:f.muscles,latin:f.latin||[],A:loaded[f.id]};});
   var nLive=items.filter(function(x){return x.live;}).length;
-  var cats=['All','Foot and Ankle','Walking','Legs','Arms','Shoulders','Chest','Back'],cur='All';
+  var cats=['All','Foot and Ankle','Walking','Legs','Arms','Shoulders','Chest','Back','Core'],cur='All';
   var input=h('input',{type:'search',id:'q',placeholder:'Search by body part, exercise or muscle','aria-label':'Search',autocomplete:'off'});
   var chips=h('div',{class:'chips',role:'group','aria-label':'Body part'}),cbtn=cats.map(function(c){var b=h('button',{type:'button',text:c,'aria-pressed':c==='All'?'true':'false'});b.addEventListener('click',function(){cur=c;cbtn.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});draw();});chips.append(b);return b;});
   var out=h('div',{}),count=h('p',{class:'small'});

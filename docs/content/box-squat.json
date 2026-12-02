@@ -1,0 +1,378 @@
+{
+ "id": "box-squat",
+ "title": "Box Squat",
+ "subtitle": "Hips back to the box: a more upright shin and a forward trunk",
+ "categories": [
+  "Legs"
+ ],
+ "exercises": [
+  "Box squat"
+ ],
+ "rig": "leg-side",
+ "view": "Left leg from the inside.",
+ "loopSeconds": 5,
+ "thumbAt": 47,
+ "brief": "Sitting back to a box keeps the shin near upright, so the ankle bends less and the trunk leans forward.",
+ "summary": [
+  "In the box squat you sit back until you touch a box behind you, pause briefly, then stand. Because the hips travel back to the box, the shin stays closer to upright than in an ordinary squat, and the trunk leans forward to keep the body balanced over the feet.",
+  "In a study of twelve male powerlifters squatting as fast as they could at 30%, 50% and 70% of their one-repetition maximum, a box squat (wide stance, shin near upright) was compared with a traditional squat (narrow stance, knees travelling past the toes) and a wide-stance powerlifting squat [1]. At the bottom, the shin was about 76° from the horizontal in the box squat against 53° in the traditional squat, and the ankle was bent about 14° foot-up (dorsiflexion) against 37°. The trunk was leaning about 27° forward against 34°. The knee was bent about 104° against 121°, and the hip about 106° against 104° [1].",
+  "The turning effort each joint had to make (the net joint moment) was lowest in the box squat at the ankle and at the base of the spine. At the hip it was close to the traditional squat (about 193 against 200 N·m at 30% of maximum) and below the powerlifting squat. At the knee it was higher in the box squat at 30% (about 197 against 166 N·m), with no significant difference at 70% [1]. So in this study the box squat took work off the ankle and lower back; it did not clearly move work from the knee to the hip.",
+  "Muscle activity was compared in a second study of eight trained men at 60%, 70% and 80% of their one-repetition maximum. Peak force and power were much the same in a squat and a box squat, and muscle activity (electromyography) was generally higher in the ordinary squat [2]. The abstract read gives no figures for individual muscles.",
+  "The vasti, three muscles that cross only the knee, straighten the knee. Gluteus maximus, the large buttock muscle, straightens the hip. The hamstrings cross the back of both hip and knee. Soleus, a calf muscle that crosses only the ankle, holds the shin from tipping forward. No study read here measured these muscles in the box squat, so the bars follow the joint efforts in [1] and standard anatomy, not measurements."
+ ],
+ "structures": [
+  {
+   "id": "vasti",
+   "name": "Quadriceps, three vasti",
+   "latin": "Mm. vastus lateralis, medialis et intermedius",
+   "colour": "#c0504d",
+   "act": "push"
+  },
+  {
+   "id": "gluteus_max",
+   "name": "Gluteus maximus",
+   "latin": "M. gluteus maximus",
+   "colour": "#4f63c6",
+   "act": "hip"
+  },
+  {
+   "id": "hamstrings",
+   "name": "Hamstrings",
+   "latin": "Mm. semitendinosus, semimembranosus et biceps femoris",
+   "colour": "#4e9a5a",
+   "act": "ham"
+  },
+  {
+   "id": "soleus",
+   "name": "Soleus",
+   "latin": "M. soleus",
+   "colour": "#3a9a9a",
+   "act": "calf"
+  }
+ ],
+ "drawOrder": [
+  "soleus",
+  "hamstrings",
+  "gluteus_max",
+  "vasti"
+ ],
+ "variantLabel": "Version",
+ "variants": [
+  {
+   "id": "standard",
+   "label": "Wide stance",
+   "pose": {
+    "mode": "fixed-foot",
+    "foot": [
+     250,
+     382
+    ],
+    "footAngle": 0,
+    "hip": [
+     261,
+     71
+    ],
+    "hipDir": 127.2,
+    "props": [
+     "floor",
+     "box"
+    ],
+    "trunkLen": 220,
+    "forceText": "floor push",
+    "forceAlign": "middle",
+    "frame": [
+     0,
+     10,
+     400,
+     430
+    ]
+   },
+   "gain": {},
+   "note": "Hips back to the box, shin near upright. Drawn bottom: knee about 104° bent, ankle about 14° foot-up, trunk 27° forward, as in the study [1]; the hip angle drawn, about 117°, comes from the drawing's proportions (the study gave 106°). The study's stance was wide, about 92 cm between the feet, which a side view cannot show."
+  }
+ ],
+ "tracks": {
+  "knee": [
+   [
+    0,
+    5
+   ],
+   [
+    40,
+    104
+   ],
+   [
+    50,
+    104
+   ],
+   [
+    90,
+    5
+   ],
+   [
+    100,
+    5
+   ]
+  ],
+  "trunk": [
+   [
+    0,
+    3
+   ],
+   [
+    40,
+    27
+   ],
+   [
+    50,
+    27
+   ],
+   [
+    90,
+    3
+   ],
+   [
+    100,
+    3
+   ]
+  ],
+  "force": [
+   [
+    0,
+    0.6
+   ],
+   [
+    40,
+    0.54
+   ],
+   [
+    45,
+    0.42
+   ],
+   [
+    50,
+    0.54
+   ],
+   [
+    100,
+    0.6
+   ]
+  ],
+  "cop": [
+   [
+    0,
+    0.45
+   ],
+   [
+    40,
+    0.4
+   ],
+   [
+    100,
+    0.45
+   ]
+  ]
+ },
+ "activity": {
+  "push": [
+   [
+    0,
+    0.25
+   ],
+   [
+    40,
+    0.8
+   ],
+   [
+    50,
+    0.7
+   ],
+   [
+    60,
+    1
+   ],
+   [
+    80,
+    0.6
+   ],
+   [
+    95,
+    0.25
+   ],
+   [
+    100,
+    0.25
+   ]
+  ],
+  "hip": [
+   [
+    0,
+    0.2
+   ],
+   [
+    40,
+    0.7
+   ],
+   [
+    50,
+    0.65
+   ],
+   [
+    60,
+    0.9
+   ],
+   [
+    80,
+    0.6
+   ],
+   [
+    95,
+    0.2
+   ],
+   [
+    100,
+    0.2
+   ]
+  ],
+  "ham": [
+   [
+    0,
+    0.15
+   ],
+   [
+    40,
+    0.35
+   ],
+   [
+    50,
+    0.35
+   ],
+   [
+    60,
+    0.45
+   ],
+   [
+    80,
+    0.3
+   ],
+   [
+    95,
+    0.15
+   ],
+   [
+    100,
+    0.15
+   ]
+  ],
+  "calf": [
+   [
+    0,
+    0.2
+   ],
+   [
+    40,
+    0.4
+   ],
+   [
+    50,
+    0.35
+   ],
+   [
+    60,
+    0.4
+   ],
+   [
+    80,
+    0.3
+   ],
+   [
+    95,
+    0.2
+   ],
+   [
+    100,
+    0.2
+   ]
+  ]
+ },
+ "readouts": [
+  "hip",
+  "knee",
+  "ankle"
+ ],
+ "readoutLabels": {
+  "hip": "Hip",
+  "knee": "Knee"
+ },
+ "phases": [
+  {
+   "from": 0,
+   "to": 40,
+   "name": "Lowering",
+   "short": "Lower",
+   "joints": "Knee about 5° to 104° bent; ankle up to about 14° foot-up; trunk leans forward to about 27°. The hips travel back to the box.",
+   "active": "Vasti and gluteus maximus lengthen under load (eccentric work) and control the descent. Hamstrings and soleus work at lower levels.",
+   "cite": "Bottom angles from [1] (start of the push, averaged over loads). Order of work between muscles: joint efforts in [1] and standard anatomy [3]; the bars are not measured."
+  },
+  {
+   "from": 40,
+   "to": 50,
+   "name": "Bottom",
+   "short": "Bottom",
+   "joints": "Knee about 104° bent; hip about 117° bent as drawn (106° in the study); ankle about 14° foot-up; trunk about 27° forward; shin about 14° from upright.",
+   "active": "Sitting on the box with a pause of about 1.7 s on average. Part of the load rests on the box, so muscle effort is lower for a moment, then rises as the push starts.",
+   "cite": "Angles and pause length from [1]. How much the box takes off the muscles was not measured in any source read; the dip in the bars is from memory [3]."
+  },
+  {
+   "from": 50,
+   "to": 90,
+   "name": "Pushing",
+   "short": "Push",
+   "joints": "Knee 104° back to 5°; trunk comes upright; the hips travel forward and up.",
+   "active": "Vasti and gluteus maximus shorten (concentric work) and are most active early in the push, then fall. The hamstrings help at the hip. Soleus holds the shin steady.",
+   "cite": "Joint efforts at the start of the push from [1]; it found a higher knee effort in the box squat at 30% of maximum, and low ankle effort. Bar timing from memory [3]; ordinary squat activity was generally higher than box squat activity in [2]."
+  },
+  {
+   "from": 90,
+   "to": 100,
+   "name": "Top",
+   "short": "",
+   "joints": "Knee about 5° short of straight; hip nearly straight; trunk close to upright.",
+   "active": "Low activity; standing tall.",
+   "cite": "Drawn from the geometry; from memory [3]."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Swinton PA, Stewart AD, Lloyd R, Keogh JWL, Agouris I. A biomechanical comparison of the traditional squat, powerlifting squat, and box squat. Journal of Strength and Conditioning Research 2012;26(7):1805-1816. Twelve male powerlifters at 30%, 50% and 70% of one-repetition maximum. Abstract and results tables read through a page-summary tool (a repository copy); values at the start of the push: torso flexion 26.9° box against 33.5° traditional, shank 76.3° against 53.2° from horizontal, knee 103.8° against 121.1°, hip 105.7° against 104.3°, ankle 14.4° against 37.2° (the tool labelled these 'ankle flexion'; read as foot-up, which agrees with the shank angles). Moments at 30%: hip 193 and 200 N·m, knee 197 and 166, ankle 41 and 82.",
+   "url": "https://doi.org/10.1519/JSC.0b013e3182577067",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "McBride JM and others. Comparison of kinetic variables and muscle activity during a squat vs. a box squat. Journal of Strength and Conditioning Research 2010. Eight resistance-trained men at 60, 70 and 80% of one-repetition maximum. Abstract read.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21132859/",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Attachments and actions of the muscles drawn: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System). The shape of the activity bars through the lift. From memory.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "Activity bars are relative (low, moderate, high). No source read here measured individual muscles in a box squat; the shapes follow the joint efforts in one study [1] and standard anatomy, and are not measurements.",
+  "The brief point, that the box squat moves work from the knee and ankle towards the hip, is only partly supported: the study found lower ankle and lower-back effort, close hip effort, and equal or higher knee effort than the traditional squat [1]. The bars do not claim more hip work than that.",
+  "Joint angles are those of one study of powerlifters [1], from the start of the push and averaged over loads. The knee (104°), ankle (14°) and trunk (27°) are set to the study; the hip comes out at about 117° in this drawing's body proportions, against 106° in the study, because the two measure segments differently. The mismatch is not resolved.",
+  "The drawn stance and the box height are not from the study, which gave no box height. A side view cannot show the wide stance.",
+  "The box is drawn at the height of the sitting bone at the bottom. The barbell is not drawn.",
+  "Gluteus maximus lies on the outer side of the hip. From the inside it would be hidden by the pelvis, so it is drawn as if seen through.",
+  "Bones are simplified. The kneecap slides round the end of the thigh bone by a fixed rule, and the foot is drawn as rigid blocks."
+ ],
+ "swole": {
+  "Q06": "standard"
+ },
+ "checked": false
+}

@@ -1,0 +1,437 @@
+{
+ "id": "calf-raise",
+ "title": "Calf Raise: Gastrocnemius Against Soleus",
+ "subtitle": "Why a bent knee leaves the work to soleus",
+ "categories": [
+  "Foot and Ankle",
+  "Legs"
+ ],
+ "exercises": [
+  "Calf press on leg press",
+  "Seated calf raise"
+ ],
+ "rig": "leg-side",
+ "view": "Left leg from the inside.",
+ "loopSeconds": 5,
+ "thumbAt": 40,
+ "brief": "Bend the knee and gastrocnemius slackens, so soleus takes over. Watch the length readouts.",
+ "summary": [
+  "A calf raise lifts the heel by bending the ankle foot-down (plantarflexion). Two big muscles do most of it: soleus, which starts on the back of the shin, and gastrocnemius, the bulging calf muscle, which starts on the back of the thigh bone just above the knee. Both end on the heel bone through the Achilles tendon. Soleus crosses only the ankle. Gastrocnemius crosses the knee and the ankle.",
+  "That difference is the point of this animation. When the knee bends, the starting point of gastrocnemius moves down towards its end, so the muscle slackens and can pull less. Soleus does not care about the knee. The length readouts show it: with the knee straight gastrocnemius stays near its standing length, and with the knee bent at about 95° it sits at about 85%. Check the two variants.",
+  "Electromyography (EMG, the electrical signal of a muscle) agrees in direction but not by much. In 48 adults doing one-leg heel raises, soleus activity was 4% of its maximum higher with the knee bent to 45°, and the two gastrocnemius heads 5% lower; the authors said a change that small might not matter in training [1]. In eleven experienced lifters at three knee angles, the inner head of gastrocnemius was the most active muscle with the knee straight, and soleus was most active with the knee bent to 90° [2].",
+  "Training results differ more. In fourteen untrained adults, one leg trained with the knee straight and the other seated with the knee bent to 90°, 12 weeks at 70% of one-repetition maximum. Gastrocnemius grew 9% to 12% with the knee straight and 1% to 2% with the knee bent, while soleus grew about the same either way [3]. So a bent-knee calf raise is mainly a soleus exercise, and the straight-knee one reaches both. This is one small study, on untrained people.",
+  "Tibialis posterior is the deep calf muscle whose tendon runs behind the inside ankle bone to the arch. Magnetic resonance imaging (MRI) after one-leg heel raises showed it working, less than the calf muscles: signal rose 27% in tibialis posterior against 39% in soleus and 99% in the inner head of gastrocnemius, in five adults [4]. That study measured the muscle's use, not its tendon load, and not in a seated or leg press calf raise.",
+  "The plantar fascia is the band under the sole from the heel bone to the base of the toes. As the heel rises, the big toe bends up and winds the fascia round the big-toe joint, which tightens it (the windlass) [5]. In walking the arch does not rise in step with the toe as the classic picture suggests, but late [6]. No study found here measured the plantar fascia in a calf raise, so its bar shows only that the toes are bent up and the fascia is wound, not how hard it is pulling."
+ ],
+ "structures": [
+  {
+   "id": "gastrocnemius",
+   "name": "Gastrocnemius",
+   "latin": "M. gastrocnemius",
+   "colour": "#8a5fb0",
+   "act": "gastroc"
+  },
+  {
+   "id": "soleus",
+   "name": "Soleus",
+   "latin": "M. soleus",
+   "colour": "#3a9a9a",
+   "act": "soleus"
+  },
+  {
+   "id": "tib_post",
+   "name": "Tibialis posterior",
+   "latin": "M. tibialis posterior",
+   "colour": "#c0504d",
+   "act": "tp"
+  },
+  {
+   "id": "plantar_fascia",
+   "name": "Plantar fascia",
+   "latin": "Aponeurosis plantaris",
+   "colour": "#4f63c6",
+   "act": "pf"
+  }
+ ],
+ "variantLabel": "Knee",
+ "variants": [
+  {
+   "id": "press",
+   "label": "Knee straight",
+   "pose": {
+    "mode": "calf-press",
+    "hip": [
+     55,
+     410
+    ],
+    "trunk": -70,
+    "sled": -45,
+    "plateTilt": 18,
+    "plate": [
+     250,
+     225
+    ],
+    "ballAt": -10,
+    "knee": 6,
+    "plateSpan": [
+     -13,
+     110
+    ],
+    "props": [
+     "press-seat",
+     "plate",
+     "rail"
+    ],
+    "forceText": "push",
+    "frame": [
+     0,
+     40,
+     400,
+     400
+    ],
+    "forceAlign": "end"
+   },
+   "gain": {
+    "gastrocnemius": 1.0,
+    "soleus": 0.9
+   },
+   "note": "Calf raise on the leg press, knee nearly straight (6° bent here), ball of the foot on the lower edge of the plate. Both calf muscles work; gastrocnemius stays near its standing length. Also the picture for a standing calf raise. Ankle drawn from 15° foot-up to 30° foot-down."
+  },
+  {
+   "id": "seated",
+   "label": "Knee bent",
+   "pose": {
+    "mode": "seated-calf",
+    "hip": [
+     70,
+     215
+    ],
+    "trunk": -8,
+    "ball": [
+     262,
+     366
+    ],
+    "footAngle": 0,
+    "props": [
+     "seat",
+     "thigh-pad",
+     "block"
+    ],
+    "seatDrop": 27,
+    "seatLen": 70,
+    "thighPadAt": 128,
+    "forceText": "block push",
+    "forceAlign": "middle"
+   },
+   "gain": {
+    "gastrocnemius": 0.55,
+    "soleus": 1.0
+   },
+   "note": "Seated calf raise, knee bent to about 95°, pad on the thigh. Gastrocnemius is slack (about 85% of its standing length) so soleus does the work. Gastrocnemius is shown lower than with the knee straight, following the training result [3]; the EMG difference was small [1][2]."
+  }
+ ],
+ "tracks": {
+  "ankle": [
+   [
+    0,
+    0
+   ],
+   [
+    35,
+    -30
+   ],
+   [
+    45,
+    -30
+   ],
+   [
+    85,
+    15
+   ],
+   [
+    95,
+    15
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "force": [
+   [
+    0,
+    0.8
+   ],
+   [
+    100,
+    0.8
+   ]
+  ],
+  "cop": [
+   [
+    0,
+    1
+   ],
+   [
+    100,
+    1
+   ]
+  ]
+ },
+ "activity": {
+  "gastroc": [
+   [
+    0,
+    0.4
+   ],
+   [
+    20,
+    0.8
+   ],
+   [
+    35,
+    1
+   ],
+   [
+    45,
+    0.85
+   ],
+   [
+    65,
+    0.5
+   ],
+   [
+    85,
+    0.25
+   ],
+   [
+    95,
+    0.3
+   ],
+   [
+    100,
+    0.4
+   ]
+  ],
+  "soleus": [
+   [
+    0,
+    0.4
+   ],
+   [
+    20,
+    0.75
+   ],
+   [
+    35,
+    0.95
+   ],
+   [
+    45,
+    0.85
+   ],
+   [
+    65,
+    0.55
+   ],
+   [
+    85,
+    0.3
+   ],
+   [
+    95,
+    0.3
+   ],
+   [
+    100,
+    0.4
+   ]
+  ],
+  "tp": [
+   [
+    0,
+    0.25
+   ],
+   [
+    20,
+    0.4
+   ],
+   [
+    35,
+    0.5
+   ],
+   [
+    45,
+    0.45
+   ],
+   [
+    65,
+    0.3
+   ],
+   [
+    85,
+    0.15
+   ],
+   [
+    95,
+    0.15
+   ],
+   [
+    100,
+    0.25
+   ]
+  ],
+  "pf": [
+   [
+    0,
+    0.1
+   ],
+   [
+    20,
+    0.3
+   ],
+   [
+    35,
+    0.6
+   ],
+   [
+    45,
+    0.6
+   ],
+   [
+    65,
+    0.35
+   ],
+   [
+    85,
+    0.1
+   ],
+   [
+    100,
+    0.1
+   ]
+  ]
+ },
+ "readouts": [
+  "ankle",
+  "knee",
+  "gastroc",
+  "soleus"
+ ],
+ "readoutLabels": {
+  "knee": "Knee",
+  "gastroc": "Gastrocnemius",
+  "soleus": "Soleus"
+ },
+ "phases": [
+  {
+   "from": 0,
+   "to": 35,
+   "name": "Rising",
+   "short": "Rise",
+   "joints": "Ankle from level to 30° foot-down; heel lifts onto the ball of the foot, toes bend up. Knee fixed: about 6° bent (knee straight) or about 95° bent (knee bent).",
+   "active": "Soleus and gastrocnemius shorten under load (concentric work) and rise to their peak. With the knee bent gastrocnemius is slack and does less. Tibialis posterior works at a moderate level. The plantar fascia is wound round the big-toe joint as the toes bend up.",
+   "cite": "Calf muscles by knee angle [1][2][3]; tibialis posterior moderate after heel raises [4]; windlass winding [5][6]. Timing of the curves within the lift is from memory and not from any study."
+  },
+  {
+   "from": 35,
+   "to": 45,
+   "name": "Top",
+   "short": "Top",
+   "joints": "Ankle about 30° foot-down; toes bent up; knee unchanged.",
+   "active": "Peak effort in the calf muscles. Fascia most wound.",
+   "cite": "[1][2][3][5]. The size of the ankle range is from memory (standard gym practice), not from a study."
+  },
+  {
+   "from": 45,
+   "to": 85,
+   "name": "Lowering",
+   "short": "Lower",
+   "joints": "Ankle from 30° foot-down to 15° foot-up as the heel drops below the level of the toes.",
+   "active": "Calf muscles lengthen under load (eccentric work), at lower effort. Gastrocnemius is stretched most with the knee straight.",
+   "cite": "Eccentric effort lower than concentric: from memory. Stretch of gastrocnemius with the knee straight: geometry of the drawing and [3]."
+  },
+  {
+   "from": 85,
+   "to": 95,
+   "name": "Bottom stretch",
+   "short": "Low",
+   "joints": "Ankle about 15° foot-up; heel below the ball of the foot; toes flat.",
+   "active": "Calf muscles at their longest, effort lowest. The fascia is slack.",
+   "cite": "Longest muscle length at the bottom drove the hypertrophy argument in [3]. Effort level is from memory."
+  },
+  {
+   "from": 95,
+   "to": 100,
+   "name": "Turn",
+   "short": "",
+   "joints": "Ankle comes back to level as the next rise begins.",
+   "active": "Effort starts to build again.",
+   "cite": "From memory; no study."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Hébert-Losier K, Schneiders AG, García JA, Sullivan SJ, Simoneau GG. Influence of knee flexion angle and age on triceps surae muscle activity during heel raises. Journal of Strength and Conditioning Research 2012;26(11):3124-3133. Forty-eight adults, one-leg heel raises at 0° and 45° knee bend, surface EMG. Abstract read.",
+   "url": "https://doi.org/10.1519/JSC.0b013e31824435cf",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Signorile JF, Applegate B, Duque M, Cole N, Zink A. Selective recruitment of the triceps surae muscles with changes in knee angle. Journal of Strength and Conditioning Research 2002;16(3):433-439. Eleven experienced subjects, plantarflexion at 90, 135 and 180° knee angle, surface EMG. Abstract read.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/12173959/",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Kinoshita M, Maeo S, Kobayashi Y and others. Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training. Frontiers in Physiology 2023;14:1272106. Fourteen untrained adults, 12 weeks, MRI. Abstract read.",
+   "url": "https://doi.org/10.3389/fphys.2023.1272106",
+   "checked": true
+  },
+  {
+   "n": 4,
+   "text": "Kulig K, Burnfield JM, Requejo SM, Sperry M, Terk M. Selective activation of tibialis posterior: evaluation by magnetic resonance imaging. Medicine and Science in Sports and Exercise 2004;36(5):862-867. Five adults; signal change after a one-leg heel raise: tibialis posterior 27%, soleus 39%, peroneus longus 57%, medial gastrocnemius 99%. Abstract read.",
+   "url": "https://doi.org/10.1249/01.mss.0000126385.12402.2e",
+   "checked": true
+  },
+  {
+   "n": 5,
+   "text": "Caravaggi P and others. A dynamic model of the windlass mechanism of the foot: evidence for early stance phase preloading of the plantar aponeurosis. Journal of Experimental Biology 2009;212:2491. The windlass itself was described by Hicks in 1954.",
+   "url": "https://doi.org/10.1242/jeb.025767",
+   "checked": true
+  },
+  {
+   "n": 6,
+   "text": "Sichting F, Ebrecht F. The rise of the longitudinal arch when sitting, standing, and walking: contributions of the windlass mechanism. PLoS One 2021;16(4):e0249965.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8031382",
+   "checked": true
+  },
+  {
+   "n": 7,
+   "text": "Attachments and actions of the muscles drawn, the ankle range, and the shape of the activity curves within the lift: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System) and general knowledge. From memory.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "Activity bars are relative (low, moderate, high). They are shaped from the studies listed for the knee effect, and from memory for the timing within the lift. They are not measurements.",
+  "EMG found only a small difference between knee positions [1][2]; the training study found a large one in gastrocnemius [3]. The bent-knee gastrocnemius bar is set low to follow the training result. Different studies, different measures: the drawing picks one.",
+  "The ankle range (15° foot-up to 30° foot-down) is illustrative, not from a study. Real ranges vary with the person and the machine.",
+  "Tibialis posterior is drawn at a moderate level from one MRI study of five people doing standing one-leg heel raises [4]. Nothing was found for a leg press or seated calf raise.",
+  "The plantar fascia bar shows how far the toes are bent up, which winds the fascia round the big-toe joint. No study found here measured the fascia in a calf raise: how hard it pulls is unknown.",
+  "The foot is drawn as rigid blocks with the toes flat on the plate or block and bending up as the heel rises; the arch does not flatten. Bones are simplified and the kneecap moves by a fixed rule.",
+  "The arrow shows the plate or block pushing on the ball of the foot. Its size is illustrative.",
+  "The knee-straight picture is a calf raise on the leg press. A standing calf raise has the same joint angles but the load is the body or a bar."
+ ],
+ "swole": {
+  "Q03": "press"
+ },
+ "checked": false,
+ "drawOrder": [
+  "soleus",
+  "gastrocnemius",
+  "tib_post",
+  "plantar_fascia"
+ ]
+}

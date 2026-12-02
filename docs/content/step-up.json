@@ -1,0 +1,311 @@
+{
+ "id": "step-up",
+ "title": "Step-Up",
+ "subtitle": "One leg lifts the body: hip muscle and knee muscle share the work",
+ "categories": [
+  "Legs"
+ ],
+ "exercises": [
+  "Step-up"
+ ],
+ "rig": "leg-side",
+ "view": "Left leg from the inside.",
+ "loopSeconds": 5,
+ "thumbAt": 22,
+ "brief": "One leg lifts the body onto a step. Gluteus maximus straightens the hip; the quadriceps straighten the knee.",
+ "summary": [
+  "In the step-up one foot is placed flat on a step and that leg lifts the body until the hip and knee are straight, then lowers it again. The other foot leaves the floor and takes little load, so the working leg does the lifting. Only the working leg is drawn, from the inside.",
+  "Three muscles are drawn. The vasti, three one-joint muscles on the front of the thigh, straighten the knee. Rectus femoris, the fourth quadriceps muscle, also straightens the knee, and because it starts on the front lower spine of the hip bone (anterior inferior iliac spine) it crosses the hip too. Gluteus maximus, the large buttock muscle, straightens the hip.",
+  "A systematic review of sixteen studies of gluteus maximus activity (surface electromyography, as a percentage of a maximal voluntary contraction) ranked the step-up and its variations highest, ahead of deadlifts, hip thrusts, lunges and squats; the plain step-up scored highest of 24 exercise variations. These step-up figures all come from one study of 15 people lifting a load they could manage six times (6RM), and the authors note that the wide spread in the normalising method means many exercises had similar maximum values; they suggest the balance demand of standing on one leg adds to the effect [1].",
+  "Another study of 44 healthy adults found the opposite order for a different movement, the step-up-and-over: gluteus maximus and rectus femoris were less active in it than in a lunge or a single-leg squat [2]. The abstract gives the order only, not the figures. The two findings are not directly comparable, since the exercise, the load and the method differ.",
+  "Nothing read for this page gave the knee or hip angles of a step-up, the activity of the vasti through the movement, or how step height changes the work. The drawn angles are illustrations, and the bars for the quadriceps follow standard mechanics (the knee muscles work hardest when the knee is most bent) from memory, not data. Only one step height is drawn."
+ ],
+ "structures": [
+  {
+   "id": "vasti",
+   "name": "Quadriceps, three vasti",
+   "latin": "Mm. vastus lateralis, medialis et intermedius",
+   "colour": "#c0504d",
+   "act": "quad"
+  },
+  {
+   "id": "rectus_femoris",
+   "name": "Rectus femoris",
+   "latin": "M. rectus femoris",
+   "colour": "#d0872a",
+   "act": "rf"
+  },
+  {
+   "id": "gluteus_max",
+   "name": "Gluteus maximus",
+   "latin": "M. gluteus maximus",
+   "colour": "#4f63c6",
+   "act": "glute"
+  }
+ ],
+ "drawOrder": [
+  "gluteus_max",
+  "vasti",
+  "rectus_femoris"
+ ],
+ "variantLabel": "Version",
+ "variants": [
+  {
+   "id": "standard",
+   "label": "One step height",
+   "pose": {
+    "mode": "fixed-foot",
+    "foot": [
+     230,
+     350
+    ],
+    "footAngle": 0,
+    "hip": [
+     250,
+     40
+    ],
+    "hipDir": 130,
+    "props": [
+     "step",
+     "floor"
+    ],
+    "stepH": 80,
+    "forceText": "step push",
+    "forceAlign": "middle",
+    "frame": [
+     0,
+     -8,
+     400,
+     440
+    ]
+   },
+   "gain": {},
+   "note": "One step height only: no source read compared heights, and the rig's knee track is shared by all variants, so two heights would look the same apart from the step."
+  }
+ ],
+ "tracks": {
+  "knee": [
+   [
+    0,
+    95
+   ],
+   [
+    45,
+    5
+   ],
+   [
+    55,
+    5
+   ],
+   [
+    100,
+    95
+   ]
+  ],
+  "trunk": [
+   [
+    0,
+    25
+   ],
+   [
+    45,
+    3
+   ],
+   [
+    55,
+    3
+   ],
+   [
+    100,
+    25
+   ]
+  ],
+  "force": [
+   [
+    0,
+    0.6
+   ],
+   [
+    30,
+    1.1
+   ],
+   [
+    45,
+    1
+   ],
+   [
+    55,
+    1
+   ],
+   [
+    100,
+    0.6
+   ]
+  ],
+  "cop": [
+   [
+    0,
+    0.4
+   ],
+   [
+    45,
+    0.45
+   ],
+   [
+    100,
+    0.4
+   ]
+  ]
+ },
+ "activity": {
+  "quad": [
+   [
+    0,
+    0.85
+   ],
+   [
+    20,
+    1
+   ],
+   [
+    45,
+    0.3
+   ],
+   [
+    55,
+    0.2
+   ],
+   [
+    80,
+    0.6
+   ],
+   [
+    100,
+    0.85
+   ]
+  ],
+  "rf": [
+   [
+    0,
+    0.55
+   ],
+   [
+    20,
+    0.7
+   ],
+   [
+    45,
+    0.25
+   ],
+   [
+    55,
+    0.15
+   ],
+   [
+    80,
+    0.4
+   ],
+   [
+    100,
+    0.55
+   ]
+  ],
+  "glute": [
+   [
+    0,
+    0.7
+   ],
+   [
+    20,
+    1
+   ],
+   [
+    45,
+    0.45
+   ],
+   [
+    55,
+    0.25
+   ],
+   [
+    80,
+    0.5
+   ],
+   [
+    100,
+    0.7
+   ]
+  ]
+ },
+ "readouts": [
+  "hip",
+  "knee",
+  "ankle"
+ ],
+ "readoutLabels": {
+  "hip": "Hip",
+  "knee": "Knee"
+ },
+ "phases": [
+  {
+   "from": 0,
+   "to": 45,
+   "name": "Stepping up",
+   "short": "Up",
+   "joints": "Knee about 95° bent to about 5°; hip about 95° bent to nearly straight, trunk leaning forward about 25° at the start; ankle about 25° foot-up at the start.",
+   "active": "Gluteus maximus straightens the hip and the quadriceps straighten the knee (concentric work), working hardest early, when both joints are most bent and the body is lowest. Gluteus maximus is among the most active muscles of any in the review.",
+   "cite": "Gluteus maximus very high in step-ups [1]; but lower than in lunge and single-leg squat in a step-up-and-over [2]. Angles are drawn illustrations, not from a study. Quadriceps timing from memory of mechanics."
+  },
+  {
+   "from": 45,
+   "to": 55,
+   "name": "Standing on the step",
+   "short": "Top",
+   "joints": "Knee about 5° short of straight; hip nearly straight; trunk upright.",
+   "active": "Standing tall on one leg: low activity from all three.",
+   "cite": "From the geometry; levels from memory."
+  },
+  {
+   "from": 55,
+   "to": 100,
+   "name": "Stepping down",
+   "short": "Down",
+   "joints": "Knee about 5° back to 95° bent; trunk leans forward again.",
+   "active": "The muscles lengthen under load (eccentric work) and control the lowering. The quadriceps work harder as the knee bends.",
+   "cite": "No source read measured the lowering phase; eccentric control and levels from memory."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Krause Neto W, Soares EG, Vieira TL, Aguiar R, Chola TA, Sampaio VDL, Gama EF. Gluteus maximus activation during common strength and hypertrophy exercises: a systematic review. Journal of Sports Science and Medicine 2020;19(1):195-203. Sixteen studies, surface EMG as % MVIC; step-up 169 ± 101 % MVIC, rank 1 of 24, from one study (Simenz and others, 2012, 15 participants, 6RM). Page read through a page-summary tool; no quadriceps or hamstring data in it.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7039033",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Boudreau SN and others. Hip-muscle activation during the lunge, single-leg squat, and step-up-and-over exercises. Journal of Sport Rehabilitation 2009. 44 healthy adults. Abstract read; ordering only, no figures. (Journal and year from memory.)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19321909/",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Attachments and actions of the muscles drawn: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System). The shape of the activity bars through the movement. From memory.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "Activity bars are relative (low, moderate, high). The reviews read give gluteus maximus activity for a step-up as a whole, not through the movement, and none gave quadriceps activity, so the shapes are from memory of mechanics, not measurements.",
+  "The two sources disagree on how active gluteus maximus is in a step-up compared with other exercises [1][2]. They differ in method and movement; neither resolves the question.",
+  "Joint angles are illustrative, not from a study: knee about 95° bent to 5°, hip about 95° to 3°, ankle about 25° foot-up at the start, trunk leaning forward 25° at the start. The step is drawn about 22 cm high (80 px at 3.6 px to the centimetre), chosen only to suit that knee range. The effect of step height on the muscles was not found.",
+  "Hamstrings, soleus and gastrocnemius are not drawn because no step-up source read here measured them. Their role is unknown here, not shown to be small.",
+  "Gluteus maximus lies on the outer side of the hip. From the inside it would be hidden by the pelvis, so it is drawn as if seen through.",
+  "Only the working leg is drawn; the other leg, the hands and any weight are not.",
+  "Bones are simplified. The kneecap slides round the end of the thigh bone by a fixed rule, and the foot is drawn as rigid blocks."
+ ],
+ "swole": {
+  "Q09": "standard"
+ },
+ "checked": false
+}

@@ -1,0 +1,262 @@
+{
+ "id": "leg-extension",
+ "title": "Leg Extension",
+ "subtitle": "All four quadriceps straighten the knee; only one crosses the hip",
+ "categories": [
+  "Legs"
+ ],
+ "exercises": [
+  "Leg extension machine"
+ ],
+ "rig": "leg-side",
+ "view": "Left leg from the inside.",
+ "loopSeconds": 5,
+ "thumbAt": 47,
+ "brief": "All four quadriceps straighten the knee, but only rectus femoris also crosses the hip. Compare an upright seat with a reclined one.",
+ "summary": [
+  "In the seated leg extension you sit with your back on a pad and straighten your knee against a pad on your shin. Nothing else moves: the hip stays still and only the knee works through its range, from about 90° bent to nearly straight. Because the foot is free, this is an open-chain exercise (the opposite of a squat or leg press, where the foot is fixed).",
+  "The quadriceps are the four muscles on the front of the thigh. Three of them, the vasti, start on the thigh bone and cross only the knee. The fourth, rectus femoris, starts on the front lower spine of the hip bone (anterior inferior iliac spine) and so crosses the hip as well as the knee. All four join in the tendon that runs over the kneecap to the shin bone.",
+  "In a study of ten men, the leg extension produced more rectus femoris activity than the squat or leg press, which produced more activity in the vasti. Quadriceps activity in the leg extension was greatest with the knee near full extension, the opposite of the squat and leg press, where it was greatest with the knee near full bend [1].",
+  "Because rectus femoris crosses the hip, the seat back changes its length. Sitting upright, with the hip bent to about 90°, rectus femoris is shortened at the hip while it works at the knee. Reclining the seat, to about 40° of hip bend, lengthens it at the hip. In 22 untrained men who trained one leg at each hip angle for ten weeks, the rectus femoris grew more with the hip at 40° than at 90°, while vastus lateralis grew the same either way [2]. The study measured muscle growth by ultrasound, not muscle activity, and was on untrained men, so it does not say that rectus femoris is more active when reclined.",
+  "The two variants differ only in the seat back angle. The bars are the same for both, because no study read here measured the activity at the two angles."
+ ],
+ "structures": [
+  {
+   "id": "vasti",
+   "name": "Quadriceps, three vasti",
+   "latin": "Mm. vastus lateralis, medialis et intermedius",
+   "colour": "#c0504d",
+   "act": "lift"
+  },
+  {
+   "id": "rectus_femoris",
+   "name": "Rectus femoris",
+   "latin": "M. rectus femoris",
+   "colour": "#d0872a",
+   "act": "rf"
+  }
+ ],
+ "variantLabel": "Seat back",
+ "variants": [
+  {
+   "id": "upright",
+   "label": "Upright",
+   "pose": {
+    "mode": "open",
+    "hip": [
+     80,
+     215
+    ],
+    "trunk": 0,
+    "hipFlex": 90,
+    "ankle": 0,
+    "props": [
+     "seat",
+     "shin-pad",
+     "back-pad"
+    ],
+    "seatLen": 125
+   },
+   "gain": {},
+   "note": "Hip bent to about 90°. Rectus femoris is shortened at the hip while it straightens the knee. In the training study it grew less than with the seat reclined [2]."
+  },
+  {
+   "id": "reclined",
+   "label": "Reclined",
+   "pose": {
+    "mode": "open",
+    "hip": [
+     90,
+     195
+    ],
+    "trunk": -50,
+    "hipFlex": 40,
+    "ankle": 0,
+    "props": [
+     "seat",
+     "shin-pad",
+     "back-pad"
+    ],
+    "seatLen": 125
+   },
+   "gain": {},
+   "note": "Hip bent to about 40° (seat back reclined about 50°). Rectus femoris is longer at the hip. In the training study it grew more than with the hip at 90°, and vastus lateralis grew the same [2]. The bars are the same as for the upright seat."
+  }
+ ],
+ "tracks": {
+  "knee": [
+   [
+    0,
+    90
+   ],
+   [
+    40,
+    5
+   ],
+   [
+    50,
+    5
+   ],
+   [
+    90,
+    90
+   ],
+   [
+    100,
+    90
+   ]
+  ]
+ },
+ "activity": {
+  "lift": [
+   [
+    0,
+    0.3
+   ],
+   [
+    15,
+    0.5
+   ],
+   [
+    30,
+    0.85
+   ],
+   [
+    40,
+    1
+   ],
+   [
+    50,
+    1
+   ],
+   [
+    65,
+    0.8
+   ],
+   [
+    85,
+    0.45
+   ],
+   [
+    100,
+    0.3
+   ]
+  ],
+  "rf": [
+   [
+    0,
+    0.25
+   ],
+   [
+    15,
+    0.45
+   ],
+   [
+    30,
+    0.8
+   ],
+   [
+    40,
+    1
+   ],
+   [
+    50,
+    1
+   ],
+   [
+    65,
+    0.75
+   ],
+   [
+    85,
+    0.4
+   ],
+   [
+    100,
+    0.25
+   ]
+  ]
+ },
+ "readouts": [
+  "hip",
+  "knee"
+ ],
+ "readoutLabels": {
+  "hip": "Hip",
+  "knee": "Knee"
+ },
+ "phases": [
+  {
+   "from": 0,
+   "to": 40,
+   "name": "Straightening",
+   "short": "Lift",
+   "joints": "Knee from 90° bent to 5° bent. Hip fixed: about 90° bent (upright seat) or about 40° (reclined). Ankle level.",
+   "active": "The four quadriceps shorten under load (concentric work). Effort rises as the knee nears straight. Rectus femoris works at the knee and is shortened at the hip when upright.",
+   "cite": "Quadriceps activity greatest near full extension, rectus femoris more active than in squat and leg press [1]. Hip angles from [2]. Exact shape of the bar is from memory."
+  },
+  {
+   "from": 40,
+   "to": 50,
+   "name": "Top",
+   "short": "Top",
+   "joints": "Knee about 5° short of straight.",
+   "active": "Peak effort. Most machines give the hardest part of the lift here, because the weight acts through a longer lever.",
+   "cite": "Peak near extension [1]. The lever explanation is from memory."
+  },
+  {
+   "from": 50,
+   "to": 90,
+   "name": "Lowering",
+   "short": "Lower",
+   "joints": "Knee from 5° back to 90° bent.",
+   "active": "The quadriceps lengthen under load (eccentric work), at falling effort as the knee bends.",
+   "cite": "From memory; the studies read here did not separate lowering from lifting."
+  },
+  {
+   "from": 90,
+   "to": 100,
+   "name": "Bottom",
+   "short": "",
+   "joints": "Knee about 90° bent.",
+   "active": "Lowest effort in the cycle. Rectus femoris is stretched across the hip and knee together, most with the seat reclined.",
+   "cite": "Geometry of the drawing; the stretch is from standard anatomy (from memory)."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Escamilla RF, Fleisig GS, Zheng N, Barrentine SW, Wilk KE, Andrews JR. Biomechanics of the knee during closed kinetic chain and open kinetic chain exercises. Medicine and Science in Sports and Exercise 1998;30(4):556-569. Ten men; squat, leg press and knee extension at 12-repetition maximum. Open chain: quadriceps activity greatest near full extension, more rectus femoris activity than closed chain. Abstract read.",
+   "url": "https://doi.org/10.1097/00005768-199804000-00014",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Larsen S, Sandvik Kristiansen B, Swinton PA, Wolf M, Bao Fredriksen A, Nygaard Falch H, van den Tillaar R, Østerås Sandberg N. The effects of hip flexion angle on quadriceps femoris muscle hypertrophy in the leg extension exercise. Journal of Sports Sciences 2025;43(2):210-221. Twenty-two untrained men, ten weeks, one leg at 40° and one at 90° hip flexion; ultrasound. Rectus femoris grew more at 40°; vastus lateralis the same. Abstract read.",
+   "url": "https://doi.org/10.1080/02640414.2024.2444713",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Attachments and actions of the quadriceps, and the typical machine range: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System) and general knowledge. From memory.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "Activity bars are relative (low, moderate, high). They follow one older study of where in the range the quadriceps are most active [1] and are otherwise from memory. They are not measurements.",
+  "The bars are the same for both seat angles. The only study read on seat angle measured muscle growth, not activity [2]. The reclined seat is drawn at 40° of hip bend to match that study; machines differ.",
+  "Rectus femoris is drawn as a single ribbon from the front lower spine of the hip bone to the shin bone, passing over the kneecap. The vasti are drawn as one ribbon from the thigh to the shin.",
+  "Which of the three vasti works most, and how foot or knee turn changes that, is not shown.",
+  "The pad against the shin sits at a fixed height; moving it changes the lever, not the muscles' work much, but this is not drawn.",
+  "Bones are simplified. The kneecap slides round the end of the thigh bone by a fixed rule, and the foot is drawn as rigid blocks."
+ ],
+ "swole": {
+  "Q04": "upright"
+ },
+ "checked": false,
+ "drawOrder": [
+  "vasti",
+  "rectus_femoris"
+ ]
+}
