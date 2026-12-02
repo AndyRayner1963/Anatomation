@@ -60,5 +60,9 @@ function closedSpline(P){var n=P.length,d='M'+f1(P[0]),i;for(i=0;i<n;i++){var p0
 function mixCHex(a,b,w){var A=hex(a),B=hex(b);return '#'+[0,1,2].map(function(i){return ('0'+Math.round(A[i]+(B[i]-A[i])*w).toString(16)).slice(-2);}).join('');}
 
 
-window.ANAT={rigs:{},h:h,s:s,rad:rad,deg:deg,sm:sm,mid:mid,mixP:mixP,f1:f1,hex:hex,mixC:mixC,mixCHex:mixCHex,level:level,mkTrack:mkTrack,ribbon:ribbon,musclePair:musclePair,rotM:rotM,trM:trM,mulM:mulM,ap:ap,mstr:mstr,closedSpline:closedSpline};
+/* A ring drawn where a muscle or tendon crosses a joint: the point of its centre line nearest the joint's centre. */
+function crossing(parent,colour){var c=s('circle',{r:4.2,fill:'#ffffff','stroke-width':1.7,stroke:mixC(colour,'#000000',0.3)},parent);
+  return {at:function(pts,joint){var best=pts[0],bd=1e12;for(var i=0;i<pts.length;i++){var dx=pts[i][0]-joint[0],dy=pts[i][1]-joint[1],d=dx*dx+dy*dy;if(d<bd){bd=d;best=pts[i];}}c.setAttribute('cx',best[0].toFixed(1));c.setAttribute('cy',best[1].toFixed(1));},
+          put:function(p){c.setAttribute('cx',p[0].toFixed(1));c.setAttribute('cy',p[1].toFixed(1));}};}
+window.ANAT={rigs:{},crossing:crossing,h:h,s:s,rad:rad,deg:deg,sm:sm,mid:mid,mixP:mixP,f1:f1,hex:hex,mixC:mixC,mixCHex:mixCHex,level:level,mkTrack:mkTrack,ribbon:ribbon,musclePair:musclePair,rotM:rotM,trM:trM,mulM:mulM,ap:ap,mstr:mstr,closedSpline:closedSpline};
 })();

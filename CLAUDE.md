@@ -21,4 +21,5 @@ Anatomical animations for one user: which muscles and tendons work at each point
 5. British English, title-case headings, no em dashes, plain words.  Explain an anatomical term the first time it appears on a page.
 6. Colours for structures come from the palette in `CONTRACT.md`.  Bones, flesh and type come from the tokens in `docs/css/app.css` and the constants in `core.js`.
 7. Run `tests/run.sh` before every commit; nothing is pushed with a failing test.
-8. Bump `docs/version.js` with every push that changes anything under `docs/`.
+8. Bump `docs/version.js` with every push that changes anything under `docs/`.  That is the only release step: the service worker reads its file list from `index.html` (every script and stylesheet tag) and from `content/index.json`, so a new rig is added to `index.html` and a new family to the index.
+9. Each rig draws a ring (`ANAT.crossing`) where a muscle or tendon crosses a joint.

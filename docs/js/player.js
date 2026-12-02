@@ -4,6 +4,8 @@
 'use strict';
 var U=window.ANAT,h=U.h,s=U.s,rad=U.rad,deg=U.deg,sm=U.sm,mid=U.mid,mixP=U.mixP,f1=U.f1,hex=U.hex,mixC=U.mixC,mixCHex=U.mixCHex,level=U.level,mkTrack=U.mkTrack,ribbon=U.ribbon,musclePair=U.musclePair,rotM=U.rotM,trM=U.trM,mulM=U.mulM,ap=U.ap,mstr=U.mstr,closedSpline=U.closedSpline;
 var READ={elbow:'Elbow',shoulder:'Shoulder',longhead:'Long head',ankle:'Ankle',toe:'Big toe',arch:'Arch',grf:'Floor force',fascia:'Fascia tension'};
+function ckKey(A){return 'anatomation.checked.'+A.id;}
+U.isChecked=function(A){if(A.checked)return true;try{return localStorage.getItem(ckKey(A))==='1';}catch(_){return false;}};
 function player(app,A,vStart){
   var svg=s('svg',{role:'img','aria-label':A.title+' animation'}),rig=U.rigs[A.rig](svg,A);svg.setAttribute('viewBox',rig.viewBox);
   var st={t:0,playing:!window.matchMedia('(prefers-reduced-motion: reduce)').matches,speed:1,vi:Math.max(0,vStart||0),last:0};
@@ -31,14 +33,20 @@ function player(app,A,vStart){
     h('p',{},h('b',{text:gait?'What it shows. ':'For. '})),h('ul',{},A.evidence['for'].map(function(x){return h('li',{text:nocite(x)});})),
     h('p',{style:'margin-top:8px'},h('b',{text:gait?'What it cannot show. ':'Against, or qualifying. '})),h('ul',{},A.evidence.against.map(function(x){return h('li',{text:nocite(x)});})),
     h('p',{style:'margin:8px 0 0'},h('b',{text:gait?'Next. ':'Verdict. '}),nocite(A.evidence.verdict)));}
+  function checkLine(){
+    if(U.isChecked(A))return null;
+    var line=h('p',{class:'unchecked'},'Not yet checked against the phase table. ',h('button',{type:'button',text:'Mark as checked'}));
+    line.querySelector('button').addEventListener('click',function(){try{localStorage.setItem(ckKey(A),'1');}catch(_){ }line.remove();});
+    return line;
+  }
   var page=h('div',{class:'player'},
-    h('div',{class:'stagecol'},h('div',{class:'stage'},svg,now,view,h('div',{class:'inkey'},key,readLine)),controls,brace,vwrap,vwrap?vnote:null,A.stageNote?h('p',{class:'vnote',text:A.stageNote}):null),
+    h('div',{class:'stagecol'},h('div',{class:'stage'},svg,now,view,h('div',{class:'inkey'},key,readLine,h('div',{class:'ringnote',text:'Rings mark where a muscle or tendon crosses a joint.'}))),controls,brace,vwrap,vwrap?vnote:null,A.stageNote?h('p',{class:'vnote',text:A.stageNote}):null),
     h('div',{},
       h('h2',{style:'margin-top:0',text:'In More Detail'}),A.summary.map(function(x){return h('p',{text:nocite(x)});}),
       h('p',{class:'names',text:'Latin names: '+A.structures.map(function(x){return x.name+' – '+x.latin;}).join('; ')+'.'}),
       ev,
       h('h2',{text:'Phase Table'}),h('div',{class:'tw'},table),
-      h('h2',{text:'What Is Simplified'}),h('ul',{class:'plain'},A.simplified.map(function(x){return h('li',{text:nocite(x)});}))));
+      h('h2',{text:'What Is Simplified'}),h('ul',{class:'plain'},A.simplified.map(function(x){return h('li',{text:nocite(x)});})),checkLine()));
   app.replaceChildren(h('h1',{text:A.title}),h('p',{class:'brief',text:A.brief}),page);
 
   function render(){

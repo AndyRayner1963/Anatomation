@@ -12,7 +12,7 @@ function browse(app,index,loaded){
   function card(it){
     var th=h('div',{class:'thumb'});
     if(it.live){var sv=s('svg',{});var rg=U.rigs[it.A.rig](sv,it.A,{thumb:true});sv.setAttribute('viewBox',rg.viewBox);rg.update(it.A.thumbAt||0,0);th.append(sv);}else th.textContent='Planned';
-    var body=h('div',{},h('b',{},it.title,h('span',{class:'badge'+(it.live?' live':''),text:it.live?'Built':'Planned'})),h('div',{class:'ex',text:it.exercises.join(' · ')}),h('div',{class:'dots'},it.muscles.slice(0,4).map(function(m){return h('span',{text:m});})));
+    var body=h('div',{},h('b',{},it.title,h('span',{class:'badge'+(it.live?' live':''),text:it.live?'Built':'Planned'}),it.live&&!U.isChecked(it.A)?h('span',{class:'badge unchecked-badge',text:'Unchecked'}):null),h('div',{class:'ex',text:it.exercises.join(' · ')}),h('div',{class:'dots'},it.muscles.slice(0,4).map(function(m){return h('span',{text:m});})));
     return it.live?h('a',{class:'card live',href:'#'+it.id},th,body):h('div',{class:'card plan'},th,body);
   }
   function draw(){
@@ -27,7 +27,7 @@ function browse(app,index,loaded){
       out.append(h('div',{class:'sect'},c,h('span',{text:list.length+(list.length===1?' animation':' animations')})),h('div',{class:'grid'},list.map(card)));});
   }
   input.addEventListener('input',draw);
-  app.replaceChildren(h('h1',{text:'Browse'}),h('p',{class:'sub',text:'Search by body part, exercise name or muscle name. English and Latin names both work.'}),h('label',{class:'search','for':'q'},h('span',{'aria-hidden':'true',text:'⌕'}),input),chips,count,out);
+  app.replaceChildren(h('h1',{text:'Browse'}),h('p',{class:'sub',text:'Search by body part, exercise name or muscle name. English and Latin names both work.'}),h('label',{class:'search','for':'q'},h('span',{'aria-hidden':'true',text:'⌕'}),input),chips,count,out,h('p',{class:'verline',text:window.ANAT_VERSION?'Version '+window.ANAT_VERSION:''}));
   draw();return function(){};
 }
 

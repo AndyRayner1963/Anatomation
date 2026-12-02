@@ -44,7 +44,7 @@ ANAT.rigs['<rig-name>'] = function (svg, data, opt) {
 | `structures` | List of `{id, name, latin, colour, act}`; `act` names the activity curve the structure follows.  Order is the order of the key |
 | `drawOrder` | Optional: structure ids from deepest to nearest |
 | `variantLabel`, `variants` | Optional.  Each variant: `{id, label, pose, gain, note}`; `pose` is read by the rig; `gain` scales activity per structure |
-| `tracks` | Joint angles and other curves as keyframes `[[percent, value], ...]`, 0 and 100 included, first and last values equal |
+| `tracks` | Joint angles and other curves as keyframes `[[percent, value], ...]`, 0 and 100 included, first and last values equal.  A track that is a position travelled once and used only for part of the loop (the centre of pressure in walking) is exempt, and is named in the checker's allow-list |
 | `activity` | Activity curves as keyframes, 0 to 1 |
 | `readouts` | Keys of the readout line under the key |
 | `labels` | Optional labels drawn on the picture |

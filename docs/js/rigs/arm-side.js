@@ -9,7 +9,7 @@ function armRig(svg,A,opt){
   for(k in A.activity)act[k]=mkTrack(A.activity[k]);
   var gBack=s('g',{},svg),gCable=s('g',{},svg),gFO=s('g',{stroke:'#d2cfc8',fill:'none','stroke-linecap':'round'},svg),gFF=s('g',{stroke:'#f6f5f2',fill:'none','stroke-linecap':'round'},svg),
       gHead2=s('g',{},svg),gBO=s('g',{stroke:'#98958e',fill:'#98958e','stroke-linecap':'round'},svg),gBF=s('g',{stroke:'#e6e4df',fill:'#e6e4df','stroke-linecap':'round'},svg),
-      gMus=s('g',{},svg),gHand=s('g',{},svg),gLab=s('g',{},svg);
+      gMus=s('g',{},svg),gX=s('g',{},svg),gHand=s('g',{},svg),gLab=s('g',{},svg);
   var torso=s('path',{fill:'#f4f2ee',stroke:'#cfccc5','stroke-width':1.2},gBack),head=s('path',{fill:'#f4f2ee',stroke:'#cfccc5','stroke-width':1.2},gBack),head2=null;
   var cable=s('path',{stroke:'#55595e','stroke-width':1.6,fill:'none'},gCable);
   function pair(w){return [s('path',{'stroke-width':w+2.6},gFO),s('path',{'stroke-width':w},gFF)];}
@@ -25,6 +25,9 @@ function armRig(svg,A,opt){
   var mus={},order=A.drawOrder||A.structures.map(function(x){return x.id;}),byId={};
   A.structures.forEach(function(x){byId[x.id]=x;});
   order.forEach(function(id){mus[id]=musclePair(gMus,byId[id].colour);});
+  /* Which joints each muscle crosses: a ring is drawn at each. */
+  var CROSS={biceps_long:['S','E'],biceps_short:['S','E'],brachialis:['E'],brachioradialis:['E'],triceps_long:['S','E'],triceps_lateral:['E'],triceps_medial:['E']},rings={};
+  if(!opt.thumb)order.forEach(function(id){rings[id]=(CROSS[id]||[]).map(function(j){return {j:j,ring:U.crossing(gX,byId[id].colour)};});});
   var load=s('g',{},gHand),handO=s('circle',{r:16,fill:'#f6f5f2',stroke:'#c9c6bf','stroke-width':1.4},gHand),thumb=s('path',{fill:'none',stroke:'#c9c6bf','stroke-width':1.2,'stroke-linecap':'round'},gHand);
   var labels=(opt.thumb?[]:(A.labels||[])).map(function(L){var g=s('g',{},gLab);var ln=s('path',{stroke:'#9a9892','stroke-width':0.8,fill:'none'},g);var dot=s('circle',{r:2.2,fill:'#55595e'},g);
     var tx=s('text',{'font-size':10.5,fill:'#55595e','text-anchor':L.align||'middle'},g);var t1=s('tspan',{},tx);t1.textContent=L.text;var t2=null;if(L.text2){t2=s('tspan',{dy:12},tx);t2.textContent=L.text2;}
@@ -70,7 +73,8 @@ function armRig(svg,A,opt){
     line(bUln,g.F(-4,-4),g.F(LF,-3.5));at(kOle,g.F(-8,-5.5));line(bRad,g.F(8,4),g.F(LF,4));at(kRad,g.F(7,4));
     var a0=act.flex?act.flex(t):act.ext(t),out={act:{},len:{}};
     order.forEach(function(id){var D=DEF[id],r=ribbon(D.P(g),{tp:D.tp,td:D.td,wt:D.wt,wb:D.wb,kmax:D.kmax,Lb0:REST[id].Lb}),a=Math.min(1,a0*(v.gain[id]==null?1:v.gain[id]));
-      mus[id].set(r,a);out.act[id]=a;out.len[id]=r.L/REST[id].L;});
+      mus[id].set(r,a);out.act[id]=a;out.len[id]=r.L/REST[id].L;
+      (rings[id]||[]).forEach(function(x){x.ring.at(r.pts,x.j==='S'?S:E);});});
     /* hand and load */
     var hc=g.F(LF+17,1);handO.setAttribute('cx',hc[0]);handO.setAttribute('cy',hc[1]);
     thumb.setAttribute('d','M'+f1(g.F(LF+8,9))+'L'+f1(g.F(LF+22,11))+'M'+f1(g.F(LF+24,-9))+'L'+f1(g.F(LF+24,6)));

@@ -27,6 +27,7 @@ function footRig(svg,A,opt){
   var pf=s('path',{fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},svg);
   var skinO=s('path',{fill:'none',stroke:'#cfccc5','stroke-width':1.4},svg);
   var ground=s('path',{d:'M-20,'+G+'L420,'+G,stroke:'#aaa7a0','stroke-width':1.5},gGround),ticks=s('path',{stroke:'#cfccc5','stroke-width':1.2,'data-skip':1},gGround);
+  var gX=s('g',{},svg),xTP=opt.thumb?null:U.crossing(gX,col.tib_post),xAT=opt.thumb?null:U.crossing(gX,col.achilles),xPF=opt.thumb?null:U.crossing(gX,col.plantar_fascia);
   var gOver=s('g',{},svg);
   var arrow=s('path',{fill:'none',stroke:'#3c4045','stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round','data-skip':1},gOver),arrowT=s('text',{'font-size':10.5,fill:'#3c4045'},gOver);
   var refLine=s('path',{stroke:'#1e2226','stroke-width':1.3,'stroke-dasharray':'2.5 2.5',fill:'none'},gOver),nowLine=s('path',{stroke:'#1e2226','stroke-width':1.5,fill:'none'},gOver);
@@ -61,16 +62,17 @@ function footRig(svg,A,opt){
     function P(fr,x,y){return ap(M[fr],[x,y]);}
     var sk=closedSpline(SKIN.map(function(q){return P(q[0],q[1],q[2]);}));skinF.setAttribute('d',sk);skinO.setAttribute('d',sk);
     var aTP=act.tib_post(t),aPF=act.plantar_fascia(t),aAT=act.achilles(t);
-    tp.set(ribbon([P('shank',99,-110),P('shank',99,30),P('shank',100,130),P('shank',102,200),P('shank',105,236),P('shank',108,258),P('shank',114,278),P('rear',134,290),P('rear',158,295),P('fore',178,297)],{tp:10,td:150,wt:2.6,wb:9,n:44}),aTP);
+    var rTP=ribbon([P('shank',99,-110),P('shank',99,30),P('shank',100,130),P('shank',102,200),P('shank',105,236),P('shank',108,258),P('shank',114,278),P('rear',134,290),P('rear',158,295),P('fore',178,297)],{tp:10,td:150,wt:2.6,wb:9,n:44});tp.set(rTP,aTP);
     var nt=P('fore',178,297);tpSlips.setAttribute('d','M'+f1(nt)+'L'+f1(P('fore',204,304))+'M'+f1(nt)+'L'+f1(P('fore',226,307))+'M'+f1(P('rear',150,296))+'L'+f1(P('rear',140,303)));
     tpSlips.setAttribute('stroke',mixC(mixCHex(col.tib_post,'#f6f5f2',0.66),col.tib_post,aTP));
-    calf.set(ribbon([P('shank',77,-110),P('shank',78,30),P('shank',79,125),P('shank',80,185),P('shank',79,236),P('rear',69,306)],{tp:10,td:124,wt:3.2,wb:15,n:36}),aAT);
+    var rAT=ribbon([P('shank',77,-110),P('shank',78,30),P('shank',79,125),P('shank',80,185),P('shank',79,236),P('rear',69,306)],{tp:10,td:124,wt:3.2,wb:15,n:36});calf.set(rAT,aAT);
     /* plantar fascia: straight from the heel bone to the underside of the big-toe joint, then wound round it to the toe */
     var C=P('fore',286,326),p0=P('rear',96,333),p1=P('hal',300,337),r=13,dx=p0[0]-C[0],dy=p0[1]-C[1],dist=Math.hypot(dx,dy),b=Math.atan2(dy,dx),al=Math.acos(r/dist);
     var cand=[b+al,b-al].map(function(a){return [a,[C[0]+r*Math.cos(a),C[1]+r*Math.sin(a)]];}),pick=cand[0];
     cand.forEach(function(c){var tv=[c[1][0]-p0[0],c[1][1]-p0[1]],cv=[C[0]-p0[0],C[1]-p0[1]];if(tv[0]*cv[1]-tv[1]*cv[0]<0)pick=c;});
     var a1=Math.atan2(p1[1]-C[1],p1[0]-C[0]),sweep=(pick[0]-a1)%(2*Math.PI);if(sweep<0)sweep+=2*Math.PI;if(sweep>Math.PI)sweep=0;
     var d='M'+f1(p0)+'L'+f1(pick[1]);for(var i=1;i<=8;i++){var a=pick[0]-sweep*i/8;d+='L'+f1([C[0]+r*Math.cos(a),C[1]+r*Math.sin(a)]);}d+='L'+f1(p1);
+    if(xTP){var ank=P('rear',120,264);xTP.at(rTP.pts,ank);xAT.at(rAT.pts,ank);var am=pick[0]-sweep*0.5;xPF.put([C[0]+r*Math.cos(am),C[1]+r*Math.sin(am)]);}
     pf.setAttribute('d',d);pf.setAttribute('stroke',mixC(mixCHex(col.plantar_fascia,'#f6f5f2',0.6),col.plantar_fascia,aPF));pf.setAttribute('stroke-width',(3.6+2.6*aPF).toFixed(2));
     /* ground, floor force, arch marker */
     var td='';for(var x=-40+(scroll%40);x<440;x+=40)td+='M'+x.toFixed(1)+','+G+'l-9,11';ticks.setAttribute('d',td);
