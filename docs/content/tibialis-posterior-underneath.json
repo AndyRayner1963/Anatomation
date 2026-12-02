@@ -1,0 +1,439 @@
+{
+ "id": "tibialis-posterior-underneath",
+ "title": "Tibialis Posterior Under the Foot",
+ "subtitle": "Where it attaches, and what holds the arch in quiet standing",
+ "categories": [
+  "Foot and Ankle"
+ ],
+ "exercises": [
+  "Standing"
+ ],
+ "rig": "foot-under",
+ "thumbAt": 50,
+ "loopSeconds": 10,
+ "view": "Sole of the left foot from underneath.",
+ "brief": "Tibialis posterior (red) attaches first to the navicular, then fans out under the midfoot, crossing peroneus longus (green). Weight comes onto the foot, is held, and comes off: in quiet standing the muscles are nearly quiet.",
+ "summary": [
+  "Tibialis posterior (red) is a deep calf muscle. Its tendon passes sharply behind the inside ankle bone into the foot [1]. Its front part attaches to the tuberosity of the navicular, the bump on the inner side of the midfoot; its middle and back parts spread to the other tarsal bones (the bones of the back and middle of the foot) and to the bases of the middle three metatarsals, the long bones of the forefoot [1].",
+  "Peroneus longus (green) comes along the outer edge, turns under the cuboid and crosses the sole to the base of the big toe's metatarsal and the inside cuneiform. The two tendons cross under the midfoot from opposite sides. They are traditionally described as a stirrup or sling that holds up the arch; no study testing that was read for this page.",
+  "In quiet standing the arch needs little muscle work. The classic study found that loads of 100 to 200 pounds on one foot were carried by the ligaments and bones alone, and that muscles came into play only at about 400 pounds [2], so the activity drawn is low. What holds the arch instead is passive: the ligaments between the bones, and the plantar fascia (blue), the tough sheet under the sole, which tightens as weight comes on.",
+  "Tibialis posterior does its real work in walking, as the foot takes weight and again before push-off: see the walking views."
+ ],
+ "structures": [
+  {
+   "id": "tib_post",
+   "name": "Tibialis posterior",
+   "latin": "M. tibialis posterior",
+   "colour": "#c0504d",
+   "act": "tib_post"
+  },
+  {
+   "id": "peroneus_longus",
+   "name": "Peroneus longus",
+   "latin": "M. fibularis (peroneus) longus",
+   "colour": "#4e9a5a",
+   "act": "peroneus_longus"
+  },
+  {
+   "id": "plantar_fascia",
+   "name": "Plantar fascia",
+   "latin": "Aponeurosis plantaris",
+   "colour": "#4f63c6",
+   "act": "plantar_fascia"
+  }
+ ],
+ "drawOrder": [
+  "tib_post",
+  "peroneus_longus",
+  "plantar_fascia"
+ ],
+ "tracks": {
+  "copx": [
+   [
+    0,
+    1
+   ],
+   [
+    30,
+    1
+   ],
+   [
+    38,
+    3
+   ],
+   [
+    46,
+    -1
+   ],
+   [
+    54,
+    2.5
+   ],
+   [
+    62,
+    -2
+   ],
+   [
+    70,
+    1
+   ],
+   [
+    100,
+    1
+   ]
+  ],
+  "copy": [
+   [
+    0,
+    100
+   ],
+   [
+    30,
+    100
+   ],
+   [
+    36,
+    104
+   ],
+   [
+    44,
+    97
+   ],
+   [
+    52,
+    105
+   ],
+   [
+    60,
+    96
+   ],
+   [
+    66,
+    102
+   ],
+   [
+    70,
+    100
+   ],
+   [
+    100,
+    100
+   ]
+  ],
+  "grf": [
+   [
+    0,
+    0
+   ],
+   [
+    5,
+    0
+   ],
+   [
+    30,
+    0.5
+   ],
+   [
+    70,
+    0.5
+   ],
+   [
+    95,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "p_heel": [
+   [
+    0,
+    0
+   ],
+   [
+    5,
+    0
+   ],
+   [
+    30,
+    1
+   ],
+   [
+    70,
+    1
+   ],
+   [
+    95,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "p_mid": [
+   [
+    0,
+    0
+   ],
+   [
+    5,
+    0
+   ],
+   [
+    30,
+    0.3
+   ],
+   [
+    70,
+    0.3
+   ],
+   [
+    95,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "p_ball": [
+   [
+    0,
+    0
+   ],
+   [
+    5,
+    0
+   ],
+   [
+    30,
+    0.8
+   ],
+   [
+    70,
+    0.8
+   ],
+   [
+    95,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "p_toes": [
+   [
+    0,
+    0
+   ],
+   [
+    5,
+    0
+   ],
+   [
+    30,
+    0.3
+   ],
+   [
+    70,
+    0.3
+   ],
+   [
+    95,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ]
+ },
+ "activity": {
+  "tib_post": [
+   [
+    0,
+    0
+   ],
+   [
+    5,
+    0
+   ],
+   [
+    30,
+    0.08
+   ],
+   [
+    70,
+    0.08
+   ],
+   [
+    95,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "peroneus_longus": [
+   [
+    0,
+    0
+   ],
+   [
+    5,
+    0
+   ],
+   [
+    30,
+    0.08
+   ],
+   [
+    70,
+    0.08
+   ],
+   [
+    95,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "plantar_fascia": [
+   [
+    0,
+    0.04
+   ],
+   [
+    5,
+    0.04
+   ],
+   [
+    30,
+    0.35
+   ],
+   [
+    70,
+    0.35
+   ],
+   [
+    95,
+    0.04
+   ],
+   [
+    100,
+    0.04
+   ]
+  ]
+ },
+ "readouts": [
+  "grf",
+  "cop"
+ ],
+ "readoutLabels": {
+  "grf": "Load on this foot",
+  "cop": "Pressure"
+ },
+ "stageNote": "Black dot: centre of pressure; dotted line: its recent path as the body sways. Grey patches: parts of the sole on the floor. Standing on both feet, so each foot carries about half the body weight. The pressure point lies between heel and ball, where they balance, though the midfoot itself carries little.",
+ "evidence": {
+  "claim": "Tibialis posterior and peroneus longus form a stirrup that holds up the arch",
+  "for": [
+   "The anatomy fits the picture: tibialis posterior reaches under the midfoot from the inside [1] and peroneus longus from the outside, and the two cross beneath the arch.",
+   "Tibialis posterior is described as the main active support of the arch in walking [1]."
+  ],
+  "against": [
+   "In quiet standing the muscles are reported to be inactive [2], so a stirrup could act only when they work: in walking, or under a heavy load.",
+   "No study measuring a joint stirrup action was read for this page."
+  ],
+  "verdict": "A traditional description, not checked here. Treat it as a picture of the anatomy, not a proven mechanism."
+ },
+ "phases": [
+  {
+   "from": 0,
+   "to": 5,
+   "name": "Unloaded",
+   "short": "",
+   "joints": "Seated, foot resting on the floor with no weight on it.",
+   "active": "Tibialis posterior and peroneus longus quiet. Fascia slack.",
+   "cite": "Attachments [1]. Activity from memory."
+  },
+  {
+   "from": 5,
+   "to": 30,
+   "name": "Taking weight",
+   "short": "On",
+   "joints": "Standing up. The load on this foot rises to about half the body weight.",
+   "active": "Fascia tightening as the arch takes load. Little muscle activity.",
+   "cite": "Half the body weight on each foot is simple arithmetic for standing on both feet. Low muscle activity [2]; fascia tightening with load is standard, from memory."
+  },
+  {
+   "from": 30,
+   "to": 70,
+   "name": "Standing",
+   "short": "Standing",
+   "joints": "Quiet standing on both feet. Load under the heel and the ball of the foot; the pressure point, in front of the ankle, sways a few millimetres.",
+   "active": "Tibialis posterior and peroneus longus nearly quiet. The arch is held by its ligaments and the fascia, passively.",
+   "cite": "[2]. Where the load lies under the standing foot and the position of the pressure point are from memory; the low midfoot load is measured in walking [3], not standing. The size of the sway drawn is from memory."
+  },
+  {
+   "from": 70,
+   "to": 95,
+   "name": "Unloading",
+   "short": "Off",
+   "joints": "Sitting down. Load comes off the foot.",
+   "active": "Fascia slackening.",
+   "cite": "From memory."
+  },
+  {
+   "from": 95,
+   "to": 100,
+   "name": "Unloaded",
+   "short": "",
+   "joints": "Foot resting with no weight on it.",
+   "active": "Quiet.",
+   "cite": "From memory."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Semple R, Murley GS, Woodburn J, Turner DE. Tibialis posterior in health and disease: a review of structure and function with specific reference to electromyographic studies. Journal of Foot and Ankle Research 2009;2:24. Reread this session: the tendon passes sharply behind the inside ankle bone; its front part attaches to the tuberosity of the navicular, its middle and back parts to the remaining tarsal bones, with attachments also to the middle three metatarsals and to flexor hallucis brevis; activity in walking is in stance, in two bursts, with low activity in late swing. The review says nothing on quiet standing or on a stirrup with peroneus longus.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2739849",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Basmajian JV, Stecko G. The role of muscles in arch support of the foot. Journal of Bone and Joint Surgery (American) 1963;45(6):1184-1190. Abstract read: loads of 100 to 200 pounds on one foot were carried by the ligaments and bones without the muscles; at 400 pounds muscles came into play, though many stayed inactive.",
+   "url": "https://scilit.com/publications/b8a62ff3ee75d521430bd8ecf57d1bba",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Stott JRR, Hutton WC, Stokes IAF. Forces under the foot. Journal of Bone and Joint Surgery (British) 1973;55B(2):335-344. Read this session: at heel strike the largest heel load falls just inside the midline of the heel print; the load under the midfoot was under 15% of body weight in the normal subjects (under 3% in four); forefoot loads show two peaks, as weight moves onto the forefoot and as the ankle pushes off; in some people the first metatarsal carries the largest forefoot load, in others the second and third.",
+   "url": "https://www.uvm.edu/~istokes/pdfs/stott.pdf",
+   "checked": true
+  },
+  {
+   "n": 4,
+   "text": "Erdemir A and others. Dynamic loading of the plantar aponeurosis in walking. Journal of Bone and Joint Surgery (American) 2004;86(3).",
+   "url": "https://pure.psu.edu/en/publications/dynamic-loading-of-the-plantar-aponeurosis-in-walking/",
+   "checked": true
+  }
+ ],
+ "simplified": [
+  "Muscle activity in quiet standing is drawn low, following the classic finding that ordinary standing loads are carried without the muscles [2]. That study's abstract names no single muscle, so no figure for tibialis posterior in standing was checked.",
+  "Plantar fascia tension in standing is drawn at about a third of its peak in walking. That proportion is from memory, not a measured figure; its walking peak is near 1 × body weight [4].",
+  "Where the floor presses under the standing foot (most under the heel, then the ball of the foot, little under the midfoot and toes) and the pressure point in front of the ankle are from memory. People sway a little in standing; the sway drawn (a few millimetres each way) is from memory, not a measured figure.",
+  "Layering: nearest the skin the plantar fascia, deeper the tendons, deepest the bones. The fascia is drawn see-through.",
+  "Tibialis posterior's attachments: the navicular first, then the other tarsal bones and the middle three metatarsals [1]. That the tarsal slips go to the three cuneiforms, the cuboid and the inner shelf of the heel bone is standard textbook anatomy, from memory. The course of peroneus longus is textbook anatomy, from memory.",
+  "The 'stirrup' formed by the two tendons is a traditional description; no evidence for or against it was read.",
+  "Tibialis posterior's slips are always drawn clearly so that the attachments can be seen; their colour does not mean the muscle is working. The bars give its activity. The bones are drawn fixed: the small lowering of the arch and lengthening of the foot under load are not drawn."
+ ],
+ "swole": {},
+ "checked": false
+}

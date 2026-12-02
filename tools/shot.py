@@ -27,6 +27,7 @@ def serve():
         def log_message(self, *a, **k): pass
     handler = functools.partial(Quiet, directory=DOCS)
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', port), handler)
+    srv.handle_error = lambda *a, **k: None   # the browser drops connections when it closes; not worth reporting
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, port
 

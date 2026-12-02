@@ -25,7 +25,7 @@ def nonempty(x):
 
 # Known, deliberate exceptions to the equal-ends rule: curves that are positions travelled once,
 # not cycles (the centre of pressure runs heel to toe and is only used while the foot is on the floor).
-OPEN_ENDED = {'gait-cycle tracks.cop'}
+OPEN_ENDED = {'gait-cycle tracks.cop', 'gait-underneath tracks.copx', 'gait-underneath tracks.copy'}
 
 
 def check_curve(where, c, lo=None, hi=None):

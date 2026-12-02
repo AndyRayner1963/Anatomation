@@ -1,0 +1,638 @@
+{
+ "id": "gait-underneath",
+ "title": "Walking From Underneath: Pressure Path",
+ "subtitle": "Where the floor presses, and two tendons that cross under the midfoot",
+ "categories": [
+  "Foot and Ankle",
+  "Walking"
+ ],
+ "exercises": [
+  "Walking"
+ ],
+ "rig": "foot-under",
+ "thumbAt": 40,
+ "loopSeconds": 7,
+ "view": "Sole of the left foot from underneath.",
+ "brief": "The same step from underneath. The black dot shows where the floor presses, from the outer heel to the big toe. Tibialis posterior (red) and peroneus longus (green) cross under the midfoot.",
+ "summary": [
+  "Seen from underneath, the black dot is the centre of pressure: the one point where the floor's push on the foot can be said to act. It starts under the heel, a little to the outside, runs forward along the outer side of the midfoot, slows under the ball of the foot and moves inward across it, and leaves the floor under the big toe [8][9]. The ball of the foot is the row of heads of the five long bones of the forefoot (the metatarsals).",
+  "The grey patches show which parts of the sole are on the floor: the heel first, then the ball of the foot and the toes. The midfoot carries little load [7].",
+  "Tibialis posterior (red) comes from behind the inside ankle bone. Its main attachment is the navicular, a bone on the inner side of the midfoot; from there it fans out under the sole to the other midfoot bones and the bases of the middle three metatarsals [1]. Peroneus longus (green) comes along the outer edge, turns under the cuboid (the outer midfoot bone) and crosses the sole to the base of the big toe's metatarsal. So the two tendons cross under the midfoot from opposite sides, and both work through most of stance [1][2].",
+  "The plantar fascia (blue) is a sheet of tough tissue under the sole, from the heel bone to the bases of the toes. It lies nearest the skin, so it is drawn see-through. Its tension builds through stance and peaks late, after the heel lifts [3][4].",
+  "The curves for tibialis posterior, the fascia and the floor force are those of the inside view, and peroneus longus is that of the view from behind, so the three views agree."
+ ],
+ "structures": [
+  {
+   "id": "plantar_fascia",
+   "name": "Plantar fascia",
+   "latin": "Aponeurosis plantaris",
+   "colour": "#4f63c6",
+   "act": "plantar_fascia"
+  },
+  {
+   "id": "tib_post",
+   "name": "Tibialis posterior",
+   "latin": "M. tibialis posterior",
+   "colour": "#c0504d",
+   "act": "tib_post"
+  },
+  {
+   "id": "peroneus_longus",
+   "name": "Peroneus longus",
+   "latin": "M. fibularis (peroneus) longus",
+   "colour": "#4e9a5a",
+   "act": "peroneus_longus"
+  }
+ ],
+ "drawOrder": [
+  "tib_post",
+  "peroneus_longus",
+  "plantar_fascia"
+ ],
+ "tracks": {
+  "copx": [
+   [
+    0,
+    4
+   ],
+   [
+    8,
+    5
+   ],
+   [
+    20,
+    8
+   ],
+   [
+    31,
+    6
+   ],
+   [
+    40,
+    0
+   ],
+   [
+    50,
+    -8
+   ],
+   [
+    56,
+    -14
+   ],
+   [
+    62,
+    -24
+   ],
+   [
+    100,
+    -24
+   ]
+  ],
+  "copy": [
+   [
+    0,
+    28
+   ],
+   [
+    8,
+    40
+   ],
+   [
+    20,
+    95
+   ],
+   [
+    31,
+    150
+   ],
+   [
+    40,
+    184
+   ],
+   [
+    50,
+    194
+   ],
+   [
+    56,
+    208
+   ],
+   [
+    62,
+    240
+   ],
+   [
+    100,
+    240
+   ]
+  ],
+  "grf": [
+   [
+    0,
+    0
+   ],
+   [
+    3,
+    0.6
+   ],
+   [
+    12,
+    1.1
+   ],
+   [
+    30,
+    0.78
+   ],
+   [
+    47,
+    1.12
+   ],
+   [
+    55,
+    0.7
+   ],
+   [
+    62,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "arch": [
+   [
+    0,
+    0
+   ],
+   [
+    12,
+    2
+   ],
+   [
+    31,
+    3.5
+   ],
+   [
+    47,
+    5
+   ],
+   [
+    55,
+    2
+   ],
+   [
+    62,
+    -3
+   ],
+   [
+    70,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "p_heel": [
+   [
+    0,
+    0
+   ],
+   [
+    3,
+    0.85
+   ],
+   [
+    12,
+    1
+   ],
+   [
+    24,
+    0.8
+   ],
+   [
+    31,
+    0.45
+   ],
+   [
+    38,
+    0.1
+   ],
+   [
+    44,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "p_mid": [
+   [
+    0,
+    0
+   ],
+   [
+    8,
+    0.1
+   ],
+   [
+    16,
+    0.35
+   ],
+   [
+    31,
+    0.35
+   ],
+   [
+    40,
+    0.15
+   ],
+   [
+    48,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "p_ball": [
+   [
+    0,
+    0
+   ],
+   [
+    10,
+    0.1
+   ],
+   [
+    20,
+    0.6
+   ],
+   [
+    31,
+    0.9
+   ],
+   [
+    45,
+    1
+   ],
+   [
+    55,
+    0.85
+   ],
+   [
+    60,
+    0.4
+   ],
+   [
+    62,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "p_toes": [
+   [
+    0,
+    0
+   ],
+   [
+    22,
+    0
+   ],
+   [
+    33,
+    0.3
+   ],
+   [
+    46,
+    0.7
+   ],
+   [
+    56,
+    0.95
+   ],
+   [
+    60,
+    0.6
+   ],
+   [
+    62,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ]
+ },
+ "activity": {
+  "tib_post": [
+   [
+    0,
+    0.3
+   ],
+   [
+    5,
+    0.6
+   ],
+   [
+    13,
+    0.35
+   ],
+   [
+    26,
+    0.5
+   ],
+   [
+    42,
+    1
+   ],
+   [
+    50,
+    0.7
+   ],
+   [
+    58,
+    0.15
+   ],
+   [
+    62,
+    0.05
+   ],
+   [
+    75,
+    0
+   ],
+   [
+    90,
+    0.08
+   ],
+   [
+    100,
+    0.3
+   ]
+  ],
+  "plantar_fascia": [
+   [
+    0,
+    0.12
+   ],
+   [
+    4,
+    0.2
+   ],
+   [
+    12,
+    0.2
+   ],
+   [
+    31,
+    0.45
+   ],
+   [
+    42,
+    0.75
+   ],
+   [
+    50,
+    1
+   ],
+   [
+    57,
+    0.5
+   ],
+   [
+    62,
+    0.04
+   ],
+   [
+    80,
+    0.02
+   ],
+   [
+    94,
+    0.06
+   ],
+   [
+    100,
+    0.12
+   ]
+  ],
+  "peroneus_longus": [
+   [
+    0,
+    0.05
+   ],
+   [
+    5,
+    0.4
+   ],
+   [
+    10,
+    0.6
+   ],
+   [
+    16,
+    0.45
+   ],
+   [
+    26,
+    0.5
+   ],
+   [
+    38,
+    0.75
+   ],
+   [
+    46,
+    0.8
+   ],
+   [
+    54,
+    0.4
+   ],
+   [
+    60,
+    0.08
+   ],
+   [
+    62,
+    0.03
+   ],
+   [
+    87,
+    0
+   ],
+   [
+    100,
+    0.05
+   ]
+  ]
+ },
+ "readouts": [
+  "cop",
+  "grf"
+ ],
+ "readoutLabels": {
+  "cop": "Pressure"
+ },
+ "stageNote": "Black dot: centre of pressure; dotted line: its path so far. Grey patches: parts of the sole on the floor. The bones are drawn fixed: the slight lengthening of the foot under load is not shown.",
+ "evidence": {
+  "claim": "Why this view, and what it cannot show",
+  "kind": "view",
+  "for": [
+   "Only from underneath can the path of pressure be followed from heel to big toe, and the parts of the sole that touch the floor be seen.",
+   "It shows the tendons that run under the sole: the fan of tibialis posterior's attachments from the inside, and peroneus longus crossing from the outside."
+  ],
+  "against": [
+   "The ankle's up-and-down movement, the heel lifting and the big toe bending are out of this plane: they are in the inside view. The heel's tilt is in the view from behind.",
+   "The tendons' paths behind the ankle bones are above the sole and are shown only where they arrive."
+  ],
+  "verdict": "Read this beside the inside view and the view from behind: the same step and the same curves."
+ },
+ "phases": [
+  {
+   "from": 0,
+   "to": 12,
+   "name": "Heel strike and loading",
+   "short": "Load",
+   "stance": true,
+   "joints": "Heel on the floor; the sole lowers to the floor. Pressure under the heel, starting a little to the outside of its middle and moving forward.",
+   "active": "Tibialis posterior: first burst. Peroneus longus working on the outside. Fascia lightly tensed. Floor force rises to its first peak.",
+   "cite": "Phase limits [5]; tibialis posterior's two bursts [1][2]; peroneus longus in this phase [2]; floor force [6]; heel load [7], largest just inside the heel print's midline at heel strike. That the centre of pressure starts a little to the outside is the standard account, from memory [9]."
+  },
+  {
+   "from": 12,
+   "to": 31,
+   "name": "Mid-stance",
+   "short": "Mid",
+   "stance": true,
+   "joints": "Sole flat. Pressure moves forward along the outer side of the midfoot.",
+   "active": "Heel and ball of the foot carry the load; the outer midfoot only a little. Tibialis posterior and peroneus longus both working, from opposite sides. Fascia tension climbing.",
+   "cite": "Low midfoot load [7]; [1][2][3]. Path along the outer midfoot and its timing from memory [9]."
+  },
+  {
+   "from": 31,
+   "to": 50,
+   "name": "Heel rise",
+   "short": "Heel off",
+   "stance": true,
+   "joints": "Heel lifts. Pressure reaches the ball of the foot, slows there and moves inward across the metatarsal heads.",
+   "active": "Tibialis posterior at its peak. Peroneus longus working hard. Fascia tension rising to its peak. Second floor-force peak.",
+   "cite": "[2][3][6]; forefoot loading and its variation between people [7]. The inward path across the ball of the foot is from memory [9]."
+  },
+  {
+   "from": 50,
+   "to": 62,
+   "name": "Push-off",
+   "short": "Push",
+   "stance": true,
+   "joints": "Pressure moves onto the big toe, and the foot leaves the floor from it.",
+   "active": "Fascia tension peaks near 1 × body weight, then drops. Muscle activity falling as weight passes to the other foot.",
+   "cite": "Pressure moves to the big toe at the end [8]; fascia [3][4]; [1][2]."
+  },
+  {
+   "from": 62,
+   "to": 75,
+   "name": "Early swing",
+   "short": "Swing",
+   "stance": false,
+   "joints": "Foot off the floor: no pressure.",
+   "active": "Fascia, tibialis posterior and peroneus longus unloaded.",
+   "cite": "[1][2][5]"
+  },
+  {
+   "from": 75,
+   "to": 87,
+   "name": "Mid-swing",
+   "short": "",
+   "stance": false,
+   "joints": "Foot off the floor.",
+   "active": "Unloaded.",
+   "cite": "[5]"
+  },
+  {
+   "from": 87,
+   "to": 100,
+   "name": "Late swing",
+   "short": "",
+   "stance": false,
+   "joints": "Foot off the floor, ready for heel strike.",
+   "active": "Low-level tibialis posterior activity returns before contact [1].",
+   "cite": "[1][5]"
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Semple R, Murley GS, Woodburn J, Turner DE. Tibialis posterior in health and disease: a review of structure and function with specific reference to electromyographic studies. Journal of Foot and Ankle Research 2009;2:24. Reread this session: the tendon passes sharply behind the inside ankle bone; its front part attaches to the tuberosity of the navicular, its middle and back parts to the remaining tarsal bones, with attachments also to the middle three metatarsals and to flexor hallucis brevis; activity in walking is in stance, in two bursts, with low activity in late swing. The review says nothing on quiet standing or on a stirrup with peroneus longus.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2739849",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Murley GS, Menz HB, Landorf KB. Foot posture influences the electromyographic activity of selected lower limb muscles during gait. Journal of Foot and Ankle Research 2009;2:35. Fine-wire electrodes in tibialis posterior.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2788543",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Erdemir A and others. Dynamic loading of the plantar aponeurosis in walking. Journal of Bone and Joint Surgery (American) 2004;86(3).",
+   "url": "https://pure.psu.edu/en/publications/dynamic-loading-of-the-plantar-aponeurosis-in-walking/",
+   "checked": true
+  },
+  {
+   "n": 4,
+   "text": "Caravaggi P and others. A dynamic model of the windlass mechanism of the foot: evidence for early stance phase preloading of the plantar aponeurosis. Journal of Experimental Biology 2009;212:2491. The windlass itself was described by Hicks in 1954.",
+   "url": "https://doi.org/10.1242/jeb.025767",
+   "checked": true
+  },
+  {
+   "n": 5,
+   "text": "Phase limits and ankle angles after Perry (Gait Analysis), as summarised by Thompson, University of Oklahoma, and in the joint-angle table of a review on PubMed Central.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC555760/table/T3",
+   "checked": true
+  },
+  {
+   "n": 6,
+   "text": "Floor reaction force: two peaks slightly above body weight with a dip between. Paper on PubMed Central, PMC6656910.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6656910",
+   "checked": true
+  },
+  {
+   "n": 7,
+   "text": "Stott JRR, Hutton WC, Stokes IAF. Forces under the foot. Journal of Bone and Joint Surgery (British) 1973;55B(2):335-344. Read this session: at heel strike the largest heel load falls just inside the midline of the heel print; the load under the midfoot was under 15% of body weight in the normal subjects (under 3% in four); forefoot loads show two peaks, as weight moves onto the forefoot and as the ankle pushes off; in some people the first metatarsal carries the largest forefoot load, in others the second and third.",
+   "url": "https://www.uvm.edu/~istokes/pdfs/stott.pdf",
+   "checked": true
+  },
+  {
+   "n": 8,
+   "text": "Paper on first toe joint movement: 'Cardan angle rotation sequence effects on first-metatarsophalangeal joint kinematics: implications for measuring hallux valgus deformity', Journal of Foot and Ankle Research 2014;7:29. Only its Figure 1 caption was read: the line drawn on the foot estimates the normal centre-of-pressure pattern, which shifts toward the big toe in the final stages of the step; the big toe is the pivot of push-off.",
+   "url": "https://jfootankleres.biomedcentral.com/articles/10.1186/1757-1146-7-29/figures/1",
+   "checked": true
+  },
+  {
+   "n": 9,
+   "text": "Grundy M, Tosh PA, McLeish RD, Smidt L. An investigation of the centres of pressure under the foot while walking. Journal of Bone and Joint Surgery (British) 1975;57B(1):98. The classic study of the pressure path. Not read this session (the page could not be opened); the path drawn is the standard account, from memory.",
+   "url": "https://doi.org/10.1302/0301-620X.57B1.98",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "The pressure path drawn (starting a little to the outside of the heel's middle, along the outer midfoot, inward across the ball of the foot, off under the big toe) is the standard account, from memory [9]; its positions and timings are not measured figures. Of the sources read, one shows only that pressure moves to the big toe at the end [8], and another that the heel's heaviest load at heel strike lies just inside the midline of the heel print [7].",
+  "The strength of each floor-contact patch is from memory, except that the midfoot is kept light: under 15% of body weight in the normal subjects of [7]. In some people the ball of the foot is loaded most under the big toe's metatarsal, in others under the second and third [7]; the patch does not show this.",
+  "Layering: nearest the skin the plantar fascia, deeper the tendons, deepest the bones. The fascia is drawn see-through so that the rest can be seen. It is shown as one sheet with five slips, the central band strongest; its exact width and its outer band are from memory.",
+  "Tibialis posterior's attachments: the navicular first, then the other tarsal bones and the middle three metatarsals [1]. That the tarsal slips go to the three cuneiforms, the cuboid and the inner shelf of the heel bone is standard textbook anatomy, from memory; a slip to a short muscle of the big toe is not drawn.",
+  "The course and attachments of peroneus longus are standard textbook anatomy, from memory. Its activity curve is copied from the view from behind; its shape within each phase is from memory.",
+  "The bones are drawn fixed. In life the foot lengthens and spreads a little as the arch lowers under load; that is not drawn.",
+  "Tibialis posterior, fascia and floor-force curves are copied from the inside view so that the views agree; see that page's notes."
+ ],
+ "swole": {},
+ "checked": false
+}

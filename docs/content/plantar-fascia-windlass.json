@@ -1,0 +1,413 @@
+{
+ "id": "plantar-fascia-windlass",
+ "title": "Plantar Fascia and the Windlass",
+ "subtitle": "Bending the big toe up winds the fascia and raises the arch",
+ "categories": [
+  "Foot and Ankle"
+ ],
+ "exercises": [
+  "Standing toe lift",
+  "Heel raise"
+ ],
+ "rig": "foot-inside",
+ "view": "Left foot from the inside.",
+ "loopSeconds": 8,
+ "thumbAt": 45,
+ "brief": "Standing, the big toe is bent up and let down. The plantar fascia (blue) winds round the big-toe joint, pulling heel and ball together, and the arch rises.",
+ "summary": [
+  "The plantar fascia (blue) is a tough band under the sole from the heel bone to the base of the toes. Where it reaches the big-toe joint, the joint between the first metatarsal (the long bone behind the big toe) and the toe, it passes underneath. Bending the toe up winds the fascia round the joint like a rope round a winch drum, a windlass. The fascia shortens between heel and ball, so the arch rises. Hicks described this in 1954 [2].",
+  "In standing, the classic picture holds. In a study of 25 adults, bending the big toe up as far as it would go, about 29°, raised the navicular (the keystone bone on the inside of the arch) by about 5.6 mm, rising in step with the toe [1]. The toe-lift movement follows those figures.",
+  "A heel raise winds the same fascia: as the heel rises, the foot turns about the big-toe joint while the toes stay flat on the floor, so the toe ends up bent up relative to the foot. The calf (amber) does the lifting.",
+  "In walking the picture does not hold so neatly. At push-off the arch was still falling when the toe began to bend, did not rise until the toe was bent about 8.5°, and then rose more, and faster, than in standing [1]. So the windlass is a fair account of what a held toe does in standing, but not the whole story of push-off: other things, such as the small muscles of the sole, probably help raise the arch then [1]. Walking: One Step of One Foot follows the walking pattern."
+ ],
+ "structures": [
+  {
+   "id": "plantar_fascia",
+   "name": "Plantar fascia",
+   "latin": "Aponeurosis plantaris",
+   "colour": "#4f63c6",
+   "act": "fascia_lift"
+  },
+  {
+   "id": "achilles",
+   "name": "Calf and Achilles tendon",
+   "latin": "M. triceps surae, tendo calcaneus",
+   "colour": "#d0872a",
+   "act": "calf_lift"
+  },
+  {
+   "id": "tib_post",
+   "name": "Tibialis posterior",
+   "latin": "M. tibialis posterior",
+   "colour": "#c0504d",
+   "act": "tp_lift"
+  }
+ ],
+ "variantLabel": "Movement",
+ "variants": [
+  {
+   "id": "toe-lift",
+   "label": "Toe lift",
+   "pose": {
+    "mode": "stand",
+    "archZero": "as in standing",
+    "tracks": {
+     "toe": "toe_lift",
+     "arch": "arch_lift"
+    }
+   },
+   "gain": {},
+   "note": "Standing on both feet, foot flat; the big toe is bent up as far as it goes and let down. Arch rise drawn from measured figures [1]."
+  },
+  {
+   "id": "heel-raise",
+   "label": "Heel raise",
+   "pose": {
+    "mode": "stand",
+    "archZero": "as in standing",
+    "tracks": {
+     "heel": "heel_raise",
+     "arch": "arch_raise"
+    },
+    "act": {
+     "plantar_fascia": "fascia_raise",
+     "achilles": "calf_raise",
+     "tib_post": "tp_raise"
+    }
+   },
+   "gain": {},
+   "note": "Rising onto the ball of the foot and lowering. The toes stay flat, so the big toe bends up as the heel lifts. Arch rise here is illustrative."
+  }
+ ],
+ "tracks": {
+  "toe_lift": [
+   [
+    0,
+    0
+   ],
+   [
+    10,
+    1
+   ],
+   [
+    40,
+    29
+   ],
+   [
+    55,
+    30
+   ],
+   [
+    85,
+    2
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "arch_lift": [
+   [
+    0,
+    0
+   ],
+   [
+    10,
+    -0.3
+   ],
+   [
+    40,
+    -8.1
+   ],
+   [
+    55,
+    -8.4
+   ],
+   [
+    85,
+    -0.6
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "heel_raise": [
+   [
+    0,
+    0
+   ],
+   [
+    10,
+    1
+   ],
+   [
+    40,
+    30
+   ],
+   [
+    55,
+    31
+   ],
+   [
+    85,
+    2
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "arch_raise": [
+   [
+    0,
+    0
+   ],
+   [
+    10,
+    -0.3
+   ],
+   [
+    40,
+    -8
+   ],
+   [
+    55,
+    -8.3
+   ],
+   [
+    85,
+    -0.6
+   ],
+   [
+    100,
+    0
+   ]
+  ]
+ },
+ "activity": {
+  "fascia_lift": [
+   [
+    0,
+    0.3
+   ],
+   [
+    10,
+    0.3
+   ],
+   [
+    40,
+    0.65
+   ],
+   [
+    55,
+    0.65
+   ],
+   [
+    85,
+    0.3
+   ],
+   [
+    100,
+    0.3
+   ]
+  ],
+  "calf_lift": [
+   [
+    0,
+    0.12
+   ],
+   [
+    100,
+    0.12
+   ]
+  ],
+  "tp_lift": [
+   [
+    0,
+    0.05
+   ],
+   [
+    100,
+    0.05
+   ]
+  ],
+  "fascia_raise": [
+   [
+    0,
+    0.3
+   ],
+   [
+    10,
+    0.3
+   ],
+   [
+    40,
+    0.9
+   ],
+   [
+    55,
+    0.9
+   ],
+   [
+    85,
+    0.3
+   ],
+   [
+    100,
+    0.3
+   ]
+  ],
+  "calf_raise": [
+   [
+    0,
+    0.12
+   ],
+   [
+    8,
+    0.3
+   ],
+   [
+    22,
+    1
+   ],
+   [
+    40,
+    0.85
+   ],
+   [
+    55,
+    0.8
+   ],
+   [
+    70,
+    0.7
+   ],
+   [
+    85,
+    0.2
+   ],
+   [
+    100,
+    0.12
+   ]
+  ],
+  "tp_raise": [
+   [
+    0,
+    0.05
+   ],
+   [
+    8,
+    0.1
+   ],
+   [
+    22,
+    0.35
+   ],
+   [
+    40,
+    0.3
+   ],
+   [
+    55,
+    0.3
+   ],
+   [
+    70,
+    0.28
+   ],
+   [
+    85,
+    0.08
+   ],
+   [
+    100,
+    0.05
+   ]
+  ]
+ },
+ "readouts": [
+  "toe",
+  "arch",
+  "ankle"
+ ],
+ "stageNote": "Black bar under the navicular: arch height now. Dashed tick: arch height at the start, standing. Arch movement is drawn at twice its real size; the readout gives the real rise of the navicular.",
+ "phases": [
+  {
+   "from": 0,
+   "to": 10,
+   "name": "Standing",
+   "short": "Stand",
+   "joints": "Standing on both feet, foot flat, big toe flat on the floor.",
+   "active": "Plantar fascia under moderate tension from body weight. Calf ticking over to keep balance. Tibialis posterior nearly quiet.",
+   "cite": "Standing set-up as in [1]. Tension and activity levels are illustrative; that the calf works a little in quiet standing and tibialis posterior hardly at all is from memory [2]."
+  },
+  {
+   "from": 10,
+   "to": 40,
+   "name": "Going up",
+   "short": "Up",
+   "joints": "Toe lift: big toe bent up to about 29°, foot flat. Heel raise: heel lifts, the foot turning about the big-toe joint, to about 30° foot-down at the ankle; the big toe bends up by the same amount.",
+   "active": "The fascia winds round the big-toe joint and tightens; the navicular rises. Toe lift: about 5.6 mm at 29°, in step with the toe. Heel raise: the calf works hard to lift the heel, with some help from tibialis posterior.",
+   "cite": "Toe lift angle and rise [1], standing, 25 adults. Heel raise: the 30° and its arch rise (drawn at the standing rate of about 0.2 mm per degree [1]) are illustrative, not measured. Calf and tibialis posterior both working in a heel raise, the calf much more [3] (abstract read)."
+  },
+  {
+   "from": 40,
+   "to": 55,
+   "name": "Held",
+   "short": "Held",
+   "joints": "Toe held up, or heel held up.",
+   "active": "Fascia held tight round the joint; arch held high.",
+   "cite": "[1]; heel raise illustrative."
+  },
+  {
+   "from": 55,
+   "to": 85,
+   "name": "Coming down",
+   "short": "Down",
+   "joints": "Toe lowered, or heel lowered, back to the floor.",
+   "active": "The fascia unwinds and the arch lowers to its standing height. In the heel raise the calf lowers the body under control.",
+   "cite": "[1]; activity illustrative."
+  },
+  {
+   "from": 85,
+   "to": 100,
+   "name": "Standing",
+   "short": "Stand",
+   "joints": "Foot flat again.",
+   "active": "As at the start.",
+   "cite": "Illustrative."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Sichting F, Ebrecht F. The rise of the longitudinal arch when sitting, standing, and walking: contributions of the windlass mechanism. PLoS One 2021;16(4):e0249965. 25 healthy adults; big toe bent up as far as it would go by a lever, sitting and standing (weight shared equally on both feet), and walking. Navicular rise: sitting 6.61 ± 1.92 mm at 37 ± 8°, standing 5.57 ± 1.55 mm at 29 ± 9°, both rising roughly in step with the toe (about 0.2 mm per degree). Walking: the navicular first dropped 1.55 mm, did not rise until the toe was bent about 8.5°, then rose 11.04 mm, faster as the toe bent further. Methods, results and discussion read.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8031382",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Hicks JH. The mechanics of the foot. II. The plantar aponeurosis and the arch. Journal of Anatomy 1954. The original description of the windlass, cited from memory (it is also cited this way in [1]); not read. Calf and tibialis posterior activity in quiet standing from memory of standard accounts.",
+   "url": "",
+   "checked": false
+  },
+  {
+   "n": 3,
+   "text": "Kulig K and others. Selective activation of tibialis posterior: evaluation by magnetic resonance imaging. Medicine and Science in Sports and Exercise 2004. Five healthy adults. After a one-legged heel raise exercise the muscle's imaging signal rose 27 ± 11% in tibialis posterior, 39 ± 8% in soleus, 57 ± 14% in peroneus longus and 99 ± 12% in the inner calf (medial gastrocnemius). Abstract read.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15126722/",
+   "checked": true
+  }
+ ],
+ "simplified": [
+  "The arch movement is drawn at twice its real size so that it shows on a phone. In the toe lift the real-size rise follows the measured standing figures [1]; in the heel raise the rise and the 30° are illustrative.",
+  "The foot is three rigid blocks, so the arch's rise is drawn as the midfoot block turning on the heel block; the readout gives the navicular's rise in millimetres from that drawing.",
+  "Fascia tension and muscle activity are illustrative: no tension was measured in [1], and [3] measured an imaging signal after exercise, not activity during each stage.",
+  "Only the strand of the fascia to the big toe is drawn; the real fascia fans out to all five toes.",
+  "In [1] the arch's rise varied a lot between people and was not well predicted by how far each person's toe bent; the drawing shows the average.",
+  "The small muscles of the sole, which may help raise the arch in walking [1], are not drawn."
+ ],
+ "swole": {},
+ "checked": false
+}

@@ -51,7 +51,7 @@ ANAT.rigs['<rig-name>'] = function (svg, data, opt) {
 | `activity` | Activity curves as keyframes, 0 to 1 |
 | `readouts` | Keys of the readout line under the key |
 | `readoutLabels` | Optional map from readout key to the label shown, for keys the player does not already know |
-| `labels` | Optional labels drawn on the picture |
+| `labels` | Optional labels drawn on the picture; their form is the rig's (objects with an anchor in the arm and leg rigs, a list of label ids in the foot rig from the inside) |
 | `stageNote` | Optional line under the controls |
 | `evidence` | Optional box: `{claim, for[], against[], verdict, kind}`. With `kind` `"view"` the three parts are headed What It Shows, What It Cannot Show and Next; otherwise For, Against and Verdict |
 | `phases` | `{from, to, name, short, joints, active, cite}`; together they cover 0 to 100; `stance: false` marks time off the floor |

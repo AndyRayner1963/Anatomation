@@ -1,0 +1,287 @@
+{
+ "id": "ankle-tendons-inside",
+ "title": "Tendons Crossing the Ankle: Foot Up and Down",
+ "subtitle": "Which tendons lift the foot, and which point it",
+ "categories": [
+  "Foot and Ankle"
+ ],
+ "exercises": [
+  "Lifting and pointing the foot"
+ ],
+ "rig": "foot-inside",
+ "view": "Left foot from the inside.",
+ "loopSeconds": 8,
+ "thumbAt": 58,
+ "brief": "Tendons in front of the ankle's hinge lift the foot; those behind it point it, the Achilles tendon most.",
+ "summary": [
+  "Seen from the inside, the ankle is a hinge between the shin and the talus (the bone that sits between the two ankle bones). Lifting the foot, toes towards the shin, is dorsiflexion; pointing it, toes down, is plantarflexion. The usual ranges are roughly 20° up and 40° to 50° down; the animation draws 20° and 45° [2].",
+  "What a tendon does at this hinge depends on which side of it the tendon passes. Tibialis anterior (teal) and the long toe extensors (blue) run down the front of the shin and across the front of the ankle, so they lift the foot. The extensors carry on along the top of the foot to the toes [2].",
+  "Behind the hinge run the calf and Achilles tendon (amber), the long toe flexors (violet), tibialis posterior (red) and the peroneal tendons (green), so all of them point the foot. Peroneus is the older name; fibularis is the newer one. The peroneals pass behind the outside ankle bone, on the far side of the foot in this view, so they are drawn pale and dashed [2].",
+  "They do not point it equally. The Achilles tendon runs well behind the hinge to the back of the heel bone, so it has by far the longest lever. In a study of ten specimens the strongest pointers by lever were the calf, then flexor hallucis longus (the big toe's long flexor), and to a much lesser extent the peroneals and tibialis posterior [1]. Those last three hug the ankle bones and pass only just behind the hinge.",
+  "So tibialis posterior and the peroneals point the foot weakly and mainly do other work: they tilt the heel in and out. Which tendons tilt the heel is the other view's question: Tendons Crossing the Ankle: Tilting In and Out."
+ ],
+ "structures": [
+  {
+   "id": "tib_ant",
+   "name": "Tibialis anterior",
+   "latin": "M. tibialis anterior",
+   "colour": "#3a9a9a",
+   "act": "front"
+  },
+  {
+   "id": "toe_extensors",
+   "name": "Long toe extensors",
+   "latin": "Mm. extensor hallucis longus et extensor digitorum longus",
+   "colour": "#4f63c6",
+   "act": "front"
+  },
+  {
+   "id": "tib_post",
+   "name": "Tibialis posterior",
+   "latin": "M. tibialis posterior",
+   "colour": "#c0504d",
+   "act": "back"
+  },
+  {
+   "id": "flexors",
+   "name": "Long toe flexors",
+   "latin": "Mm. flexor hallucis longus et flexor digitorum longus",
+   "colour": "#8a5fb0",
+   "act": "back"
+  },
+  {
+   "id": "peroneals",
+   "name": "Peroneals (far side)",
+   "latin": "Mm. fibularis (peroneus) longus et brevis",
+   "colour": "#4e9a5a",
+   "act": "back"
+  },
+  {
+   "id": "achilles",
+   "name": "Calf and Achilles tendon",
+   "latin": "M. triceps surae, tendo calcaneus",
+   "colour": "#d0872a",
+   "act": "back"
+  }
+ ],
+ "drawOrder": [
+  "peroneals",
+  "flexors",
+  "toe_extensors",
+  "tib_ant"
+ ],
+ "variants": [
+  {
+   "id": "unloaded",
+   "label": "Unloaded",
+   "pose": {
+    "mode": "hinge"
+   },
+   "gain": {
+    "tib_post": 0.45,
+    "peroneals": 0.45,
+    "flexors": 0.7
+   },
+   "note": "Foot off the floor, moved by its own muscles."
+  }
+ ],
+ "variantLabel": "Foot",
+ "tracks": {
+  "ankle": [
+   [
+    0,
+    0
+   ],
+   [
+    17,
+    20
+   ],
+   [
+    33,
+    20
+   ],
+   [
+    50,
+    0
+   ],
+   [
+    67,
+    -45
+   ],
+   [
+    83,
+    -45
+   ],
+   [
+    100,
+    0
+   ]
+  ]
+ },
+ "activity": {
+  "front": [
+   [
+    0,
+    0.05
+   ],
+   [
+    4,
+    0.5
+   ],
+   [
+    12,
+    0.8
+   ],
+   [
+    17,
+    0.75
+   ],
+   [
+    33,
+    0.6
+   ],
+   [
+    42,
+    0.1
+   ],
+   [
+    50,
+    0.05
+   ],
+   [
+    100,
+    0.05
+   ]
+  ],
+  "back": [
+   [
+    0,
+    0.05
+   ],
+   [
+    50,
+    0.05
+   ],
+   [
+    54,
+    0.5
+   ],
+   [
+    62,
+    0.8
+   ],
+   [
+    67,
+    0.75
+   ],
+   [
+    83,
+    0.6
+   ],
+   [
+    92,
+    0.1
+   ],
+   [
+    100,
+    0.05
+   ]
+  ]
+ },
+ "readouts": [
+  "ankle"
+ ],
+ "labels": [
+  {
+   "id": "ankle",
+   "dx": 62,
+   "dy": -46
+  },
+  {
+   "id": "hinge",
+   "dx": -83,
+   "dy": 34
+  }
+ ],
+ "phases": [
+  {
+   "from": 0,
+   "to": 17,
+   "name": "Lifting the foot",
+   "short": "Up",
+   "joints": "Ankle bends foot-up (dorsiflexion) to about 20°.",
+   "active": "Tibialis anterior and the long toe extensors working, in front of the hinge. The tendons behind it are quiet.",
+   "cite": "Which side of the hinge each tendon passes is standard anatomy, from memory [2]. The range of about 20° is from memory [2], not checked. Activity levels are illustrative."
+  },
+  {
+   "from": 17,
+   "to": 33,
+   "name": "Held up",
+   "short": "Held",
+   "joints": "Foot held about 20° up.",
+   "active": "Front group holding the position. The Achilles tendon and the other tendons behind the hinge are stretched.",
+   "cite": "[2]. Activity levels are illustrative, not measured."
+  },
+  {
+   "from": 33,
+   "to": 50,
+   "name": "Returning",
+   "short": "Back",
+   "joints": "Ankle back to neutral.",
+   "active": "Front group easing off.",
+   "cite": "Illustrative."
+  },
+  {
+   "from": 50,
+   "to": 67,
+   "name": "Pointing the foot",
+   "short": "Down",
+   "joints": "Ankle bends foot-down (plantarflexion) to about 45°.",
+   "active": "Calf and Achilles tendon working hardest, with the long toe flexors. Tibialis posterior and the peroneals help a little. Front group quiet.",
+   "cite": "Ranking of the pointers by lever, calf first, then flexor hallucis longus, then much less the peroneals and tibialis posterior [1] (abstract read; it gives no lever lengths for this hinge). Range of 40° to 50° from memory [2]. How hard each works is illustrative and follows that ranking."
+  },
+  {
+   "from": 67,
+   "to": 83,
+   "name": "Held down",
+   "short": "Held",
+   "joints": "Foot held about 45° down.",
+   "active": "Back group holding the position. Tibialis anterior and the toe extensors stretched.",
+   "cite": "[1] [2]. Activity levels are illustrative."
+  },
+  {
+   "from": 83,
+   "to": 100,
+   "name": "Returning",
+   "short": "Back",
+   "joints": "Ankle back to neutral.",
+   "active": "Back group easing off.",
+   "cite": "Illustrative."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Klein P, Mattys S, Rooze M. Moment arm length variations of selected muscles acting on talocrural and subtalar joints during movement: an in vitro study. Journal of Biomechanics 1996;29(1):21-30. Ten specimens, tendon excursion method. Abstract read: by lever at the ankle's hinge (talocrural joint) the most important pointers of the foot were triceps surae and flexor hallucis longus, and to a much lesser extent peroneus longus, peroneus brevis and tibialis posterior. The abstract gives no lever lengths for the hinge, so none are drawn or quoted.",
+   "url": "https://doi.org/10.1016/0021-9290(95)00025-9",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Standard textbook anatomy of the tendons crossing the front and back of the ankle, and the usual ranges of the ankle (about 20° up, 40° to 50° down), from memory. A large study of ankle range in healthy people exists (Soucie and others, Haemophilia 2011;17:500-507); its abstract was read but gives no figures.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "The ranges drawn (20° up, 45° down) are usual textbook figures from memory, not checked against a measured study for this page.",
+  "The ankle is drawn as a simple hinge about one fixed point. The real axis is slanted, so lifting the foot also turns it slightly outward and pointing it turns it inward.",
+  "The tendons are drawn where standard anatomy puts them relative to the hinge; their distances from it were not measured from a source. The one study read ranks the levers but its summary gives no lengths [1].",
+  "Activity levels are illustrative: which group works follows the side of the hinge, and the share among the pointers follows the ranking in [1], but how hard each works was not checked.",
+  "Flexor hallucis longus and flexor digitorum longus are drawn as one tendon to the big toe, and the two long extensors as one; the tendons to the other four toes are not drawn. Peroneus longus and brevis are drawn as one on the far side, ending at the outer midfoot; longus really carries on under the sole to the base of the first metatarsal.",
+  "The toes are drawn still. In life the extensors also lift the toes and the flexors curl them."
+ ],
+ "swole": {},
+ "checked": false,
+ "stageNote": "Foot off the floor, unloaded. Cross and dashed line: the ankle's hinge and the shin's line through it. Dashed outline: the outside ankle bone, on the far side. Drawn at real size."
+}

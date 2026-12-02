@@ -100,44 +100,56 @@
    "thumbAt": 46
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "tibialis-posterior",
+   "state": "live",
    "title": "Tibialis Posterior: Route and Arch Support",
    "categories": [
     "Foot and Ankle"
    ],
    "exercises": [
     "Standing",
-    "Walking"
+    "Heel raise"
    ],
    "muscles": [
-    "Tibialis posterior"
+    "Tibialis posterior",
+    "Plantar fascia",
+    "Calf and Achilles tendon"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
+   "latin": [
+    "M. tibialis posterior",
+    "Aponeurosis plantaris",
+    "M. triceps surae, tendo calcaneus"
+   ],
+   "rig": "foot-inside",
+   "file": "content/tibialis-posterior.json",
    "swole": [],
-   "thumbAt": 0
+   "thumbAt": 50
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "plantar-fascia-windlass",
+   "state": "live",
    "title": "Plantar Fascia and the Windlass",
    "categories": [
     "Foot and Ankle"
    ],
    "exercises": [
-    "Standing",
-    "Toe raise"
+    "Standing toe lift",
+    "Heel raise"
    ],
    "muscles": [
-    "Plantar fascia"
+    "Plantar fascia",
+    "Calf and Achilles tendon",
+    "Tibialis posterior"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
+   "latin": [
+    "Aponeurosis plantaris",
+    "M. triceps surae, tendo calcaneus",
+    "M. tibialis posterior"
+   ],
+   "rig": "foot-inside",
+   "file": "content/plantar-fascia-windlass.json",
    "swole": [],
-   "thumbAt": 0
+   "thumbAt": 45
   },
   {
    "id": "gait-behind",
@@ -166,8 +178,8 @@
    "thumbAt": 20
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "gait-underneath",
+   "state": "live",
    "title": "Walking From Underneath: Pressure Path",
    "categories": [
     "Foot and Ankle",
@@ -178,13 +190,43 @@
    ],
    "muscles": [
     "Plantar fascia",
-    "Tibialis posterior"
+    "Tibialis posterior",
+    "Peroneus longus"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
+   "latin": [
+    "Aponeurosis plantaris",
+    "M. tibialis posterior",
+    "M. fibularis (peroneus) longus"
+   ],
+   "rig": "foot-under",
+   "file": "content/gait-underneath.json",
    "swole": [],
-   "thumbAt": 0
+   "thumbAt": 40
+  },
+  {
+   "id": "tibialis-posterior-underneath",
+   "state": "live",
+   "title": "Tibialis Posterior Under the Foot",
+   "categories": [
+    "Foot and Ankle"
+   ],
+   "exercises": [
+    "Standing"
+   ],
+   "muscles": [
+    "Tibialis posterior",
+    "Peroneus longus",
+    "Plantar fascia"
+   ],
+   "latin": [
+    "M. tibialis posterior",
+    "M. fibularis (peroneus) longus",
+    "Aponeurosis plantaris"
+   ],
+   "rig": "foot-under",
+   "file": "content/tibialis-posterior-underneath.json",
+   "swole": [],
+   "thumbAt": 50
   },
   {
    "id": "ankle-tendons-behind",
@@ -214,6 +256,37 @@
    "file": "content/ankle-tendons-behind.json",
    "swole": [],
    "thumbAt": 25
+  },
+  {
+   "id": "ankle-tendons-inside",
+   "state": "live",
+   "title": "Tendons Crossing the Ankle: Foot Up and Down",
+   "categories": [
+    "Foot and Ankle"
+   ],
+   "exercises": [
+    "Lifting and pointing the foot"
+   ],
+   "muscles": [
+    "Tibialis anterior",
+    "Long toe extensors",
+    "Tibialis posterior",
+    "Long toe flexors",
+    "Peroneals (far side)",
+    "Calf and Achilles tendon"
+   ],
+   "latin": [
+    "M. tibialis anterior",
+    "Mm. extensor hallucis longus et extensor digitorum longus",
+    "M. tibialis posterior",
+    "Mm. flexor hallucis longus et flexor digitorum longus",
+    "Mm. fibularis (peroneus) longus et brevis",
+    "M. triceps surae, tendo calcaneus"
+   ],
+   "rig": "foot-inside",
+   "file": "content/ankle-tendons-inside.json",
+   "swole": [],
+   "thumbAt": 58
   },
   {
    "id": null,

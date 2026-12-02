@@ -1,0 +1,380 @@
+{
+ "id": "tibialis-posterior",
+ "title": "Tibialis Posterior: Route and Arch Support",
+ "subtitle": "Its path round the inside ankle bone, and when it works in standing",
+ "categories": [
+  "Foot and Ankle"
+ ],
+ "exercises": [
+  "Standing",
+  "Heel raise"
+ ],
+ "rig": "foot-inside",
+ "view": "Left foot from the inside.",
+ "loopSeconds": 10,
+ "thumbAt": 50,
+ "brief": "Tibialis posterior (red) runs behind the inside ankle bone to the navicular, the keystone of the arch. In quiet standing it does little; in a heel raise it works.",
+ "summary": [
+  "Tibialis posterior (red) is the deepest muscle at the back of the shin. It starts on the back of the tibia, the fibula and the sheet of tissue between them. Its tendon forms in the lower third of the shin and turns sharply round the back of the inside ankle bone (the lower end of the tibia), held there by a band of tissue, as a rope runs round a pulley [1].",
+  "Under the ankle it runs forward to the navicular, the keystone bone at the top of the inside arch. That is its largest attachment; smaller slips spread on to the other bones of the midfoot and the bases of the middle three metatarsals, under the sole [1].",
+  "Standing quietly, the arch is held up mainly by ligaments, the plantar fascia (blue) and the shape of the bones; tibialis posterior does little. In the classic study, loads of 100 to 200 pounds on one foot were carried without the muscles [2]. Weight coming onto the foot lowers the arch a few millimetres. The muscle matters more when the foot moves: in walking it works as the foot takes weight and again before push-off [1].",
+  "In a heel raise it does work, though far less than the calf (amber), which does the lifting. One imaging study found the muscle clearly worked by a one-legged heel raise, but much less than the calf [3]. As the heel rises, the big toe bends up relative to the foot and the fascia winds round the big-toe joint, which also helps raise the arch."
+ ],
+ "structures": [
+  {
+   "id": "tib_post",
+   "name": "Tibialis posterior",
+   "latin": "M. tibialis posterior",
+   "colour": "#c0504d",
+   "act": "tib_post"
+  },
+  {
+   "id": "plantar_fascia",
+   "name": "Plantar fascia",
+   "latin": "Aponeurosis plantaris",
+   "colour": "#4f63c6",
+   "act": "plantar_fascia"
+  },
+  {
+   "id": "achilles",
+   "name": "Calf and Achilles tendon",
+   "latin": "M. triceps surae, tendo calcaneus",
+   "colour": "#d0872a",
+   "act": "achilles"
+  }
+ ],
+ "variants": [
+  {
+   "id": "standing",
+   "label": "Standing",
+   "pose": {
+    "mode": "stand"
+   },
+   "gain": {},
+   "note": "Foot resting, then weight on, a heel raise, and weight off."
+  }
+ ],
+ "variantLabel": "Movement",
+ "labels": [
+  "ankle",
+  "navicular"
+ ],
+ "tracks": {
+  "arch": [
+   [
+    0,
+    0
+   ],
+   [
+    8,
+    0.5
+   ],
+   [
+    22,
+    8.5
+   ],
+   [
+    34,
+    8.8
+   ],
+   [
+    50,
+    1
+   ],
+   [
+    60,
+    0.7
+   ],
+   [
+    76,
+    8.5
+   ],
+   [
+    86,
+    8.2
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "heel": [
+   [
+    0,
+    0
+   ],
+   [
+    34,
+    0
+   ],
+   [
+    50,
+    30
+   ],
+   [
+    60,
+    30
+   ],
+   [
+    76,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ]
+ },
+ "activity": {
+  "tib_post": [
+   [
+    0,
+    0.03
+   ],
+   [
+    8,
+    0.03
+   ],
+   [
+    15,
+    0.12
+   ],
+   [
+    22,
+    0.08
+   ],
+   [
+    34,
+    0.06
+   ],
+   [
+    42,
+    0.35
+   ],
+   [
+    50,
+    0.3
+   ],
+   [
+    60,
+    0.28
+   ],
+   [
+    68,
+    0.3
+   ],
+   [
+    76,
+    0.1
+   ],
+   [
+    86,
+    0.06
+   ],
+   [
+    93,
+    0.03
+   ],
+   [
+    100,
+    0.03
+   ]
+  ],
+  "plantar_fascia": [
+   [
+    0,
+    0.05
+   ],
+   [
+    8,
+    0.05
+   ],
+   [
+    22,
+    0.4
+   ],
+   [
+    34,
+    0.4
+   ],
+   [
+    50,
+    0.85
+   ],
+   [
+    60,
+    0.85
+   ],
+   [
+    76,
+    0.4
+   ],
+   [
+    86,
+    0.4
+   ],
+   [
+    100,
+    0.05
+   ]
+  ],
+  "achilles": [
+   [
+    0,
+    0.02
+   ],
+   [
+    8,
+    0.02
+   ],
+   [
+    22,
+    0.15
+   ],
+   [
+    34,
+    0.15
+   ],
+   [
+    42,
+    1
+   ],
+   [
+    50,
+    0.85
+   ],
+   [
+    60,
+    0.8
+   ],
+   [
+    68,
+    0.7
+   ],
+   [
+    76,
+    0.2
+   ],
+   [
+    86,
+    0.15
+   ],
+   [
+    100,
+    0.02
+   ]
+  ]
+ },
+ "readouts": [
+  "arch",
+  "heel",
+  "ankle"
+ ],
+ "readoutLabels": {
+  "heel": "Heel"
+ },
+ "stageNote": "Black bar under the navicular: arch height now. Dashed tick: arch height with the foot unloaded. Arch movement is drawn at twice its real size.",
+ "phases": [
+  {
+   "from": 0,
+   "to": 8,
+   "name": "Foot resting, no weight",
+   "short": "Rest",
+   "joints": "Sitting, foot resting on the floor. Ankle neutral.",
+   "active": "Nothing much working. Arch at its unloaded height.",
+   "cite": "Illustrative."
+  },
+  {
+   "from": 8,
+   "to": 22,
+   "name": "Weight coming on",
+   "short": "Weight on",
+   "joints": "Standing up: the arch lowers about 6 mm at the navicular.",
+   "active": "Fascia tightening as the arch lowers. Tibialis posterior gives a little, briefly; ligaments and the fascia take most of the load.",
+   "cite": "Ordinary standing loads carried without the muscles [2]. The size of the arch drop (about 6 mm) is from memory, not checked. Route and attachments [1]."
+  },
+  {
+   "from": 22,
+   "to": 34,
+   "name": "Standing quietly",
+   "short": "Stand",
+   "joints": "Standing on both feet, foot flat.",
+   "active": "Tibialis posterior nearly quiet. Arch held by ligaments, the fascia and the bones' shape. Calf ticking over for balance.",
+   "cite": "[2]: ligaments and bones carry ordinary standing loads. The calf's small balancing activity is from memory."
+  },
+  {
+   "from": 34,
+   "to": 50,
+   "name": "Rising onto the ball",
+   "short": "Rise",
+   "joints": "Heel lifts; the foot turns about the big-toe joint to about 30° foot-down at the ankle. Big toe bent up by the same amount.",
+   "active": "Calf working hard. Tibialis posterior working, much less than the calf. Fascia wound round the big-toe joint; arch rising.",
+   "cite": "Both muscles worked by a heel raise, the calf far more [3] (abstract read; it measured imaging signal after exercise, not activity at each moment). The 30° and the arch rise are illustrative."
+  },
+  {
+   "from": 50,
+   "to": 60,
+   "name": "Held up",
+   "short": "Held",
+   "joints": "On the ball of the foot.",
+   "active": "Calf and tibialis posterior holding; fascia tight.",
+   "cite": "[3]; levels illustrative."
+  },
+  {
+   "from": 60,
+   "to": 76,
+   "name": "Lowering",
+   "short": "Lower",
+   "joints": "Heel back down to the floor; arch back to its standing height.",
+   "active": "Calf lowering the body under control; tibialis posterior easing off.",
+   "cite": "Illustrative."
+  },
+  {
+   "from": 76,
+   "to": 86,
+   "name": "Standing quietly",
+   "short": "Stand",
+   "joints": "Foot flat.",
+   "active": "As before: tibialis posterior nearly quiet.",
+   "cite": "[2]: ligaments and bones carry ordinary standing loads. The calf's small balancing activity is from memory."
+  },
+  {
+   "from": 86,
+   "to": 100,
+   "name": "Weight off",
+   "short": "Off",
+   "joints": "Sitting down: the arch returns to its unloaded height.",
+   "active": "Nothing much working.",
+   "cite": "Illustrative."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Semple R, Murley GS, Woodburn J, Turner DE. Tibialis posterior in health and disease: a review of structure and function with specific reference to electromyographic studies. Journal of Foot and Ankle Research 2009;2:24. Origin on the back of the tibia, fibula and the membrane between them; tendon forms in the lower third of the leg, passes sharply behind the inside ankle bone under the flexor retinaculum; largest attachment to the navicular tuberosity, others to the remaining tarsal bones and the middle three metatarsals. Anatomy section reread this session.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2739849",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Basmajian JV, Stecko G. The role of muscles in arch support of the foot. Journal of Bone and Joint Surgery (American) 1963;45(6):1184-1190. Abstract read: loads of 100 to 200 pounds on one foot were carried by the ligaments and bones without the muscles; at 400 pounds muscles came into play, though many stayed inactive. The abstract names no single muscle. The size of the arch's drop under body weight (about 6 mm) is from memory, not from this study.",
+   "url": "https://scilit.com/publications/b8a62ff3ee75d521430bd8ecf57d1bba",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Kulig K and others. Selective activation of tibialis posterior: evaluation by magnetic resonance imaging. Medicine and Science in Sports and Exercise 2004. Five healthy adults. After a one-legged heel raise exercise the imaging signal rose 27 ± 11% in tibialis posterior, 39 ± 8% in soleus, 57 ± 14% in peroneus longus and 99 ± 12% in the inner calf (medial gastrocnemius). Abstract read.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15126722/",
+   "checked": true
+  }
+ ],
+ "simplified": [
+  "The low activity in quiet standing follows a classic study's finding that ordinary standing loads are carried without the muscles [2]; its abstract names no single muscle, so no figure for tibialis posterior itself was checked. The 6 mm arch drop is from memory.",
+  "Activity in the heel raise is scaled from an imaging study that measured the muscles after a set of heel raises, not moment by moment [3]; the shape of the curve within the raise is illustrative.",
+  "The arch movement is drawn at twice its real size. The heel raise's 30° and the arch's rise during it are illustrative.",
+  "The tendon's slips beyond the navicular, under the sole, are only hinted at; Tibialis Posterior Under the Foot shows them.",
+  "The heel's inward and outward tilt, which tibialis posterior also controls, cannot be shown in this view; see Tendons Crossing the Ankle: Tilting In and Out."
+ ],
+ "swole": {},
+ "checked": false
+}
