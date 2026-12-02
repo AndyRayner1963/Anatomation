@@ -1078,8 +1078,8 @@
    "thumbAt": 44
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "plank",
+   "state": "live",
    "title": "Plank",
    "categories": [
     "Core"
@@ -1090,13 +1090,23 @@
    "muscles": [
     "Rectus abdominis",
     "Obliques",
-    "Gluteus maximus"
+    "Gluteus maximus",
+    "Rectus femoris",
+    "Erector spinae"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
+   "latin": [
+    "M. rectus abdominis",
+    "Mm. obliquus externus et internus abdominis",
+    "M. gluteus maximus",
+    "M. rectus femoris",
+    "M. erector spinae"
+   ],
+   "rig": "trunk-side",
+   "file": "content/plank.json",
+   "swole": [
+    "A04"
+   ],
+   "thumbAt": 50
   },
   {
    "id": "carry",

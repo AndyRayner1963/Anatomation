@@ -1,0 +1,383 @@
+{
+ "id": "plank",
+ "title": "Plank",
+ "subtitle": "Holding still: the abdomen against the sag",
+ "categories": [
+  "Core"
+ ],
+ "exercises": [
+  "Plank"
+ ],
+ "rig": "trunk-side",
+ "view": "Right side, face down, head to the right; spine and deep muscles seen through.",
+ "loopSeconds": 10,
+ "thumbAt": 50,
+ "brief": "Nothing moves at a joint in a plank. Gravity pulls the middle of the body down; the abdominal wall holds it up, and tucking the pelvis under makes it work harder.",
+ "summary": [
+  "In a plank you hold the body straight on the forearms and the balls of the feet. Nothing bends or straightens at any joint while you hold: the work is all isometric (the muscle is active but its length stays the same). Gravity pulls the middle of the body down between the supports, which would make the lower back arch (the spine bending backwards, called extension) and the pelvis tip forwards. The muscles of the abdomen, the front of the trunk, resist that, and so do the buttocks and the muscles at the front of the thigh at the hip.",
+  "Rectus abdominis is the long, flat muscle down the front of the abdomen, from the pubic bone at the front of the pelvis to the cartilages of ribs five to seven and the lower end of the breastbone. It crosses no limb joint. It runs in front of the lumbar spine (the five vertebrae of the lower back) and its job here is to stop the spine arching. The obliques (external and internal oblique) form the side wall of the abdomen, between the lower ribs and the crest of the hip bone. Gluteus maximus is the large buttock muscle, from the back of the pelvis to the upper thigh bone: it pulls the thigh back, and it can also pull the back of the pelvis down. Rectus femoris runs from the front of the hip bone to the kneecap and crosses both the hip and the knee. Erector spinae, the long muscle along the back of the spine, is drawn too, because it is the muscle gravity would seem to ask for in a plank.",
+  "The version served here is sometimes called a hard-style plank: the pelvis is tucked under (a posterior pelvic tilt: the top of the pelvis tips backwards and the tailbone moves towards the feet), the buttocks are squeezed hard and the hold is short and as hard as you can make it. The drawing compares it with the ordinary plank, where the pelvis is left level.",
+  "One study measured this difference. Nineteen resistance-trained men held four kinds of plank for 30 seconds each while muscle activity was recorded with surface electrodes (electromyography, EMG) [1]. In the tilt plank they squeezed the buttocks as strongly as they could, drawing the pubic bone towards the navel and the tailbone towards the feet. Against the ordinary plank, the activity of the external oblique roughly doubled (about 111% against 50% of the measuring effort) and that of the lower abdominal muscles more than doubled (about 81% against 38%); both differences were statistically significant. The upper rectus abdominis rose from about 27% to about 55%, but with large differences between people, and that rise was not significant. Erector spinae stayed low (about 5% to 7%) in every plank [1].",
+  "The same study found that moving the elbows forward (a longer lever) raised the abdominal muscles more than the tilt did, and that the two together gave the highest values [1]. Forward elbows are not drawn here. Pulling the elbows towards the toes, as in the exercise this animation serves, was not measured in any source read: it is not known how much it adds.",
+  "Percentages in that study are of a maximal effort measured in a curl-up and twist, which is why some values are above 100%. They are averages over a 30-second hold in a small group of trained men, and they say nothing about how the activity changes second by second. The gluteus maximus and rectus femoris were not recorded in that study. In another study of nine rehabilitation exercises, activity in the elbow-and-toe plank (called there the prone bridge) stayed below 45% of a maximal effort in the muscles recorded [2]; I did not read which muscles were highest. The drawn gluteus bar is therefore an inference from the squeeze instruction, and the rectus femoris bar is a guess, as the notes below say."
+ ],
+ "structures": [
+  {
+   "id": "rectus_abdominis",
+   "name": "Rectus abdominis",
+   "latin": "M. rectus abdominis",
+   "colour": "#c0504d",
+   "act": "abs"
+  },
+  {
+   "id": "obliques",
+   "name": "Obliques",
+   "latin": "Mm. obliquus externus et internus abdominis",
+   "colour": "#4e9a5a",
+   "act": "obl"
+  },
+  {
+   "id": "gluteus_max",
+   "name": "Gluteus maximus",
+   "latin": "M. gluteus maximus",
+   "colour": "#4f63c6",
+   "act": "glu"
+  },
+  {
+   "id": "rectus_femoris",
+   "name": "Rectus femoris",
+   "latin": "M. rectus femoris",
+   "colour": "#d0872a",
+   "act": "rf"
+  },
+  {
+   "id": "erector_spinae",
+   "name": "Erector spinae",
+   "latin": "M. erector spinae",
+   "colour": "#3a9a9a",
+   "act": "es"
+  }
+ ],
+ "drawOrder": [
+  "erector_spinae",
+  "obliques",
+  "rectus_abdominis",
+  "gluteus_max",
+  "rectus_femoris"
+ ],
+ "variantLabel": "Pelvis",
+ "variants": [
+  {
+   "id": "tucked",
+   "label": "Pelvis tucked",
+   "pose": {
+    "mode": "prone",
+    "scale": 1.9,
+    "elbow": [
+     318,
+     311
+    ],
+    "toe": [
+     40,
+     318
+    ],
+    "foreDir": 0,
+    "props": [
+     "floor"
+    ],
+    "floorY": 318,
+    "frame": [
+     0,
+     165,
+     400,
+     170
+    ],
+    "track": {
+     "pelvis": "pelvisTuck"
+    }
+   },
+   "gain": {},
+   "note": "Pelvis tucked under, buttocks squeezed, forearms and toes fixed. Drawn: pelvis tucked 12° (a drawing choice, not measured). Bars: external oblique and lower abdominal activity from the tilt plank, 19 men [1]; gluteus maximus and rectus femoris not measured."
+  },
+  {
+   "id": "level",
+   "label": "Pelvis level",
+   "pose": {
+    "mode": "prone",
+    "scale": 1.9,
+    "elbow": [
+     318,
+     311
+    ],
+    "toe": [
+     40,
+     318
+    ],
+    "foreDir": 0,
+    "props": [
+     "floor"
+    ],
+    "floorY": 318,
+    "frame": [
+     0,
+     165,
+     400,
+     170
+    ],
+    "track": {
+     "pelvis": "pelvisLevel"
+    },
+    "act": {
+     "rectus_abdominis": "absL",
+     "obliques": "oblL",
+     "gluteus_max": "gluL",
+     "rectus_femoris": "rf",
+     "erector_spinae": "esL"
+    }
+   },
+   "gain": {},
+   "note": "The ordinary front plank, pelvis left level. Nothing moves; the bars are the traditional plank's values from the same study [1]."
+  }
+ ],
+ "tracks": {
+  "pelvisTuck": [
+   [
+    0,
+    0
+   ],
+   [
+    46,
+    12
+   ],
+   [
+    54,
+    12
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "pelvisLevel": [
+   [
+    0,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ]
+ },
+ "activity": {
+  "abs": [
+   [
+    0,
+    0.33
+   ],
+   [
+    46,
+    0.68
+   ],
+   [
+    54,
+    0.68
+   ],
+   [
+    100,
+    0.33
+   ]
+  ],
+  "obl": [
+   [
+    0,
+    0.5
+   ],
+   [
+    46,
+    1.0
+   ],
+   [
+    54,
+    1.0
+   ],
+   [
+    100,
+    0.5
+   ]
+  ],
+  "glu": [
+   [
+    0,
+    0.2
+   ],
+   [
+    46,
+    0.65
+   ],
+   [
+    54,
+    0.65
+   ],
+   [
+    100,
+    0.2
+   ]
+  ],
+  "rf": [
+   [
+    0,
+    0.15
+   ],
+   [
+    100,
+    0.15
+   ]
+  ],
+  "es": [
+   [
+    0,
+    0.05
+   ],
+   [
+    46,
+    0.07
+   ],
+   [
+    54,
+    0.07
+   ],
+   [
+    100,
+    0.05
+   ]
+  ],
+  "absL": [
+   [
+    0,
+    0.33
+   ],
+   [
+    100,
+    0.33
+   ]
+  ],
+  "oblL": [
+   [
+    0,
+    0.5
+   ],
+   [
+    100,
+    0.5
+   ]
+  ],
+  "gluL": [
+   [
+    0,
+    0.2
+   ],
+   [
+    100,
+    0.2
+   ]
+  ],
+  "esL": [
+   [
+    0,
+    0.05
+   ],
+   [
+    100,
+    0.05
+   ]
+  ]
+ },
+ "readouts": [
+  "pelvis",
+  "spine",
+  "hip",
+  "abs"
+ ],
+ "readoutLabels": {
+  "pelvis": "Pelvis",
+  "spine": "Spine",
+  "hip": "Hip",
+  "abs": "Rectus abdominis"
+ },
+ "labels": [],
+ "evidence": {
+  "claim": "Does Tucking the Pelvis Make the Plank Harder?",
+  "for": [
+   "Nineteen trained men held a tilt plank (buttocks squeezed, pubic bone drawn towards the navel) and an ordinary plank for 30 seconds each. The external oblique averaged about 111% against 50%, and the lower abdominal muscles about 81% against 38%; both differences were significant [1]."
+  ],
+  "against": [
+   "The upper rectus abdominis rose from about 27% to about 55%, but with wide differences between people, and the rise was not significant. Erector spinae did not differ [1].",
+   "Only men, only 30 seconds, one study; a longer lever (elbows forward) raised the abdominal muscles more than the tilt did [1]."
+  ],
+  "verdict": "On this one study the tilt raises the oblique and lower abdominal activity clearly and the upper rectus abdominis only possibly. Nothing was measured for gluteus maximus or for a hold to exhaustion."
+ },
+ "phases": [
+  {
+   "from": 0,
+   "to": 46,
+   "name": "Taking up the position",
+   "short": "Set",
+   "joints": "Pelvis tips from level to tucked under (12° as drawn, a drawing choice). With the rib cage held between the forearms, the lumbar spine bends forward a little (it flattens) and the hip joint opens a little (extends), as the readouts show. Forearms and toes do not move. In the level plank nothing moves.",
+   "active": "Rectus abdominis and the obliques work harder as the pelvis tucks, and the buttocks are squeezed. Gravity is trying to sag the middle of the body; the front of the trunk holds it up.",
+   "cite": "Higher external oblique and lower abdominal activity in the tilt plank [1]. The size of the tuck, the time it takes and the gluteus maximus bar are from memory and the drawing, not a study."
+  },
+  {
+   "from": 46,
+   "to": 54,
+   "name": "Holding",
+   "short": "Hold",
+   "joints": "No joint moves: the shoulders, spine, hips, knees and ankles keep their angles.",
+   "active": "The abdominal wall, buttocks and thigh muscles work isometrically (without changing length). Erector spinae stays quiet. In the study each hold was 30 seconds [1].",
+   "cite": "Averages over a 30-second hold [1]; no source read gave activity second by second. Rectus femoris is a guess. Activity below 45% of a maximal effort in the prone bridge in the muscles recorded [2]."
+  },
+  {
+   "from": 54,
+   "to": 100,
+   "name": "Letting go",
+   "short": "Release",
+   "joints": "Pelvis returns to level; nothing else changes.",
+   "active": "The extra effort from the squeeze is released and the bars fall back to the level plank's values.",
+   "cite": "Not measured by any source read; drawn by the same shape as the way in."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Schoenfeld BJ, Contreras B, Tiryaki-Sonmez G, Willardson JM, Fontana F. An electromyographic comparison of a modified version of the plank with a long lever and posterior tilt versus the traditional plank exercise. Sports Biomechanics 2014;13(3):296-306. Nineteen resistance-trained men; four 30-second planks (traditional, long lever, posterior tilt, long lever with posterior tilt); surface EMG of upper rectus abdominis, lower abdominal stabilisers, external oblique and erector spinae. Percentages of maximal effort, traditional against posterior tilt: upper rectus abdominis 27.26 against 54.58 (not significant), lower abdominal stabilisers 37.84 against 81.21 (significant), external oblique 50.21 against 110.79 (significant), erector spinae 4.84 against 6.77 (not significant). Full-text copy of the paper read through a page-fetch tool (a summary, not the page text); the volume, pages and author list are from memory.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25325773/",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Ekstrom RA, Donatelli RA, Carp KC. Electromyographic analysis of core trunk, hip, and thigh muscles during 9 rehabilitation exercises. Journal of Orthopaedic and Sports Physical Therapy 2007;37(12):754-762. Thirty people (19 men, 11 women); nine exercises including the prone bridge on the elbows and toes; eight muscles including rectus abdominis, external oblique, longissimus thoracis and gluteus maximus. Exercises other than the lateral step-up, lunge, side-bridge and quadruped arm and leg lift stayed below 45% of a maximal voluntary contraction. Abstract read through a page-fetch tool (Europe PMC copy); no plank figures were in it.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/18560185/",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Attachments and actions of the muscles drawn (rectus abdominis to ribs five to seven and the lower breastbone; the obliques; gluteus maximus; rectus femoris; erector spinae), the effect of gravity on a plank, and the effect of a pelvic tilt on the lumbar spine: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System). The size of the drawn tuck, the activity of gluteus maximus and rectus femoris, and the shapes of the bars. From memory.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "Bars are relative (low, moderate, high), taken from average values over a 30-second hold in one study of 19 trained men [1]; none were measured second by second. Values above 100% in that study are drawn as full bars.",
+  "Gluteus maximus was not recorded in the study read, so its bar follows the instruction to squeeze and is an inference. Rectus femoris was not recorded either; its low flat bar is a guess.",
+  "The tuck is drawn as 12°. That figure is a drawing choice, not taken from a study. Nothing here is measured from the drawing.",
+  "The elbows are drawn directly under the shoulders and are not pulled towards the toes: the pull was not measured in any source read, and a longer lever (elbows forward) is not drawn.",
+  "Rectus abdominis is drawn as one muscle; the study read measured its upper part and a mixed lower group of lower rectus abdominis, transversus abdominis and internal oblique. Transversus abdominis is not drawn.",
+  "The obliques are drawn as one side wall with fibres in both directions (external darker, internal fainter and dashed).",
+  "The arm is a faint outline; the head and neck ride with the rib cage; the other side of the body is not drawn."
+ ],
+ "stageNote": "Plank on the trunk-from-the-side rig.",
+ "swole": {
+  "A04": "tucked"
+ },
+ "checked": false
+}
