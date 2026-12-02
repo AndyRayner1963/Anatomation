@@ -1,0 +1,316 @@
+{
+ "id": "pull-apart",
+ "title": "Cable Pull-Apart",
+ "subtitle": "Rear Deltoid, Middle Trapezius and Infraspinatus Seen From Above",
+ "brief": "Straight arms start out in front and are drawn apart, back to the sides, against a cable that pulls them across. The middle trapezius, rear deltoid and infraspinatus do the work. Seen from above.",
+ "categories": [
+  "Shoulders",
+  "Back"
+ ],
+ "exercises": [
+  "Cable pull-apart"
+ ],
+ "rig": "shoulder-above",
+ "view": "Right shoulder from above.",
+ "loopSeconds": 5,
+ "thumbAt": 45,
+ "summary": [
+  "Two joints move. At the shoulder joint the straight arm swings from pointing forwards to out at the sides, in the level plane of this view (horizontal abduction: the arm moves away from the front of the body). And the shoulder blade (scapula) slides back round the rib cage towards the spine (retraction) [3].",
+  "The rear deltoid (teal) runs from the spine of the shoulder blade, behind the joint, to halfway down the outside of the upper arm bone (humerus), and draws the arm back. The middle trapezius and the rhomboids beneath it (amber) run from the spine to the inner border of the shoulder blade, and pull the blade back; they cross only the joint between the blade and the chest wall. The infraspinatus and teres minor (red) lie on the back of the blade, run behind the shoulder joint to the back of the head of the humerus, hold it in its socket and turn the arm outwards [3].",
+  "The one study read here measured a band pull-apart in 10 healthy men with the band set to moderate effort. In the horizontal direction the mean peak activity (a percentage of each muscle's own maximum) was 56% to 62% in the middle trapezius, 33% to 48% in the rear deltoid and 31% to 43% in the infraspinatus, depending on the hand position. The rhomboids and teres minor were not measured [1]. Palm up gave the most infraspinatus; palm down gave the most rear deltoid. Pulling diagonally upwards gave more than horizontal, and diagonally downwards less [1]. These are peaks, not the level through the whole pull.",
+  "The load lever readout is the distance from the shoulder joint to the line of the cable, worked out from the drawing. It rests on one choice: where the pulley stands. With the pulley on the opposite side of the body, anywhere from level with the front of the chest to behind the line of the shoulders (or a band held between the two hands), the lever is largest at the start, with the arms forward and the cable running across them, and falls to nearly nothing as the arms reach the sides and the cable runs along them. A pulley in front of the body would not be a pull-apart, and would give a different answer, which is not drawn. So the cable's pull has most leverage on the shoulder at the start, with the arms forward. That is a statement about the cable, not about the muscles: how hard each muscle works also depends on where the arm is, and no study read here measured it through the movement."
+ ],
+ "structures": [
+  {
+   "id": "deltoid_post",
+   "name": "Rear deltoid",
+   "latin": "M. deltoideus, pars spinalis",
+   "colour": "#3a9a9a",
+   "act": "pull"
+  },
+  {
+   "id": "trapezius_mid",
+   "name": "Mid trapezius, rhomboids",
+   "latin": "M. trapezius, pars transversa; Mm. rhomboidei",
+   "colour": "#d0872a",
+   "act": "trap"
+  },
+  {
+   "id": "infraspinatus",
+   "name": "Infraspinatus, teres minor",
+   "latin": "M. infraspinatus; M. teres minor",
+   "colour": "#c0504d",
+   "act": "turn"
+  }
+ ],
+ "variantLabel": "Set-up",
+ "variants": [
+  {
+   "id": "cable",
+   "label": "Cable across",
+   "pose": {
+    "load": "cable",
+    "anchor": [
+     -250,
+     300
+    ],
+    "frame": [
+     0,
+     40,
+     400,
+     390
+    ]
+   },
+   "gain": {
+    "deltoid_post": 0.85,
+    "trapezius_mid": 1.0,
+    "infraspinatus": 0.75
+   },
+   "note": "Straight arms at shoulder height, palms facing down or each other, the cable (or band) pulling each hand across towards the other side. In the band study the middle trapezius had the highest mean peak and the rear deltoid and infraspinatus were lower and similar [1]."
+  }
+ ],
+ "tracks": {
+  "armH": [
+   [
+    0,
+    85
+   ],
+   [
+    45,
+    -12
+   ],
+   [
+    50,
+    -12
+   ],
+   [
+    95,
+    85
+   ],
+   [
+    100,
+    85
+   ]
+  ],
+  "elbow": [
+   [
+    0,
+    3
+   ],
+   [
+    100,
+    3
+   ]
+  ],
+  "drop": [
+   [
+    0,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "blade": [
+   [
+    0,
+    0.7
+   ],
+   [
+    45,
+    0.05
+   ],
+   [
+    50,
+    0.05
+   ],
+   [
+    95,
+    0.7
+   ],
+   [
+    100,
+    0.7
+   ]
+  ]
+ },
+ "activity": {
+  "pull": [
+   [
+    0,
+    0.3
+   ],
+   [
+    10,
+    0.5
+   ],
+   [
+    40,
+    0.9
+   ],
+   [
+    50,
+    0.85
+   ],
+   [
+    55,
+    0.6
+   ],
+   [
+    90,
+    0.45
+   ],
+   [
+    100,
+    0.3
+   ]
+  ],
+  "trap": [
+   [
+    0,
+    0.35
+   ],
+   [
+    8,
+    0.65
+   ],
+   [
+    20,
+    0.85
+   ],
+   [
+    45,
+    0.9
+   ],
+   [
+    50,
+    0.85
+   ],
+   [
+    55,
+    0.6
+   ],
+   [
+    90,
+    0.4
+   ],
+   [
+    100,
+    0.35
+   ]
+  ],
+  "turn": [
+   [
+    0,
+    0.3
+   ],
+   [
+    15,
+    0.5
+   ],
+   [
+    40,
+    0.8
+   ],
+   [
+    50,
+    0.75
+   ],
+   [
+    55,
+    0.55
+   ],
+   [
+    90,
+    0.4
+   ],
+   [
+    100,
+    0.3
+   ]
+  ]
+ },
+ "readouts": [
+  "armH",
+  "blade",
+  "lever"
+ ],
+ "readoutLabels": {
+  "armH": "Upper arm",
+  "blade": "Shoulder blade",
+  "lever": "Load lever"
+ },
+ "labels": [],
+ "stageNote": "The straight arm swings from the front out to the side. The cable is drawn running to a pulley on the opposite side; where it stands changes the lever, not which end of the pull is hardest.",
+ "phases": [
+  {
+   "from": 0,
+   "to": 45,
+   "name": "Pulling apart",
+   "short": "Pull",
+   "joints": "The straight arm swings from pointing forwards to just behind the line of the shoulders; the shoulder blade is drawn back to the spine.",
+   "active": "Middle trapezius, rear deltoid and infraspinatus shorten under load (concentric) and rise as the arm opens. The middle trapezius had the highest mean peak.",
+   "cite": "[1] peaks of a band pull-apart in 10 men, horizontal direction (the peak, not the level through the pull); [2] attachments from memory. Angles are from the drawing; the rise through the pull is an estimate."
+  },
+  {
+   "from": 45,
+   "to": 50,
+   "name": "Arms open",
+   "short": "",
+   "joints": "Arms level with the shoulders and a little behind them; shoulder blades fully back.",
+   "active": "The three at their shortest and still loaded. The cable now runs nearly along the arm, so its lever at the shoulder is small.",
+   "cite": "[1] peaks measured near the end of the pull-apart; the lever is from the drawing (depends on where the pulley stands); [2] attachments from memory."
+  },
+  {
+   "from": 50,
+   "to": 95,
+   "name": "Returning",
+   "short": "Return",
+   "joints": "The arms swing forwards again and the shoulder blades are let forward round the chest wall.",
+   "active": "The same muscles lengthen under load (eccentric). Not measured in the study read.",
+   "cite": "From memory, reasoned from the movement; [1] measured peak activity only, not the return."
+  },
+  {
+   "from": 95,
+   "to": 100,
+   "name": "Arms forward",
+   "short": "",
+   "joints": "Arms nearly straight out in front; shoulder blades forward.",
+   "active": "Lowest activity while the load is held; the lever of the cable is greatest here.",
+   "cite": "From memory, reasoned from the straight arm; the lever is from the drawing."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Fukunaga T, et al. Band pull-apart exercise: effects of movement direction and hand position on shoulder muscle activity. International Journal of Sports Physical Therapy 2022;17(3):400-408. 10 healthy men; band set to moderate effort (5 out of 10); nine conditions (palm up, neutral, palm down; diagonal up, horizontal, diagonal down); infraspinatus, upper, middle and lower trapezius and posterior deltoid, as a percentage of maximal voluntary contraction (MVC); the rhomboids and teres minor were not measured. Full-text page read through a page-fetch tool (figures from its Table 1 as returned).",
+   "url": "https://ijspt.scholasticahq.com/article/33026",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Attachments and actions: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System), from memory.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "Only the band pull-apart was found measured, in 10 healthy men through the skin, so some signal may come from neighbouring muscles. The figures are peaks as a percentage of each muscle's own maximum [1]; the shape of the bars through the movement is an estimate.",
+  "The rhomboids and teres minor were not measured in [1]; they are drawn with the middle trapezius and the infraspinatus. Their share is not known from what was read.",
+  "The cable is drawn as a straight line to a pulley on the opposite side, level with the chest. The load lever is the in-page distance from the shoulder joint to that line, with the arm level. Moving the pulley from level with the front of the chest to behind the shoulder line, or to a point further across, changes the numbers but not which end is largest. A pulley in front of the body would reverse it, and is not drawn.",
+  "A band held between two hands pulls along the line between the hands, and gets harder (stretches more) as the hands separate; a cable's pull is constant. The drawing does not show this.",
+  "Both arms move together in the exercise; one arm is drawn and the other is not. The hands are held at shoulder height with the elbows straight; a small bend is allowed.",
+  "The upper trapezius, lower trapezius and the muscles that hold the trunk still are not drawn.",
+  "Activity bars are relative (low, moderate, high). They are not measurements of you."
+ ],
+ "swole": {
+  "M02": "cable"
+ },
+ "checked": false,
+ "drawOrder": [
+  "trapezius_mid",
+  "infraspinatus",
+  "deltoid_post"
+ ]
+}

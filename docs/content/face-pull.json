@@ -1,0 +1,358 @@
+{
+ "id": "face-pull",
+ "title": "Face Pull",
+ "subtitle": "Rear Deltoid, Middle Trapezius and Rotator Cuff Seen From Above",
+ "brief": "A rope is pulled towards the face with the elbows high and wide. The rear deltoid and middle trapezius draw the upper arm and shoulder blade back, and the infraspinatus turns the arm outwards. Seen from above.",
+ "categories": [
+  "Shoulders",
+  "Back"
+ ],
+ "exercises": [
+  "Face pull"
+ ],
+ "rig": "shoulder-above",
+ "view": "Right shoulder from above.",
+ "loopSeconds": 5,
+ "thumbAt": 45,
+ "summary": [
+  "Three things happen. The upper arm bone (humerus) swings back in the level plane of this view, from pointing forwards to level with the shoulders (horizontal abduction, meaning the arm moves away from the front of the body in the horizontal plane). The shoulder blade (scapula) slides back round the rib cage towards the spine (retraction). And the upper arm turns outwards about its own length, so the forearms tip up beside the head [3].",
+  "The rear deltoid (teal) runs from the spine of the shoulder blade, behind the shoulder joint, to the outside of the humerus, and draws the arm back. The middle trapezius and the rhomboids beneath it (amber) run from the spine to the inner border of the shoulder blade and pull the blade back; they cross only the joint between the blade and the chest wall. The infraspinatus (red) and teres minor lie on the back of the shoulder blade and run behind the joint to the back of the head of the humerus. They turn the arm outwards and hold the head of the bone in its socket [3].",
+  "What the research says is thin. No electromyography (EMG, the electrical signal of a working muscle) study of the face pull itself was found here. The nearest measurements are of other movements. In prone horizontal abduction at 100° with the arm fully turned outwards, rear deltoid activity was the highest of seven external rotation exercises (88% of a maximal voluntary isometric contraction), and middle deltoid and supraspinatus also peaked there [1]. In a band pull-apart, which is horizontal abduction without the outward turn, the middle trapezius reached a mean peak of 56% to 62% of maximum, the rear deltoid 33% to 48% and the infraspinatus 31% to 43% in the horizontal direction, over three hand positions [2]. Both are different from a cable face pull, so the bars here follow them only in direction.",
+  "The forearm tipping up cannot be drawn in this view, which shows only what lies in the level plane. It is drawn shortened (as if seen end on) as it tips up out of the page, and the outward turn of the upper arm is shown by that shortening, not by a separate turn of the bone. The elbow bend is made by the biceps and the other elbow bender muscles, which are not drawn because nothing read here measured them in this exercise."
+ ],
+ "structures": [
+  {
+   "id": "deltoid_post",
+   "name": "Rear deltoid",
+   "latin": "M. deltoideus, pars spinalis",
+   "colour": "#3a9a9a",
+   "act": "pull"
+  },
+  {
+   "id": "trapezius_mid",
+   "name": "Mid trapezius, rhomboids",
+   "latin": "M. trapezius, pars transversa; Mm. rhomboidei",
+   "colour": "#d0872a",
+   "act": "trap"
+  },
+  {
+   "id": "infraspinatus",
+   "name": "Infraspinatus, teres minor",
+   "latin": "M. infraspinatus; M. teres minor",
+   "colour": "#c0504d",
+   "act": "turn"
+  }
+ ],
+ "variantLabel": "Set-up",
+ "variants": [
+  {
+   "id": "rope",
+   "label": "Rope to the face",
+   "pose": {
+    "load": "cable",
+    "anchor": [
+     110,
+     -700
+    ],
+    "tracks": {
+     "fdrop": "fdrop"
+    },
+    "frame": [
+     0,
+     40,
+     400,
+     390
+    ]
+   },
+   "gain": {
+    "deltoid_post": 1.0,
+    "trapezius_mid": 0.9,
+    "infraspinatus": 0.7
+   },
+   "note": "A rope on a cable at about face height, pulled to the sides of the face. No study of this exercise was found; the bars are estimates from related movements [1][2]."
+  }
+ ],
+ "tracks": {
+  "armH": [
+   [
+    0,
+    80
+   ],
+   [
+    45,
+    -8
+   ],
+   [
+    50,
+    -8
+   ],
+   [
+    95,
+    80
+   ],
+   [
+    100,
+    80
+   ]
+  ],
+  "elbow": [
+   [
+    0,
+    15
+   ],
+   [
+    45,
+    105
+   ],
+   [
+    50,
+    105
+   ],
+   [
+    95,
+    15
+   ],
+   [
+    100,
+    15
+   ]
+  ],
+  "drop": [
+   [
+    0,
+    5
+   ],
+   [
+    100,
+    5
+   ]
+  ],
+  "fdrop": [
+   [
+    0,
+    0
+   ],
+   [
+    45,
+    65
+   ],
+   [
+    50,
+    65
+   ],
+   [
+    95,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "blade": [
+   [
+    0,
+    0.7
+   ],
+   [
+    45,
+    0.05
+   ],
+   [
+    50,
+    0.05
+   ],
+   [
+    95,
+    0.7
+   ],
+   [
+    100,
+    0.7
+   ]
+  ]
+ },
+ "activity": {
+  "pull": [
+   [
+    0,
+    0.3
+   ],
+   [
+    10,
+    0.5
+   ],
+   [
+    40,
+    0.9
+   ],
+   [
+    50,
+    0.85
+   ],
+   [
+    55,
+    0.6
+   ],
+   [
+    90,
+    0.45
+   ],
+   [
+    100,
+    0.3
+   ]
+  ],
+  "trap": [
+   [
+    0,
+    0.3
+   ],
+   [
+    8,
+    0.6
+   ],
+   [
+    20,
+    0.8
+   ],
+   [
+    45,
+    0.9
+   ],
+   [
+    50,
+    0.85
+   ],
+   [
+    55,
+    0.6
+   ],
+   [
+    90,
+    0.4
+   ],
+   [
+    100,
+    0.3
+   ]
+  ],
+  "turn": [
+   [
+    0,
+    0.2
+   ],
+   [
+    15,
+    0.35
+   ],
+   [
+    40,
+    0.8
+   ],
+   [
+    50,
+    0.75
+   ],
+   [
+    55,
+    0.55
+   ],
+   [
+    90,
+    0.35
+   ],
+   [
+    100,
+    0.2
+   ]
+  ]
+ },
+ "readouts": [
+  "armH",
+  "elbow",
+  "blade"
+ ],
+ "readoutLabels": {
+  "armH": "Upper arm",
+  "blade": "Shoulder blade"
+ },
+ "labels": [],
+ "stageNote": "The upper arm swings back level with the shoulders. The forearm tips up out of the page, so it is drawn short. The cable is drawn as a straight line to a pulley far in front.",
+ "phases": [
+  {
+   "from": 0,
+   "to": 45,
+   "name": "Pulling",
+   "short": "Pull",
+   "joints": "The upper arm swings back from pointing forwards to level with the shoulders; the elbow bends to about 100°; the forearm tips up beside the head; the shoulder blade is drawn back to the spine.",
+   "active": "Rear deltoid and middle trapezius shorten under load (concentric) and rise through the pull; the infraspinatus and teres minor turn the arm outwards and rise most near the end.",
+   "cite": "[1] rear deltoid highest in prone horizontal abduction with full outward turn (a different exercise); [2] middle trapezius, rear deltoid and infraspinatus in a band pull-apart; [3] attachments and actions from memory. Angles are from the drawing; the rise through the pull is an estimate, not measured."
+  },
+  {
+   "from": 45,
+   "to": 50,
+   "name": "Rope at the face",
+   "short": "",
+   "joints": "Upper arm level with the shoulders and a little behind them; shoulder blade fully back; forearm tipped up.",
+   "active": "All three at their shortest and still loaded.",
+   "cite": "[3] attachments from memory; activity here is an estimate."
+  },
+  {
+   "from": 50,
+   "to": 95,
+   "name": "Returning",
+   "short": "Return",
+   "joints": "The hands go forwards, the elbow straightens and the forearm comes back into the plane; the shoulder blade is let forward last.",
+   "active": "The same muscles lengthen under load (eccentric); activity falls as the arm goes forward. Not measured for this exercise.",
+   "cite": "From memory, reasoned from the movement; no source read measured the return of a face pull."
+  },
+  {
+   "from": 95,
+   "to": 100,
+   "name": "Arms forward",
+   "short": "",
+   "joints": "Elbows nearly straight, arms pointing forwards, shoulder blades forward round the chest wall.",
+   "active": "Lowest activity while the load is held.",
+   "cite": "From memory, reasoned from the straight arm; not measured."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Reinold MM, Wilk KE, Fleisig GS, Zheng N, Barrentine SW, Chmielewski T, Cody RC, Jameson GG, Andrews JR. Electromyographic analysis of the rotator cuff and deltoid musculature during common shoulder external rotation exercises. Journal of Orthopaedic and Sports Physical Therapy 2004;34(7):385-394. 10 healthy subjects, seven external rotation exercises, activity as a percentage of maximal voluntary isometric contraction (MVIC). Abstract read through a page-fetch tool (a Europe PMC record); the full text was not read, so which exercises were compared and what it says about a towel roll are not known from this session.",
+   "url": "https://doi.org/10.2519/jospt.2004.34.7.385",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Fukunaga T, et al. Band pull-apart exercise: effects of movement direction and hand position on shoulder muscle activity. International Journal of Sports Physical Therapy 2022;17(3):400-408. 10 healthy men; band set to moderate effort (5 out of 10); nine conditions (palm up, neutral, palm down; diagonal up, horizontal, diagonal down); infraspinatus, upper, middle and lower trapezius and posterior deltoid, as a percentage of maximal voluntary contraction (MVC); the rhomboids and teres minor were not measured. Full-text page read through a page-fetch tool (figures from its Table 1 as returned).",
+   "url": "https://ijspt.scholasticahq.com/article/33026",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Attachments and actions: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System), from memory.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "No electromyography study of the face pull was found. One web search for it returned only other exercises and a blog page that was not opened; one search of the Europe PMC database was refused by the service and was not read. The activity bars are estimates from the horizontal abduction and band pull-apart figures in [1] and [2], and are not measurements of this exercise.",
+  "The forearm tipping up, and the outward turn of the upper arm that goes with it, take place out of the plane of this view. The forearm is drawn shortened; the turn of the bone is not drawn.",
+  "The hand follows the limb as posed, not a rope path measured from a person. The rope is drawn as one straight cable to a pulley far in front; a rope pulled from above or below the face would also change the angle the forearm makes, which this view cannot show.",
+  "The upper arm is held level with the shoulders. In a real face pull the elbows may sit a little above or below that, which would shorten the upper arm as drawn.",
+  "The biceps and the other elbow bender muscles, the upper and lower trapezius and the muscles that hold the trunk still are not drawn. Nothing read here measured them in this exercise.",
+  "The numbers in [1] and [2] come from small groups of healthy people (10 each), some of them measured through the skin, which can pick up signal from neighbouring muscles. The percentages are of each study's own maximum and cannot be compared between studies.",
+  "Activity bars are relative (low, moderate, high). They are not measurements of you."
+ ],
+ "swole": {
+  "S03": "rope"
+ },
+ "checked": false,
+ "drawOrder": [
+  "trapezius_mid",
+  "infraspinatus",
+  "deltoid_post"
+ ]
+}

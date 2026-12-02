@@ -1,0 +1,232 @@
+{
+ "id": "external-rotation",
+ "title": "Shoulder External Rotation",
+ "subtitle": "Infraspinatus and Rear Deltoid Seen From Above",
+ "brief": "With the upper arm at the side and the elbow bent to a right angle, the forearm swings outwards against a cable. The infraspinatus and teres minor turn the arm bone outwards. Seen from above.",
+ "categories": [
+  "Shoulders"
+ ],
+ "exercises": [
+  "Cable external rotation"
+ ],
+ "rig": "shoulder-above",
+ "view": "Right shoulder from above.",
+ "loopSeconds": 5,
+ "thumbAt": 45,
+ "summary": [
+  "One joint moves. The upper arm bone (humerus) turns about its own long axis, with the upper arm hanging at the side and the elbow held at a right angle, so the forearm swings out like a door opening (external rotation, meaning turning outwards). Seen from above, the hanging upper arm is end on, as a disc below the point of the shoulder, and the forearm sweeps round it [3].",
+  "The infraspinatus and teres minor (red) lie on the back of the shoulder blade and run behind the shoulder joint to the back of the head of the humerus. They pull the back of the head round and so turn the arm outwards, and they hold the head in its socket. The rear deltoid (teal) runs from the spine of the shoulder blade, behind the joint, to the outside of the humerus and also helps to turn the arm outwards [3].",
+  "Electromyography (EMG, the electrical signal of a working muscle) of external rotation exercises was read in two studies. In 10 healthy subjects and seven exercises, side-lying external rotation gave the highest infraspinatus (62% of a maximal voluntary isometric contraction) and teres minor (67%) activity [1]. In 30 healthy subjects and five exercises, the rear deltoid was less active in standing external rotation at the side, with or without an underarm towel, than in standing at 90° of abduction, prone or side-lying; the infraspinatus did not differ significantly between the five exercises [2]. The towel roll raised chest muscle (pectoralis major) activity; the authors suggest it reduces compensating by lifting the arm, but did not measure that for the infraspinatus [2]. What Reinold and colleagues found for a towel roll was not read: only the abstract of [1] was seen.",
+  "The load lever readout is the distance from the shoulder joint, which lies on the turning axis, to the line of the cable, worked out from the drawing. It rests on where the pulley stands. With the pulley across the body on the opposite side, anywhere from level with the front of the elbow to behind it, the lever is 26 to 30 cm at the start, with the forearm pointing forwards, and 12 to 23 cm with the arm turned out to 60°, over the pulley places tried. So the cable is hardest to hold at the start of the turn, whatever the pulley place within that range, and the muscles' own work through the movement is not known from this."
+ ],
+ "structures": [
+  {
+   "id": "infraspinatus",
+   "name": "Infraspinatus, teres minor",
+   "latin": "M. infraspinatus; M. teres minor",
+   "colour": "#c0504d",
+   "act": "turn"
+  },
+  {
+   "id": "deltoid_post",
+   "name": "Rear deltoid",
+   "latin": "M. deltoideus, pars spinalis",
+   "colour": "#3a9a9a",
+   "act": "turn"
+  }
+ ],
+ "variantLabel": "Set-up",
+ "variants": [
+  {
+   "id": "cable",
+   "label": "Cable across",
+   "pose": {
+    "drop": 90,
+    "load": "cable",
+    "anchor": [
+     -300,
+     170
+    ],
+    "frame": [
+     0,
+     110,
+     400,
+     330
+    ]
+   },
+   "gain": {
+    "infraspinatus": 1.0,
+    "deltoid_post": 0.5
+   },
+   "note": "Standing or seated, elbow at the side, cable or band pulling the hand across the body. The rear deltoid was less active here than in exercises with the arm raised [2]; its level against the infraspinatus is an estimate."
+  }
+ ],
+ "tracks": {
+  "armH": [
+   [
+    0,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "elbow": [
+   [
+    0,
+    90
+   ],
+   [
+    100,
+    90
+   ]
+  ],
+  "rot": [
+   [
+    0,
+    -10
+   ],
+   [
+    45,
+    60
+   ],
+   [
+    50,
+    60
+   ],
+   [
+    95,
+    -10
+   ],
+   [
+    100,
+    -10
+   ]
+  ],
+  "blade": [
+   [
+    0,
+    0.4
+   ],
+   [
+    100,
+    0.4
+   ]
+  ]
+ },
+ "activity": {
+  "turn": [
+   [
+    0,
+    0.3
+   ],
+   [
+    15,
+    0.5
+   ],
+   [
+    40,
+    0.85
+   ],
+   [
+    50,
+    0.8
+   ],
+   [
+    55,
+    0.6
+   ],
+   [
+    90,
+    0.4
+   ],
+   [
+    100,
+    0.3
+   ]
+  ]
+ },
+ "readouts": [
+  "rot",
+  "elbow",
+  "lever"
+ ],
+ "readoutLabels": {
+  "rot": "Forearm",
+  "lever": "Load lever"
+ },
+ "labels": [],
+ "stageNote": "Seen from above, the upper arm hangs end on at the side and the forearm swings round it. The cable is drawn to a pulley across the body.",
+ "phases": [
+  {
+   "from": 0,
+   "to": 45,
+   "name": "Turning out",
+   "short": "Turn",
+   "joints": "The arm bone turns about its own axis; the forearm swings from pointing slightly across the body to about 60° outwards. The elbow stays at a right angle.",
+   "active": "Infraspinatus and teres minor shorten under load (concentric) and rise through the turn; the rear deltoid helps, at a lower level.",
+   "cite": "[1] side-lying external rotation gave the highest infraspinatus and teres minor activity of seven exercises (62% and 67% of maximum); [2] rear deltoid lower in standing rotation at the side than with the arm raised; attachments from memory. The rise through the turn and the 60° are estimates, not measured."
+  },
+  {
+   "from": 45,
+   "to": 50,
+   "name": "Turned out",
+   "short": "",
+   "joints": "Forearm turned out as far as drawn; elbow at a right angle.",
+   "active": "Infraspinatus and teres minor at their shortest and still loaded; the cable's lever is at its smallest.",
+   "cite": "Attachments from memory; the lever is from the drawing (depends on where the pulley stands); activity here is an estimate."
+  },
+  {
+   "from": 50,
+   "to": 95,
+   "name": "Turning back",
+   "short": "Return",
+   "joints": "The forearm swings back across the body under control.",
+   "active": "The same muscles lengthen under load (eccentric); not measured in the studies read.",
+   "cite": "From memory, reasoned from the movement."
+  },
+  {
+   "from": 95,
+   "to": 100,
+   "name": "Start",
+   "short": "",
+   "joints": "Forearm pointing forwards or slightly across the body.",
+   "active": "Lowest activity while the cable is held.",
+   "cite": "From memory; not measured."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Reinold MM, Wilk KE, Fleisig GS, Zheng N, Barrentine SW, Chmielewski T, Cody RC, Jameson GG, Andrews JR. Electromyographic analysis of the rotator cuff and deltoid musculature during common shoulder external rotation exercises. Journal of Orthopaedic and Sports Physical Therapy 2004;34(7):385-394. 10 healthy subjects, seven external rotation exercises, activity as a percentage of maximal voluntary isometric contraction (MVIC). Abstract read through a page-fetch tool (a Europe PMC record); the full text was not read, so which exercises were compared and what it says about a towel roll are not known from this session.",
+   "url": "https://doi.org/10.2519/jospt.2004.34.7.385",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Electromyographic analysis of the shoulder girdle musculature during external rotation exercises (title as listed on PubMed 26740950; authors, journal and year were not captured). 30 healthy subjects; five external rotation exercises (standing at 0° and at 90° of abduction, standing with an underarm towel roll, prone at 90° of abduction, side-lying with a towel); 16 muscles or parts, with fine wire in infraspinatus and rhomboid major. Abstract read through a page-fetch tool, and a full-text copy read through a page-fetch tool as a summary that left out the table of figures, so no exact percentages for this study were seen. Teres minor was not recorded.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26740950/",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Attachments and actions: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System), from memory.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "Seen from above, the upper arm hangs end on, so the turning of the arm bone shows only as the forearm sweeping round it. The shoulder blade is held still in the drawing.",
+  "The range drawn runs from about 10° turned in to 60° turned out. These figures are chosen for the drawing. The range of outward turn available at the side was not looked up in a source here; from memory it is larger, near 90°.",
+  "The exact percentages of the 30-subject study [2] were not seen (the table was left out of the page read), so the level of the rear deltoid against the infraspinatus is an estimate, not a figure. Teres minor was not recorded in [2]; in [1] it was.",
+  "The study [1] measured the muscles in seven exercises, but only its abstract was read, so which of them was a standing cable or band rotation, and what it found for a towel roll, is not known here.",
+  "The cable is drawn as a straight line to a pulley across the body. The lever is the in-page distance from the shoulder joint (on the turning axis) to the cable line, taken for the pulley places from level with the front of the elbow to behind it. A pulley on the same side as the hand would pull the other way and is not drawn.",
+  "The supraspinatus and subscapularis, which also work at this joint, and the muscles that hold the shoulder blade still are not drawn.",
+  "Activity bars are relative (low, moderate, high). They are not measurements of you."
+ ],
+ "swole": {
+  "M03": "cable"
+ },
+ "checked": false
+}

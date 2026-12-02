@@ -794,8 +794,8 @@
    "thumbAt": 20
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "face-pull",
+   "state": "live",
    "title": "Face Pull",
    "categories": [
     "Shoulders",
@@ -805,19 +805,25 @@
     "Face pull"
    ],
    "muscles": [
-    "Posterior deltoid",
-    "Rotator cuff",
-    "Trapezius"
+    "Rear deltoid",
+    "Mid trapezius, rhomboids",
+    "Infraspinatus, teres minor"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
+   "latin": [
+    "M. deltoideus, pars spinalis",
+    "M. trapezius, pars transversa; Mm. rhomboidei",
+    "M. infraspinatus; M. teres minor"
+   ],
+   "rig": "shoulder-above",
+   "file": "content/face-pull.json",
+   "swole": [
+    "S03"
+   ],
+   "thumbAt": 45
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "external-rotation",
+   "state": "live",
    "title": "Shoulder External Rotation",
    "categories": [
     "Shoulders"
@@ -826,18 +832,23 @@
     "Cable external rotation"
    ],
    "muscles": [
-    "Infraspinatus",
-    "Teres minor"
+    "Infraspinatus, teres minor",
+    "Rear deltoid"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
+   "latin": [
+    "M. infraspinatus; M. teres minor",
+    "M. deltoideus, pars spinalis"
+   ],
+   "rig": "shoulder-above",
+   "file": "content/external-rotation.json",
+   "swole": [
+    "M03"
+   ],
+   "thumbAt": 45
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "pull-apart",
+   "state": "live",
    "title": "Cable Pull-Apart",
    "categories": [
     "Shoulders",
@@ -847,15 +858,21 @@
     "Cable pull-apart"
    ],
    "muscles": [
-    "Posterior deltoid",
-    "Rhomboids",
-    "Trapezius"
+    "Rear deltoid",
+    "Mid trapezius, rhomboids",
+    "Infraspinatus, teres minor"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
+   "latin": [
+    "M. deltoideus, pars spinalis",
+    "M. trapezius, pars transversa; Mm. rhomboidei",
+    "M. infraspinatus; M. teres minor"
+   ],
+   "rig": "shoulder-above",
+   "file": "content/pull-apart.json",
+   "swole": [
+    "M02"
+   ],
+   "thumbAt": 45
   },
   {
    "id": "y-t-w",
