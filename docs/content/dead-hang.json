@@ -214,7 +214,7 @@
   {
    "from": 0,
    "to": 40,
-   "name": "Into the Hang",
+   "name": "Into the hang",
    "short": "Hang",
    "joints": "Arm from the side 166° to 174°; shoulder blade turned about 48° to 52° and lifted about 1.5 cm; elbow straight.",
    "active": "The grip takes the body's weight as the feet come off. The shoulder is pulled further open and the shoulder girdle rises.",
@@ -232,7 +232,7 @@
   {
    "from": 60,
    "to": 100,
-   "name": "Back onto the Feet",
+   "name": "Back onto the feet",
    "short": "Off",
    "joints": "Back to 166°; the shoulder girdle drops.",
    "active": "The grip lets go as the feet take the weight.",

@@ -81,9 +81,9 @@
     ],
     "frame": [
      0,
-     25,
+     -14,
      400,
-     390
+     429
     ],
     "hip": true,
     "load": "dumbbell",
@@ -248,7 +248,7 @@
   {
    "from": 0,
    "to": 40,
-   "name": "Taking the Weight",
+   "name": "Taking the weight",
    "short": "Take",
    "joints": "Arm hanging 5° out from the side, elbow straight; trunk upright.",
    "active": "Grip closes on the handle and the shoulder and trunk muscles take up the load as the weight is taken up; the bars rise with it. The lift from the floor itself (bending down and standing up) is not drawn.",
@@ -266,7 +266,7 @@
   {
    "from": 60,
    "to": 100,
-   "name": "Setting Down",
+   "name": "Setting down",
    "short": "Set",
    "joints": "Unchanged.",
    "active": "The load is let down and the bars fall back.",
