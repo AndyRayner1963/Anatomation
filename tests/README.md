@@ -8,3 +8,4 @@ Run everything with `tests/run.sh` from any directory (`tests/run.sh drag,jumps`
 - `screen`: controls end within 700 px (variants within 844 px) on a phone, with no sideways scroll.
 - `swole`: each Swole ID opens its family with the mapped variant pressed. `browse`: one card per index entry, and a Latin name search narrows to the right cards.
 - Families come from `docs/content/index.json`, so new live families are tested automatically.
+- `tools/shot.py FAMILY [--t 0,25,50,75] [--variants all] [--page]` is not a test: it writes contact sheets of the stage to `/tmp/shots` for review by eye.
