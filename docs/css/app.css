@@ -103,7 +103,7 @@ td:first-child{font-weight:600;white-space:nowrap}
 .sect{font-family:var(--display);font-weight:600;font-size:15px;margin:22px 0 8px;display:flex;align-items:baseline;gap:8px}
 .sect span{font-family:var(--body);font-weight:400;font-size:12.5px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.card{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;grid-template-columns:76px 1fr;gap:10px;text-decoration:none;min-height:96px;background:#fff}
+.card{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;text-decoration:none;min-height:96px;background:#fff}
 .card.live{border-color:#c9c6bf}
 .card.plan{color:var(--muted);background:var(--wash)}
 .thumb{width:76px;height:76px;border-radius:8px;border:1px solid var(--line);background:#fff;overflow:hidden;display:grid;place-items:center;font-size:11px;color:var(--muted)}
@@ -113,7 +113,7 @@ td:first-child{font-weight:600;white-space:nowrap}
 .card .ex{font-size:12.5px;color:var(--muted);line-height:1.3;margin-top:2px}
 .dots{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
 .dots span{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:0 6px;background:#fff;line-height:1.5}
-.badge{font-size:10.5px;border-radius:4px;padding:0 5px;border:1px solid var(--line);margin-left:6px;vertical-align:1px;font-weight:400;color:var(--muted)}
+.badge{font-size:10.5px;border-radius:4px;padding:0 5px;border:1px solid var(--line);margin-left:3px;white-space:nowrap;vertical-align:1px;font-weight:400;color:var(--muted)}
 .badge.live{background:var(--ink);color:#fff;border-color:var(--ink)}
 .none{color:var(--muted);font-size:14px;padding:18px 0}
 svg text{font-family:var(--body)}
@@ -123,3 +123,5 @@ svg text{font-family:var(--body)}
 .unchecked button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 8px;margin-left:4px;cursor:pointer}
 .badge.unchecked-badge{color:#8a5a1c;border-color:#e3c7a6;background:#fcf6ee}
 .verline{font-size:11.5px;color:#9a9a9a;text-align:center;margin:28px 0 8px}
+/* phone: the phase table fits the screen without sideways scrolling */
+@media(max-width:939px){table{min-width:0;font-size:12.5px}th,td{padding:7px 7px}td:first-child{white-space:normal}}
