@@ -479,7 +479,7 @@
   {
    "from": 45,
    "to": 50,
-   "name": "Bar at the Chest",
+   "name": "Bar at the chest",
    "short": "",
    "joints": "Upper arm at its furthest back; forearm about upright; elbow most bent.",
    "active": "Chest muscle and front deltoid at their longest. Effort rises as the movement turns round.",
@@ -497,7 +497,7 @@
   {
    "from": 95,
    "to": 100,
-   "name": "Arms' Length",
+   "name": "Arms' length",
    "short": "",
    "joints": "Elbow nearly straight; upper arm pointing forwards.",
    "active": "Activity falls as the elbow locks and the weight rests on straight arms.",

@@ -888,8 +888,8 @@
    "thumbAt": 43
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "row",
+   "state": "live",
    "title": "Row",
    "categories": [
     "Back"
@@ -897,20 +897,30 @@
    "exercises": [
     "Chest-supported row",
     "High row",
-    "Cable row",
-    "Single-arm row"
+    "Seated cable row",
+    "Single-arm dumbbell row"
    ],
    "muscles": [
     "Latissimus dorsi",
-    "Rhomboids",
-    "Trapezius",
+    "Mid trapezius, rhomboids",
+    "Rear deltoid",
     "Biceps"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
+   "latin": [
+    "M. latissimus dorsi",
+    "M. trapezius, pars transversa; Mm. rhomboidei",
+    "M. deltoideus, pars spinalis",
+    "M. biceps brachii"
+   ],
+   "rig": "shoulder-above",
+   "file": "content/row.json",
+   "swole": [
+    "R01",
+    "R02",
+    "R03",
+    "R06"
+   ],
+   "thumbAt": 45
   },
   {
    "id": "pulldown",
@@ -1031,8 +1041,8 @@
    "thumbAt": 20
   },
   {
-   "id": null,
-   "state": "planned",
+   "id": "pallof-press",
+   "state": "live",
    "title": "Pallof Press",
    "categories": [
     "Core"
@@ -1042,13 +1052,20 @@
    ],
    "muscles": [
     "Obliques",
-    "Transversus abdominis"
+    "Chest, lower and middle part",
+    "Front deltoid"
    ],
-   "latin": [],
-   "rig": null,
-   "file": null,
-   "swole": [],
-   "thumbAt": 0
+   "latin": [
+    "M. obliquus externus abdominis; M. obliquus internus abdominis",
+    "M. pectoralis major, pars sternocostalis",
+    "M. deltoideus, pars clavicularis"
+   ],
+   "rig": "shoulder-above",
+   "file": "content/pallof-press.json",
+   "swole": [
+    "A03"
+   ],
+   "thumbAt": 44
   },
   {
    "id": null,

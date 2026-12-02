@@ -1,0 +1,454 @@
+{
+ "id": "pallof-press",
+ "title": "Pallof Press",
+ "subtitle": "The obliques holding the trunk against a cable's twist, seen from above",
+ "brief": "A cable from the side tries to twist the trunk; the obliques of the abdominal wall hold it still. The twist grows as the hands press away from the chest. Seen from above.",
+ "categories": [
+  "Core"
+ ],
+ "exercises": [
+  "Pallof press"
+ ],
+ "rig": "shoulder-above",
+ "view": "Trunk and both arms from above; cable from the right.",
+ "loopSeconds": 6,
+ "thumbAt": 44,
+ "summary": [
+  "You stand side on to a cable at chest height, both hands on the handle at the breastbone (sternum), press straight out in front, hold, and bring the hands back. The cable pulls the hands sideways the whole time. Nothing turns: the trunk muscles hold against the cable's twist.",
+  "The twist readout under the key is the distance from the spine to the line of the cable, worked out from the drawing. The axis taken is the middle of the backbone drawn at the back of the rib cage, because the spine's twisting joints lie there. With the hands at the chest the distance is about 16 cm; with the arms straight out it is about 59 cm, so the same cable twists the trunk more than three times as hard. That figure depends on where the pulley stands and how long the arms are: with the pulley 0.6 to 2 m away, 20 cm in front of or behind the hands, and the reach 10% shorter, it still rose with the reach in every case tried (to between 41 and 64 cm) and always turned the trunk towards the cable. This is mechanics, not measurement.",
+  "The obliques (green) are the side walls of the abdomen, below the rib cage: the external oblique on the outside and the internal oblique beneath it. They lie below the level drawn and are shown as one band, as if seen through the ribs. A cable from the right turns the trunk to the right; to stop that, the trunk must turn itself to the left, which is the work of the external oblique of the right side, nearer the cable, together with the internal oblique of the left side [5]. The ring at the front marks where the band crosses the midline: the obliques reach round the trunk at a distance from the spine, and that distance is their leverage on its twisting joints.",
+  "What was measured, in a cable exercise that pulls sideways: in 8 men side-stepping while holding a cable, with the right leg nearest the cable machine, the left internal oblique worked hardest of the trunk muscles, and the right external oblique more than the left. Holding the cable with arms straight out rather than close to the body raised the twisting load from about 30 to 54 Nm and raised left internal oblique activity [1]. A one-arm cable row also challenged the trunk's resistance to twisting mainly through the obliques [2].",
+  "No study read here measured muscle activity through a Pallof press itself. One study of five ways of standing or kneeling for it measured only how much the pelvis shook [3]; a pilot study recorded the obliques but reported no figures in its abstract [4]. The activity curve drawn therefore follows the twist readout.",
+  "The arms hold the hands on the midline against the sideways pull. For the right arm, nearer the cable, that means pulling the hand in across the chest: the chest muscle (pectoralis major) and front deltoid, which pass in front of the shoulder joint, do this. The left arm, drawn pale, holds the other way with the back of the shoulder. These arm bars are reasoned from the direction of the pull and are not measured. The hip and leg muscles also resist the twist, off the picture: the right gluteus medius, on the outside of the hip, rose when the arms were held out [1]."
+ ],
+ "structures": [
+  {
+   "id": "obliques",
+   "name": "Obliques",
+   "latin": "M. obliquus externus abdominis; M. obliquus internus abdominis",
+   "colour": "#4e9a5a",
+   "act": "obl"
+  },
+  {
+   "id": "pec_sternal",
+   "name": "Chest, lower and middle part",
+   "latin": "M. pectoralis major, pars sternocostalis",
+   "colour": "#c0504d",
+   "act": "arm"
+  },
+  {
+   "id": "deltoid_ant",
+   "name": "Front deltoid",
+   "latin": "M. deltoideus, pars clavicularis",
+   "colour": "#4f63c6",
+   "act": "arm"
+  }
+ ],
+ "drawOrder": [
+  "pec_sternal",
+  "deltoid_ant"
+ ],
+ "variantLabel": "Set-up",
+ "variants": [
+  {
+   "id": "standing",
+   "label": "Standing",
+   "pose": {
+    "ik": {
+     "x": 74
+    },
+    "both": true,
+    "load": "cable",
+    "anchor": [
+     454,
+     282
+    ],
+    "frame": [
+     -16,
+     40,
+     400,
+     380
+    ]
+   },
+   "gain": {
+    "obliques": 1,
+    "pec_sternal": 1,
+    "deltoid_ant": 1
+   },
+   "note": "Standing side on, the pulley about 1 m to the right at the height of the hands. Hands drawn about 8 cm below shoulder height."
+  }
+ ],
+ "tracks": {
+  "reach": [
+   [
+    0,
+    46
+   ],
+   [
+    8.8,
+    70
+   ],
+   [
+    17.6,
+    110
+   ],
+   [
+    26.4,
+    160
+   ],
+   [
+    35.2,
+    205
+   ],
+   [
+    44,
+    232
+   ],
+   [
+    50,
+    232
+   ],
+   [
+    59.2,
+    205
+   ],
+   [
+    68.4,
+    160
+   ],
+   [
+    77.6,
+    110
+   ],
+   [
+    86.8,
+    70
+   ],
+   [
+    96,
+    46
+   ],
+   [
+    100,
+    46
+   ]
+  ],
+  "drop": [
+   [
+    0,
+    85.8
+   ],
+   [
+    8.8,
+    80.0
+   ],
+   [
+    17.6,
+    68.8
+   ],
+   [
+    26.4,
+    53.4
+   ],
+   [
+    35.2,
+    35.8
+   ],
+   [
+    44,
+    17.6
+   ],
+   [
+    50,
+    17.6
+   ],
+   [
+    59.2,
+    35.8
+   ],
+   [
+    68.4,
+    53.4
+   ],
+   [
+    77.6,
+    68.8
+   ],
+   [
+    86.8,
+    80.0
+   ],
+   [
+    96,
+    85.8
+   ],
+   [
+    100,
+    85.8
+   ]
+  ],
+  "fdrop": [
+   [
+    0,
+    -53.5
+   ],
+   [
+    8.8,
+    -52.2
+   ],
+   [
+    17.6,
+    -47.3
+   ],
+   [
+    26.4,
+    -36.6
+   ],
+   [
+    35.2,
+    -21.3
+   ],
+   [
+    44,
+    -3.5
+   ],
+   [
+    50,
+    -3.5
+   ],
+   [
+    59.2,
+    -21.3
+   ],
+   [
+    68.4,
+    -36.6
+   ],
+   [
+    77.6,
+    -47.3
+   ],
+   [
+    86.8,
+    -52.2
+   ],
+   [
+    96,
+    -53.5
+   ],
+   [
+    100,
+    -53.5
+   ]
+  ],
+  "blade": [
+   [
+    0,
+    0.4
+   ],
+   [
+    44,
+    0.6
+   ],
+   [
+    50,
+    0.6
+   ],
+   [
+    96,
+    0.4
+   ],
+   [
+    100,
+    0.4
+   ]
+  ]
+ },
+ "activity": {
+  "obl": [
+   [
+    0,
+    0.35
+   ],
+   [
+    8.8,
+    0.42
+   ],
+   [
+    17.6,
+    0.53
+   ],
+   [
+    26.4,
+    0.65
+   ],
+   [
+    35.2,
+    0.75
+   ],
+   [
+    44,
+    0.8
+   ],
+   [
+    50,
+    0.8
+   ],
+   [
+    59.2,
+    0.75
+   ],
+   [
+    68.4,
+    0.65
+   ],
+   [
+    77.6,
+    0.53
+   ],
+   [
+    86.8,
+    0.42
+   ],
+   [
+    96,
+    0.35
+   ],
+   [
+    100,
+    0.35
+   ]
+  ],
+  "arm": [
+   [
+    0,
+    0.15
+   ],
+   [
+    17.6,
+    0.27
+   ],
+   [
+    35.2,
+    0.4
+   ],
+   [
+    44,
+    0.45
+   ],
+   [
+    50,
+    0.45
+   ],
+   [
+    68.4,
+    0.35
+   ],
+   [
+    86.8,
+    0.2
+   ],
+   [
+    96,
+    0.15
+   ],
+   [
+    100,
+    0.15
+   ]
+  ]
+ },
+ "readouts": [
+  "twist",
+  "elbow"
+ ],
+ "readoutLabels": {
+  "twist": "Cable twist"
+ },
+ "labels": [],
+ "stageNote": "The green band is the obliques, below the rib cage, seen through it. Both hands meet on the midline; the left arm is pale. The trunk does not turn.",
+ "phases": [
+  {
+   "from": 0,
+   "to": 44,
+   "name": "Pressing out",
+   "short": "Press",
+   "joints": "Hands travel straight forwards from the breastbone to arm's length; elbows straighten and come up from beside the ribs. Trunk still.",
+   "active": "Obliques rise as the twist grows, from about 16 to about 59 cm of leverage. Chest muscle and front deltoid of the right arm hold the hands in against the cable.",
+   "cite": "Twist from the drawing (pulley about 1 m to the right); [1] arms out raised the twisting load and oblique activity in a sideways cable exercise; [5] actions. The curve follows the twist and is not measured in a Pallof press."
+  },
+  {
+   "from": 44,
+   "to": 50,
+   "name": "Hold at arm's length",
+   "short": "Hold",
+   "joints": "Arms straight out in front; hands on the midline.",
+   "active": "Obliques at their highest: right external with left internal oblique. Hip muscles also resist, off the picture.",
+   "cite": "[1] which side's obliques were higher, measured with the cable on the right; [5] which oblique turns which way, from memory."
+  },
+  {
+   "from": 50,
+   "to": 96,
+   "name": "Returning",
+   "short": "Return",
+   "joints": "Hands come back to the breastbone; elbows bend and drop beside the ribs.",
+   "active": "Obliques ease as the twist shrinks.",
+   "cite": "Twist from the drawing; activity reasoned from it, not measured."
+  },
+  {
+   "from": 96,
+   "to": 100,
+   "name": "Hands at the chest",
+   "short": "",
+   "joints": "Hands at the breastbone, elbows down beside the ribs.",
+   "active": "Smallest twist; obliques still hold, at lower activity.",
+   "cite": "[1] activity with the cable held close was lower than with arms out but not zero."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "McGill SM, Karpowicz A, Fenwick CMJ, Brown SHM. Exercises for the torso performed in a standing posture: spine and hip motion and motor patterns and spine load. Journal of Strength and Conditioning Research 2009;23(2):455-464. 8 men; cable walkouts with the cable held close to the body or with arms outstretched, with and without bracing; trunk and hip muscles both sides. Full text (PDF) read through a page-fetch tool. The paper says the right leg was nearest the cable machine.",
+   "url": "https://www.backfitpro.com/medical-scientific-articles/2009/[82]McGill,S.(2009)Exercises-for-the-torso-performed-in-standing-posture[J.Strength-and-Cond.].pdf",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Fenwick CMJ, Brown SHM, McGill SM. Comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load, and stiffness. Journal of Strength and Conditioning Research 2009;23(2):350-358. 7 men; the one-arm cable row had the highest oblique activity of three rows. Full text (PDF) read through a page-fetch tool.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19197209/",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Juan-Recio C, Prat-Luri A, Rondón-Espinosa H, Barbado D, Vera-Garcia FJ. Title not noted. Medicina 2025;61(2):312. Five isometric Pallof press variations (kneeling, standing feet together or in line, on the floor or a soft dome); lumbopelvic acceleration only, no muscle recordings. Full-text page read through a page-fetch tool.",
+   "url": "https://doi.org/10.3390/medicina61020312",
+   "checked": true
+  },
+  {
+   "n": 4,
+   "text": "Stephens J, Bacon E, Evans C, Locke S, McCulloch R. Anti-rotational and rotational abdominal exercises and the concurrent muscle activation: a methodology study. International Journal of Exercise Science: Conference Proceedings 2021;8(9):12. Pilot study of four subjects, a banded Pallof press; no figures given. Abstract read through a page-fetch tool.",
+   "url": "https://digitalcommons.wku.edu/ijesab/vol8/iss9/12",
+   "checked": true
+  },
+  {
+   "n": 5,
+   "text": "Attachments and actions of the obliques, chest muscle and deltoid: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System), from memory.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "No study read here measured muscle activity through a Pallof press. The oblique curve follows the twist worked out from the drawing; its overall level and the side pattern come from a different sideways cable exercise [1].",
+  "The twist readout depends on where the pulley stands (drawn about 1 m to the right, level with the hands at the start) and on arm length. Across the range tried it always rose with the reach.",
+  "The obliques lie below the rib cage drawn; they are shown as one band seen through it. The external oblique of the side nearer the cable and the internal oblique of the far side are not drawn separately.",
+  "The deep abdominal muscle (transversus abdominis), the straight abdominal muscle (rectus abdominis), the back muscles and the hip and leg muscles also work; they are not drawn.",
+  "The chest muscle and front deltoid bars are reasoned from the direction of the pull, not measured. The triceps straightens the elbows in the press and is not drawn.",
+  "Seen from above, the elbows dropping beside the ribs at the start cannot be shown; they only shorten the arms as drawn. The arm angles are worked out for hands about 8 cm below the shoulders, not measured.",
+  "Both hands are drawn as one point on the midline. The left arm is a pale mirror of the right.",
+  "Activity bars are relative (low, moderate, high). They are not measurements of you."
+ ],
+ "swole": {
+  "A03": "standing"
+ },
+ "checked": false
+}

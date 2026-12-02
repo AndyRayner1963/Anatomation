@@ -245,7 +245,7 @@
   {
    "from": 0,
    "to": 45,
-   "name": "Sweeping In",
+   "name": "Sweeping in",
    "short": "Sweep in",
    "joints": "Upper arm from about 12° behind the line of the shoulders to about 85° forward, in front of the chest; elbow held at about 20°.",
    "active": "Chest muscle and front deltoid shorten under load (concentric). The cable's leverage at the shoulder rises to its greatest part-way through the sweep and stays large to the end.",
@@ -254,7 +254,7 @@
   {
    "from": 45,
    "to": 50,
-   "name": "Hands Together",
+   "name": "Hands together",
    "short": "",
    "joints": "Upper arm pointing forwards; hand in front of the breastbone.",
    "active": "Chest muscle at its shortest and still loaded: the cable still pulls outwards across the line of the arm.",
@@ -263,7 +263,7 @@
   {
    "from": 50,
    "to": 95,
-   "name": "Opening Out",
+   "name": "Opening out",
    "short": "Open",
    "joints": "Upper arm back out to the side and a little behind; elbow unchanged.",
    "active": "The same muscles lengthen under load (eccentric), at lower activity than when sweeping in.",
@@ -272,7 +272,7 @@
   {
    "from": 95,
    "to": 100,
-   "name": "Arms Open",
+   "name": "Arms open",
    "short": "",
    "joints": "Upper arm about 12° behind the line of the shoulders.",
    "active": "Chest muscle and front deltoid at their longest. Going further back stretches the front of the shoulder joint.",

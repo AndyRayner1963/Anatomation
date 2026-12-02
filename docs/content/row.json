@@ -1,0 +1,393 @@
+{
+ "id": "row",
+ "title": "Row",
+ "subtitle": "Latissimus, upper back and rear deltoid seen from above",
+ "brief": "The latissimus dorsi and rear deltoid draw the arm back, the middle trapezius pulls the shoulder blade to the spine, and the biceps bends the elbow. Seen from above.",
+ "categories": [
+  "Back"
+ ],
+ "exercises": [
+  "Chest-supported row",
+  "High row",
+  "Seated cable row",
+  "Single-arm dumbbell row"
+ ],
+ "rig": "shoulder-above",
+ "view": "Right shoulder from above.",
+ "loopSeconds": 5,
+ "thumbAt": 45,
+ "summary": [
+  "Three joints work. At the shoulder joint the upper arm bone (humerus) is drawn back past the trunk. At the elbow the arm bends. And the shoulder blade (scapula) slides back round the chest wall towards the spine (retraction), then forward again as the arms reach out (protraction) [5].",
+  "The view is from above the head, in the body's own frame. In every row here the load pulls the hand forwards in that frame: the cable from the stack in front, the machine handle, and in a single-arm dumbbell row with the chest facing the floor, the weight itself, because the floor is then in front of the chest [5].",
+  "The latissimus dorsi (blue) is the broad muscle of the back. It starts on the lower half of the spine and the crest of the hip, below the level drawn, so its start is shown leaving the bottom of the drawing. It wraps round the back and side of the rib cage, over the lower corner of the shoulder blade, under the armpit behind the arm, and ends on the front of the humerus just below its head, so it winds round the inner side of the bone. It passes behind the shoulder joint and draws the arm back and in. Teres major runs with it from the lower corner of the shoulder blade to the same place; it is not drawn separately [5].",
+  "The rear part of the deltoid (teal) runs from the spine of the shoulder blade, behind the joint, to halfway down the outside of the humerus, and also draws the arm back. The biceps (violet) crosses the front of the shoulder and the elbow and bends the elbow. The middle trapezius and the rhomboids beneath it (amber) run from the spine to the inner border and spine of the shoulder blade: they cross only the joint between the shoulder blade and the chest wall, and pull the blade back [5].",
+  "Elbow position changes the share. In 14 trained men at an 8-repetition maximum, a narrow triangle handle gave more latissimus activity, and a wide bar more activity in all three parts of the trapezius and in the side deltoid, both pulling and returning; rear deltoid and biceps activity did not differ between the two [1]. The same group found that holding the shoulder blades back for the whole row, rather than letting them move, shifted where in each muscle the activity lay more than how much there was [2]. In 12 trained men holding a seated row, latissimus and middle trapezius activity were similar to each other and biceps activity about half of either [3].",
+  "With the elbows close the upper arm points down past the ribs at the end of the pull, out of the page, so the drawing shows it much shortened, nearly end on. On a high row machine the handles start above and in front, so the pull begins as a pull down; this view cannot show that, and the high row is drawn with the close elbows.",
+  "Muscle activity was higher when pulling than when returning in the rows of one study [4]. No study read here measured where in the pull activity peaks. The load lever readout is the distance from the shoulder joint to the line of pull, worked out from the drawing for a pull that runs level. With a level pull and the elbows close it grows towards the end of the pull; with the pull tilted 20° upwards from the hand (a pulley above the hand) it is largest at the start instead, so which end is hardest depends on where the pulley stands, and is left open."
+ ],
+ "structures": [
+  {
+   "id": "latissimus",
+   "name": "Latissimus dorsi",
+   "latin": "M. latissimus dorsi",
+   "colour": "#4f63c6",
+   "act": "pull"
+  },
+  {
+   "id": "trapezius_mid",
+   "name": "Mid trapezius, rhomboids",
+   "latin": "M. trapezius, pars transversa; Mm. rhomboidei",
+   "colour": "#d0872a",
+   "act": "trap"
+  },
+  {
+   "id": "deltoid_post",
+   "name": "Rear deltoid",
+   "latin": "M. deltoideus, pars spinalis",
+   "colour": "#3a9a9a",
+   "act": "pull"
+  },
+  {
+   "id": "biceps",
+   "name": "Biceps",
+   "latin": "M. biceps brachii",
+   "colour": "#8a5fb0",
+   "act": "pull"
+  }
+ ],
+ "drawOrder": [
+  "latissimus",
+  "trapezius_mid",
+  "biceps",
+  "deltoid_post"
+ ],
+ "variantLabel": "Elbows",
+ "variants": [
+  {
+   "id": "close",
+   "label": "Elbows close",
+   "pose": {
+    "ik": {
+     "x": 150
+    },
+    "load": "cable",
+    "anchor": [
+     150,
+     -700
+    ],
+    "lever3d": true,
+    "tracks": {
+     "drop": "drop_close",
+     "fdrop": "fdrop_close"
+    },
+    "frame": [
+     0,
+     40,
+     400,
+     390
+    ]
+   },
+   "gain": {
+    "latissimus": 1.0,
+    "trapezius_mid": 0.85,
+    "deltoid_post": 0.75,
+    "biceps": 0.6
+   },
+   "note": "Palms facing each other, elbows passing close to the ribs: a seated cable row with a triangle handle, a single-arm dumbbell row, and the chest-supported and high row machines held this way. The latissimus did more with a narrow handle than with a wide bar [1]. A triangle handle brings the hands closer together than drawn."
+  },
+  {
+   "id": "wide",
+   "label": "Elbows wide",
+   "pose": {
+    "ik": {
+     "x": 220
+    },
+    "load": "cable",
+    "anchor": [
+     220,
+     -700
+    ],
+    "lever3d": true
+   },
+   "gain": {
+    "latissimus": 0.8,
+    "trapezius_mid": 1.0,
+    "deltoid_post": 0.75,
+    "biceps": 0.6
+   },
+   "note": "A wide bar, elbows out level with the shoulders, the upper arm drawn straight back. The trapezius did more and the latissimus less than with a narrow handle; the rear deltoid did not differ [1]."
+  }
+ ],
+ "tracks": {
+  "reach": [
+   [
+    0,
+    240
+   ],
+   [
+    45,
+    42
+   ],
+   [
+    50,
+    42
+   ],
+   [
+    95,
+    240
+   ],
+   [
+    100,
+    240
+   ]
+  ],
+  "drop": [
+   [
+    0,
+    8
+   ],
+   [
+    100,
+    8
+   ]
+  ],
+  "drop_close": [
+   [
+    0,
+    15
+   ],
+   [
+    45,
+    58
+   ],
+   [
+    50,
+    58
+   ],
+   [
+    95,
+    15
+   ],
+   [
+    100,
+    15
+   ]
+  ],
+  "fdrop_close": [
+   [
+    0,
+    15
+   ],
+   [
+    25,
+    0
+   ],
+   [
+    70,
+    0
+   ],
+   [
+    100,
+    15
+   ]
+  ],
+  "blade": [
+   [
+    0,
+    0.75
+   ],
+   [
+    20,
+    0.12
+   ],
+   [
+    45,
+    0.02
+   ],
+   [
+    50,
+    0.02
+   ],
+   [
+    75,
+    0.25
+   ],
+   [
+    95,
+    0.75
+   ],
+   [
+    100,
+    0.75
+   ]
+  ]
+ },
+ "activity": {
+  "pull": [
+   [
+    0,
+    0.35
+   ],
+   [
+    10,
+    0.55
+   ],
+   [
+    40,
+    0.9
+   ],
+   [
+    50,
+    0.85
+   ],
+   [
+    55,
+    0.65
+   ],
+   [
+    90,
+    0.5
+   ],
+   [
+    100,
+    0.35
+   ]
+  ],
+  "trap": [
+   [
+    0,
+    0.35
+   ],
+   [
+    8,
+    0.7
+   ],
+   [
+    20,
+    0.85
+   ],
+   [
+    45,
+    0.9
+   ],
+   [
+    50,
+    0.85
+   ],
+   [
+    55,
+    0.65
+   ],
+   [
+    90,
+    0.45
+   ],
+   [
+    100,
+    0.35
+   ]
+  ]
+ },
+ "readouts": [
+  "armH",
+  "elbow",
+  "blade",
+  "lever"
+ ],
+ "readoutLabels": {
+  "armH": "Upper arm",
+  "blade": "Shoulder blade",
+  "lever": "Load lever"
+ },
+ "labels": [],
+ "stageNote": "The hand travels straight forwards and back. The latissimus (blue) starts lower on the back than the level drawn. The elbow dropping past the ribs only shortens the upper arm.",
+ "phases": [
+  {
+   "from": 0,
+   "to": 45,
+   "name": "Pulling",
+   "short": "Pull",
+   "joints": "Shoulder blade drawn back to the spine first, then the upper arm swings back past the trunk and the elbow bends to about 110° to 120°. With the elbows close the upper arm also drops past the ribs.",
+   "active": "All four shorten under load (concentric). Middle trapezius and rhomboids rise first, as the shoulder blade moves; latissimus, rear deltoid and biceps rise through the pull. Latissimus more with the elbows close, trapezius more with them wide [1].",
+   "cite": "[1] grip effect, pulling and returning measured as wholes; [2] shoulder blade moving first in a free row; [5] attachments. Angles are from the drawing. The rise through the pull is drawn smoothly and is not measured."
+  },
+  {
+   "from": 45,
+   "to": 50,
+   "name": "Handle at the trunk",
+   "short": "",
+   "joints": "Shoulder blade fully back; upper arm at its furthest behind; elbow most bent.",
+   "active": "Latissimus, rear deltoid and trapezius at their shortest and still loaded.",
+   "cite": "[5] attachments; lengths from the drawing. Activity here is an estimate."
+  },
+  {
+   "from": 50,
+   "to": 95,
+   "name": "Returning",
+   "short": "Return",
+   "joints": "Arm reaches forward again and the elbow straightens; the shoulder blade is let forward round the chest wall last.",
+   "active": "The same muscles lengthen under load (eccentric), at lower activity than when pulling [4].",
+   "cite": "[4] pulling against returning measured in three rows (not this seated row); [1] both phases measured. The size of the drop drawn is an estimate."
+  },
+  {
+   "from": 95,
+   "to": 100,
+   "name": "Arms forward",
+   "short": "",
+   "joints": "Elbow nearly straight; shoulder blade forward round the chest wall.",
+   "active": "Latissimus and trapezius at their longest; activity at its lowest while the load is held.",
+   "cite": "From memory, reasoned from the straight arm; not measured in the studies read."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Padovan R, Cè E, Longo S, Tornatore G, Trentin C, Esposito F, Coratella G. High-density surface electromyography excitation of prime movers in the narrow vs. wide grip seated row exercise. Journal of Human Kinetics 2026;104:71-86. 14 resistance-trained men, 8-repetition maximum; triangle handle against wide bar; pulling and returning analysed separately, not by part of the range. Full-text page read through a page-fetch tool.",
+   "url": "https://doi.org/10.5114/jhk/209550",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Padovan R, Cè E, Longo S, Tornatore G, Esposito F, Coratella G. High-density surface electromyography excitation of prime movers across scapular positions in the seated row. Journal of Functional Morphology and Kinesiology 2025;11(1):6. 14 resistance-trained men, 8-repetition maximum, triangle handle; shoulder blades held back throughout against free to move. Full-text page read through a page-fetch tool (reference list not seen).",
+   "url": "https://doi.org/10.3390/jfmk11010006",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Lehman GJ, Buchan DD, Lundy A, Myers N, Nalborczyk A. Variations in muscle activation levels during traditional latissimus dorsi weight training exercises: an experimental study. Dynamic Medicine 2004;3:4. 12 trained men; 10-second holds in a seated row with forearms about 15 cm apart, shoulder blades held back or slack, and two pulldowns; latissimus, middle trapezius and rhomboids, biceps. Full-text page read through a page-fetch tool.",
+   "url": "https://doi.org/10.1186/1476-5918-3-4",
+   "checked": true
+  },
+  {
+   "n": 4,
+   "text": "Fenwick CMJ, Brown SHM, McGill SM. Comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load, and stiffness. Journal of Strength and Conditioning Research 2009;23(2):350-358. 7 men; inverted row, bent-over barbell row, one-arm standing cable row; latissimus and trunk muscles, pulling and returning separately. Full text (PDF) read through a page-fetch tool.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19197209/",
+   "checked": true
+  },
+  {
+   "n": 5,
+   "text": "Attachments and actions: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System), from memory.",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "Seen from above, the elbow dropping past the ribs cannot be shown; it only shortens the upper arm as drawn. The drop angles are reasoned from the movement, not measured.",
+  "The latissimus is drawn only from where it passes the back of the rib cage at shoulder level, as a sheet standing a little out from the ribs. Its start on the lower spine and hip crest is below the level drawn. Its tendon to the arm bone is drawn dashed and pale where it runs beneath the arm bone or the deltoid, as if seen through. Teres major runs with it and is not drawn.",
+  "Where the middle trapezius lies over the latissimus near the spine, the trapezius is drawn slightly see-through so that both show.",
+  "The studies measured pulling and returning as wholes. Where in the pull activity peaks was not found; the curves rise smoothly to the end of the pull as an estimate.",
+  "The difference between the variants follows one study of 14 trained men [1]; the sizes of the gains are estimates from its direction of effect. The rear deltoid and biceps bars are the same in both because that study found no difference; their level against the latissimus is an estimate, the biceps guided by [3].",
+  "The load lever is worked out from the drawing for a pull that runs level and parallel to the page, allowing for how far the hand lies below the shoulder. A pulley above or below the hand changes it, enough to reverse which end of the pull has the larger lever with the elbows close.",
+  "A machine handle that swings on an arm pulls along a changing line; it is drawn as a straight pull. The chest pad of the chest-supported machine is not drawn.",
+  "Which variant each machine belongs to depends on how its handles are held. The chest-supported and high row machines are put with the close elbows; with a wide overhand grip they belong with the wide elbows.",
+  "Infraspinatus and teres minor were not drawn: no source read here measured them in rows. The upper and lower parts of the trapezius, measured in [1], are not drawn either.",
+  "Activity bars are relative (low, moderate, high), built from the studies listed. They are not measurements of you."
+ ],
+ "swole": {
+  "R01": "close",
+  "R02": "close",
+  "R03": "close",
+  "R06": "close"
+ },
+ "checked": false
+}

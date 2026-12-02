@@ -43,6 +43,12 @@
               of its "act" in data.structures.  variant.gain still scales it.
      frame    [x, y, w, h]  Read from the FIRST variant only: the view box (default [0, 0, 400, 440]).  Keep w 400 and
               h at most 440.
+     both     true  Optional.  A second, pale left arm (flesh and bones only, no muscles), the right arm mirrored about
+              the midline (x = 74).  With ik {x: 74} both fists meet on the midline, for a two-handed task such as a
+              press with one handle.  Absent or false: nothing is drawn.
+     lever3d  true  Optional, with load "cable".  The lever readout also allows for the fist's height below (or above)
+              the shoulder, LH*sin(drop) + FC*sin(fdrop), taking the line of pull as parallel to the page (a level
+              pull); it becomes the 3D distance from the shoulder joint to that line.  Absent: the in-page distance only.
 
    TRACKS (data.tracks), keyframes [[percent, value], ...]: armH, elbow, drop, fdrop, rot, blade, reach (as above).
      Missing tracks default to: armH 0, elbow 0, drop pose.drop or 0, fdrop 0, rot 0, blade 0.4, reach 200.
@@ -50,8 +56,13 @@
 
    READOUT KEYS the rig fills: armH ("40° forward", "out to the side", "15° back"), elbow ("90° bent", the true
      angle allowing for drop and fdrop), blade ("drawn back", "midway", "forward"), rot ("25° turned out"), lever (with load
-     "cable": the perpendicular distance from the shoulder joint to the cable, in cm, worked out from the drawing).
-     The player knows "elbow" only: give readoutLabels for the others.
+     "cable": the perpendicular distance from the shoulder joint to the cable, in cm, worked out from the drawing;
+     see pose.lever3d), twist (with load "cable": the perpendicular distance in cm from the axis of trunk rotation to
+     the cable line, in the page, with the way the cable turns the trunk: "16 cm, turns trunk right".  The axis is
+     the centre of the vertebral body drawn at the back of the rib cage, [74, 345], because the spine's twisting
+     joints lie in the column of vertebral bodies and discs; the exact axis is from memory, not a source.  The page
+     is level, so the in-page distance is the whole lever about a vertical axis.  Computed only when data.readouts
+     lists "twist").  The player knows "elbow" only: give readoutLabels for the others.
 
    STRUCTURE IDS and colours (one colour table for this rig, the torso from the front and the torso from behind):
      pec_sternal    pectoralis major, sternocostal part: breastbone and rib cartilages, round the front of the rib
@@ -73,9 +84,27 @@
                     the head of the humerus                                                              red (only without pec_sternal)  ring: shoulder
      biceps         biceps, both heads as one: shoulder blade above and in front of the socket, in front of the
                     humerus, to the forearm just past the elbow                                          violet (only without deltoid_mid)  rings: shoulder, elbow
+     latissimus     latissimus dorsi, in two parts.  Its true origin (lower thoracic and lumbar spine, the sacrum, the hip
+                    crest) lies below the level drawn.  (1) A broad sheet lying outside the back and side of the rib
+                    cage outline (inner edge 6 to 17 px out, 10 to 20 px wide), from beside the spine round to the
+                    back wall of the armpit at A = head of the humerus + [-6, 17] (behind the joint centre); it is
+                    drawn over the shoulder blade's lower corner and under the trapezius, which is drawn at 72%
+                    opacity in families that list latissimus so the sheet shows through near the spine.  The sheet
+                    thickens (up to 1.3 times) as the whole muscle shortens.  (2) A narrowing tendon from the sheet
+                    through A, behind the joint, round the inner side of the humerus to its front, 28 px down (floor of
+                    the bicipital groove); it visibly lengthens as the arm goes forward.  The tendon is drawn twice:
+                    beneath the bones, and again over the muscles at 70% opacity with a dashed edge, so where it runs
+                    beneath the humerus or the deltoid it is seen through (as the peroneals in the foot rig from the
+                    inside).  With latissimus listed, the trunk's flesh outline at the back is widened to enclose the
+                    sheet.  Teres major runs with it; mention it in the text, it is not drawn.           blue (only without deltoid_ant)
+                    ring: shoulder, at A; if the rear deltoid's shoulder ring is within 13 px, the latissimus ring
+                    slides back along the line towards the sheet so that two rings are seen
+     obliques       the abdominal side wall (external and internal obliques as one structure), below the level of
+                    the rib cage drawn: a fixed band just inside the rib cage outline round the front and both sides,
+                    as if seen through, drawn beneath the rib cage.  It does not move with the arm.  green (only without triceps)  ring: front midline (where it crosses the midline; it spans the spine's twisting joints at a distance)
      The colour drawn is the one given in data.structures.  Ids the rig does not know are ignored (their activity
      is still reported to the key).  drawOrder (deepest first) is honoured; serratus_ant is always drawn beneath the
-     shoulder blade.
+     shoulder blade, and obliques beneath the rib cage, whatever drawOrder says.
 
    LABEL ANCHORS (data.labels, each {text, text2?, anchor, dx, dy, align?, by?: {variantId: {dx, dy, align}}}):
      sternum, spine, ribs (side of the rib cage), clavicle (middle of the collarbone), scapula (middle of the shoulder
@@ -116,6 +145,7 @@ function shoulderAbove(svg,A,opt){
   var byId={};A.structures.forEach(function(x){byId[x.id]=x;});
   var poses=A.variants.map(function(v){return v.pose||{};}),fr=poses[0].frame||[0,0,400,440];
   var needPad=poses.some(function(p){return (p.props||[]).some(function(n){return n==='bench'||n==='pad';});});
+  var needBoth=poses.some(function(p){return !!p.both;});
   var needCable=poses.some(function(p){return p.load==='cable';}),needBar=poses.some(function(p){return p.load==='bar';}),needHandle=poses.some(function(p){return p.load==='handle';});
 
   /* ---------- the chain ---------- */
@@ -164,6 +194,22 @@ function shoulderAbove(svg,A,opt){
   var RIBS=function(off){return [[MX,CY],RA+off,RB+off];};
   /* the deltoids' circle shrinks as the upper arm leaves the page: seen from above, a hanging arm's deltoid covers the head */
   function HEAD(o,r){return [o.H,r,r];}
+  /* latissimus dorsi: a sheet from an origin line outside the back and side of the rib cage (LAT_OFF px out) to the back
+     wall of the armpit (LA, behind and below the joint centre), then a narrowing tendon behind the joint and across the
+     inner side of the humerus to the front of the bone below its head */
+  var LAT_I=[6,12,17,16,11],LAT_W=[18,20,19,15,10],LAT_TH=[177,160,143,127,114],LAT_IN=11;
+  function latA(o){return [o.H[0]-6,o.H[1]+17];}
+  function latTendon(g){var o=g.o,A=latA(o);return wrap([rib(118,LAT_IN+6),A,g.Hm(14,-8),g.Hm(28,3)],[HEAD(o,13*Math.min(1,2*o.c))]);}
+  /* the sheet: inner edge LAT_IN px outside the rib cage outline, outer edge LAT_W further out (scaled by k, the
+     belly's thickening as the whole muscle shortens), from beside the spine round to the armpit, closing on A */
+  function latSheet(o,k){var inn=[],outr=[],i,j,n=4;
+    for(i=0;i<LAT_TH.length-1;i++)for(j=0;j<n;j++){var u=j/n,th=LAT_TH[i]+(LAT_TH[i+1]-LAT_TH[i])*u,w=(LAT_W[i]+(LAT_W[i+1]-LAT_W[i])*u)*k;
+      var ii=LAT_I[i]+(LAT_I[i+1]-LAT_I[i])*u;inn.push(rib(th,ii));outr.push(rib(th,ii+w));}
+    var th1=LAT_TH[LAT_TH.length-1],i1=LAT_I[LAT_I.length-1],A=latA(o);inn.push(rib(th1,i1));outr.push(rib(th1,i1+LAT_W[LAT_W.length-1]*k));
+    var tip=[mixP(inn[inn.length-1],A,0.6),A,mixP(outr[outr.length-1],A,0.6)];
+    var d='M'+inn.concat(tip).concat(outr.slice().reverse()).map(f1).join('L')+'Z',fd='';
+    [0.25,0.5,0.75].forEach(function(q){var L=inn.map(function(p,m){return mixP(p,outr[m],q);});L.push(mixP(mixP(inn[inn.length-1],outr[outr.length-1],q),A,0.8));fd+='M'+L.map(f1).join('L');});
+    return {d:d,fd:fd};}
 
   /* ---------- muscles: centre lines from origin to insertion ---------- */
   var DEF={
@@ -186,11 +232,17 @@ function shoulderAbove(svg,A,opt){
     deltoid_mid:{P:function(g){return [g.Sc(8,7),g.Hm(12,1),g.Hm(55,0)];},
       obs:function(o){return [];},tp:3,td:6,wt:2.4,wb:6.5,J:['S']},
     deltoid_ant:{P:function(g){return [g.Cl(0.8,3),g.Hm(4,14),g.Hm(30,8),g.Hm(55,1.5)];},
-      obs:function(o){return [HEAD(o,14*Math.min(1,2*o.c))];},tp:3,td:6,wt:2.4,wb:6.5,J:['S']}
+      obs:function(o){return [HEAD(o,14*Math.min(1,2*o.c))];},tp:3,td:6,wt:2.4,wb:6.5,J:['S']},
+    /* the abdominal side wall (external and internal obliques) below the rib cage, seen through it: one band round the
+       front and both sides; ring at the front midline */
+    obliques:{P:function(g){var pts=[],i;for(i=0;i<=10;i++)pts.push(rib(-118+236*i/10,-8));return pts;},
+      obs:function(o){return [];},tp:4,td:4,wt:2.6,wb:6,J:['F']}
   };
   var DEFAULT_ORDER=['serratus_ant','trapezius_mid','infraspinatus','triceps','biceps','pec_sternal','pec_clav','deltoid_post','deltoid_mid','deltoid_ant'];
-  var order=(A.drawOrder||DEFAULT_ORDER.filter(function(id){return byId[id];})).filter(function(id){return DEF[id]&&byId[id]&&id!=='serratus_ant';});
-  var hasSerr=!!(byId.serratus_ant);
+  var order=(A.drawOrder||DEFAULT_ORDER.filter(function(id){return byId[id];})).filter(function(id){return DEF[id]&&byId[id]&&id!=='serratus_ant'&&id!=='obliques';});
+  var hasSerr=!!(byId.serratus_ant),hasObl=!!(byId.obliques),hasLat=!!(byId.latissimus);
+  /* structures drawn in their own layers: serratus beneath the shoulder blade, obliques beneath the rib cage */
+  var SPECIAL=(hasSerr?['serratus_ant']:[]).concat(hasObl?['obliques']:[]);
 
   /* ---------- layers ---------- */
   var gProp=s('g',{},svg),gFO=s('g',{stroke:FO,fill:'none','stroke-linecap':'round'},svg),gFF=s('g',{stroke:FFc,fill:'none','stroke-linecap':'round'},svg),
@@ -226,6 +278,15 @@ function shoulderAbove(svg,A,opt){
   /* serratus anterior: beneath the shoulder blade */
   var mus={},rings={};
   if(hasSerr)mus.serratus_ant=musclePair(gDeep,byId.serratus_ant.colour);
+  if(hasObl){var gObl=s('g',{});svg.insertBefore(gObl,gRib);mus.obliques=musclePair(gObl,byId.obliques.colour);}
+  /* second, pale arm (pose.both): flesh beneath the left girdle, bones over it, mirrored by gLeft */
+  var lArm=null;
+  if(needBoth){var gLAF=s('g',{fill:'none','stroke-linecap':'round'}),gLAB=s('g',{'stroke-linecap':'round'},gLeft);gLeft.insertBefore(gLAF,gLO);
+    function lfl(w){return [s('path',{stroke:FO,'stroke-width':w+2.6},gLAF),s('path',{stroke:FFc,'stroke-width':w},gLAF)];}
+    function lbn(w){return [s('path',{stroke:PO,'stroke-width':w+2.4,fill:'none'},gLAB),s('path',{stroke:PF,'stroke-width':w,fill:'none'},gLAB)];}
+    function lkn(r){return [s('circle',{r:r+1.2,fill:PO},gLAB),s('circle',{r:r,fill:PF},gLAB)];}
+    lArm={gF:gLAF,gB:gLAB,fUp:lfl(40),fFo:lfl(29),hum:lbn(10),fore:lbn(8.5),cond:lkn(7.5),ole:lkn(4.6),wr:lkn(5),
+      fist:s('circle',{r:13,fill:FFc,stroke:'#c9c6bf','stroke-width':1.4},gLAB)};}
   /* right bones */
   var rBlade=blade(gBO,gBF,BO,BFc),rClav=clav(gBO,gBF,BO,BFc);
   function bone(w){return [s('path',{'stroke-width':w+2.4,fill:'none'},gBO),s('path',{'stroke-width':w,fill:'none'},gBF)];}
@@ -233,8 +294,11 @@ function shoulderAbove(svg,A,opt){
   var bHum=bone(10),kHead=knob(9.5),kCond=knob(7.5),bFore=bone(8.5),kOle=knob(4.6),kWr=knob(5);
   /* acromion, drawn over the head of the humerus */
   var ACRO='M-6,10L4,11.5L9,9L8,5L2,6Z',acO=s('path',{d:ACRO,fill:BO,stroke:BO,'stroke-width':2.4,'stroke-linejoin':'round'},gBO),acF=s('path',{d:ACRO,fill:BFc,stroke:'none'},gBF);
-  order.forEach(function(id){mus[id]=musclePair(gMus,byId[id].colour);});
-  if(!opt.thumb){(hasSerr?['serratus_ant']:[]).concat(order).forEach(function(id){rings[id]=DEF[id].J.map(function(j){return {j:j,ring:U.crossing(gX,byId[id].colour)};});});}
+  var lat=null;
+  if(hasLat){var lc=byId.latissimus.colour,gSee=s('g',{opacity:0.7,'stroke-dasharray':'3.5 2.5'});svg.insertBefore(gSee,gX);
+    lat={sheet:U.fanPair(gMus,lc),ten:musclePair(gDeep,lc),see:musclePair(gSee,lc),ring:opt.thumb?null:U.crossing(gX,lc)};}
+  order.forEach(function(id){var par=(id==='trapezius_mid'&&hasLat)?s('g',{opacity:0.72},gMus):gMus;mus[id]=musclePair(par,byId[id].colour);});
+  if(!opt.thumb){SPECIAL.concat(order).forEach(function(id){rings[id]=DEF[id].J.map(function(j){return {j:j,ring:U.crossing(gX,byId[id].colour)};});});}
   /* load */
   var cable=needCable?s('path',{stroke:'#55595e','stroke-width':1.6,fill:'none'},gLoad):null;
   var bar=needBar?[s('path',{stroke:DK,'stroke-width':6.4,fill:'none','stroke-linecap':'round'},gLoad),s('path',{stroke:'#80858b','stroke-width':4,fill:'none','stroke-linecap':'round'},gLoad)]:null;
@@ -255,6 +319,7 @@ function shoulderAbove(svg,A,opt){
     o.u=vec(0);o.na=vec(90);o.f=vec(10);o.fa=vec(100);o.E=add(o.H,o.u,LH);o.W=add(o.E,o.f,LF);o.FC=add(o.E,o.f,FC);return o;}
   var g0=frames(restState()),REST={};
   Object.keys(DEF).forEach(function(id){var D=DEF[id],r=ribbon(wrap(D.P(g0),D.obs(g0.o)),{tp:D.tp,td:D.td,wt:D.wt,wb:D.wb});REST[id]={Lb:r.Lb,L:r.L};});
+  var LTO={tp:2,td:3,wt:2.3,wb:5.2},LREST=hasLat?{ten:ribbon(latTendon(g0),LTO)}:null;
 
   function line(pr,a,b){var d='M'+f1(a)+'L'+f1(b);pr[0].setAttribute('d',d);pr[1].setAttribute('d',d);}
   function at(pr,p){pr.forEach(function(e){e.setAttribute('cx',p[0].toFixed(1));e.setAttribute('cy',p[1].toFixed(1));});}
@@ -262,11 +327,15 @@ function shoulderAbove(svg,A,opt){
   function clavD(o){var dc=unit(sub(o.AC,SC)),an=[dc[1],-dc[0]],L=len(sub(o.AC,SC));
     return 'M'+f1(SC)+'C'+f1(add(add(SC,dc,L*0.33),an,5))+' '+f1(add(add(SC,dc,L*0.7),an,-3))+' '+f1(o.AC);}
 
+  /* axis of trunk rotation: the centre of the vertebral body drawn at the back of the rib cage */
+  var AXIS=[MX,CY+RB-13],wantTwist=(A.readouts||[]).indexOf('twist')>=0;
   function update(t,vi){
     vi=vi||0;var v=A.variants[vi],P=v.pose||{},o=solve(t,v),g=frames(o),H=o.H,E=o.E;
     /* trunk flesh: both sides, through the shoulders */
     var Hl=[2*MX-H[0],H[1]],Ml=[2*MX-o.M[0],o.M[1]];
     var R=[[MX,CY-RB-12],[MX+30,CY-RB-9],add(H,[-14,-17],1),add(H,[10,-17],1),add(H,[22,0],1),add(H,[8,19],1),add(o.M,o.nb,13),[MX+16,CY+RB+14],[MX,CY+RB+14]];
+    /* with the latissimus drawn, the back of the trunk stands out round it: the muscle is the back wall of the armpit */
+    if(hasLat){R[5]=add(H,[8,24],1);R[6]=rib(140,LAT_I[2]+LAT_W[2]+5);R[7]=rib(165,LAT_I[1]+LAT_W[1]+3);R[8]=[MX,CY+RB+LAT_I[0]+LAT_W[0]+3];}
     var Lp=R.slice(1,-1).reverse().map(function(p){return [2*MX-p[0],p[1]];});
     var td=closedSpline(R.concat(Lp));trunkO.setAttribute('d',td);trunkF.setAttribute('d',td);
     line(fUp,H,add(E,o.u,-2*o.c));line(fFo,g.Fm(8,0),g.Fm(LF-8,0));
@@ -282,12 +351,25 @@ function shoulderAbove(svg,A,opt){
     /* muscles */
     var out={act:{},read:{}},gain=v.gain||{},pact=P.act||{};
     A.structures.forEach(function(x){var cn=pact[x.id]||x.act,a0=act[cn]?act[cn](t):0;out.act[x.id]=clamp(a0*(gain[x.id]==null?1:gain[x.id]),0,1);});
-    var JW={S:H,E:E,B:g.Sc(-32,0)};
-    (hasSerr?['serratus_ant']:[]).concat(order).forEach(function(id){var D=DEF[id],r=ribbon(wrap(D.P(g),D.obs(o)),{tp:D.tp,td:D.td,wt:D.wt,wb:D.wb,Lb0:REST[id].Lb});
-      mus[id].set(r,out.act[id]);(rings[id]||[]).forEach(function(x){x.ring.put(softNear(r.pts,JW[x.j]));});});
+    var JW={S:H,E:E,B:g.Sc(-32,0),F:[MX,CY-RB]};
+    if(lat){var la=out.act.latissimus,rt=ribbon(latTendon(g),{tp:LTO.tp,td:LTO.td,wt:LTO.wt,wb:LTO.wb,Lb0:LREST.ten.Lb}),fs=latSheet(o,clamp(Math.pow(LREST.ten.L/rt.L,0.35),0.8,1.3));
+      lat.sheet.set(fs,la);lat.ten.set(rt,la);lat.see.set(rt,la);}
+    var ringAt={};
+    SPECIAL.concat(order).forEach(function(id){var D=DEF[id],r=ribbon(wrap(D.P(g),D.obs(o)),{tp:D.tp,td:D.td,wt:D.wt,wb:D.wb,Lb0:REST[id].Lb});
+      mus[id].set(r,out.act[id]);(rings[id]||[]).forEach(function(x){var q=softNear(r.pts,JW[x.j]);ringAt[id+x.j]=q;x.ring.put(q);});});
+    /* the latissimus ring sits where it passes behind the joint (A); if the rear deltoid's ring is within 13 px it slides
+       back along the line towards the sheet until the two rings are apart */
+    if(lat&&lat.ring){var LA=latA(o),Dp=ringAt.deltoid_postS,lp=LA;
+      if(Dp){var dv2=unit(sub(rib(124,LAT_I[3]+6),LA)),ad=sub(LA,Dp),b=ad[0]*dv2[0]+ad[1]*dv2[1],c=ad[0]*ad[0]+ad[1]*ad[1]-169;
+        if(c<0)lp=add(LA,dv2,-b+Math.sqrt(b*b-c));}
+      lat.ring.put(lp);}
     /* props and load */
     if(pad){var on=(P.props||[]).some(function(n){return n==='bench'||n==='pad';});show(pad,on);
       if(on)pad.setAttribute('d','M'+[[MX-60,CY+RB+15],[MX+58,CY+RB+15],[MX+58,CY+RB+37],[MX-60,CY+RB+37]].map(f1).join('L')+'Z');}
+    if(lArm){var bo=!!P.both;show(lArm.gF,bo);show(lArm.gB,bo);
+      if(bo){line(lArm.fUp,H,add(E,o.u,-2*o.c));line(lArm.fFo,g.Fm(8,0),g.Fm(LF-8,0));line(lArm.hum,add(H,o.u,6*o.c),add(E,o.u,-4*o.c));
+        line(lArm.fore,g.Fm(3,0),g.Fm(LF-3,0));at(lArm.cond,E);at(lArm.ole,g.ole);at(lArm.wr,o.W);
+        lArm.fist.setAttribute('cx',o.FC[0].toFixed(1));lArm.fist.setAttribute('cy',o.FC[1].toFixed(1));}}
     var F=o.FC;fist.setAttribute('cx',F[0].toFixed(1));fist.setAttribute('cy',F[1].toFixed(1));
     thumb.setAttribute('d','M'+f1(add(add(F,o.f,-10),o.fa,9))+'L'+f1(add(add(F,o.f,2),o.fa,11)));
     if(cable){var cOn=P.load==='cable';show(cable,cOn);show(cHand,cOn);if(cOn){cable.setAttribute('d','M'+f1(F)+'L'+P.anchor[0]+','+P.anchor[1]);cHand.setAttribute('cx',F[0].toFixed(1));cHand.setAttribute('cy',F[1].toFixed(1));}}
@@ -305,8 +387,14 @@ function shoulderAbove(svg,A,opt){
     out.read.elbow=Math.round(o.elTrue)+'° bent';
     out.read.blade=o.blade<0.34?'drawn back':o.blade<0.67?'midway':'forward';
     var rr=Math.round(o.rot);out.read.rot=rr===0?'forearm forwards':rr>0?rr+'° turned out':(-rr)+'° turned in';
-    if(P.load==='cable'&&P.anchor){var cv=unit(sub(P.anchor,F)),hv=sub(H,F);out.read.lever=Math.round(Math.abs(hv[0]*cv[1]-hv[1]*cv[0])/PX)+' cm';}
+    if(P.load==='cable'&&P.anchor){var cv=unit(sub(P.anchor,F)),hv=sub(H,F),dl=Math.abs(hv[0]*cv[1]-hv[1]*cv[0]);
+      /* pose.lever3d: add the fist's height below (or above) the shoulder, from drop and fdrop, the cable running parallel to the page */
+      if(P.lever3d){var dz=LH*Math.sin(rad(clamp(o.drop,-90,90)))+FC*Math.sin(rad(clamp(o.fdrop,-85,85)));dl=Math.hypot(dl,dz);}
+      out.read.lever=Math.round(dl/PX)+' cm';}
     else out.read.lever='none';
+    if(wantTwist){if(P.load==='cable'&&P.anchor){var cw=unit(sub(P.anchor,F)),rw=sub(F,AXIS),tq=rw[0]*cw[1]-rw[1]*cw[0];
+        out.read.twist=Math.round(Math.abs(tq)/PX)+' cm, turns trunk '+(tq>=0?'right':'left');}
+      else out.read.twist='none';}
     return out;
   }
   return {update:update,viewBox:fr.join(' ')};
