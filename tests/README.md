@@ -9,3 +9,4 @@ Run everything with `tests/run.sh` from any directory (`tests/run.sh drag,jumps`
 - `swole`: each Swole ID opens its family with the mapped variant pressed. `browse`: one card per index entry, and a Latin name search narrows to the right cards.
 - Families come from `docs/content/index.json`, so new live families are tested automatically.
 - `tools/shot.py FAMILY [--t 0,25,50,75] [--variants all] [--page]` is not a test: it writes contact sheets of the stage to `/tmp/shots` for review by eye.
+- `tools/pull_through_grid.py [--crotch 10]` is not a test either: it reruns the sensitivity test behind the cable pull-through page's statement about the cable (2,187 set-ups) and prints the result. Rerun it when the leg rig's arm or cable, or that page's pose, changes.
