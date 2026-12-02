@@ -1,0 +1,412 @@
+{
+ "schema": 1,
+ "families": [
+  {
+   "id": "biceps-curl",
+   "state": "live",
+   "title": "Biceps Curl",
+   "categories": [
+    "Arms"
+   ],
+   "exercises": [
+    "Dumbbell curl",
+    "Cable curl",
+    "Machine curl",
+    "Hammer curl"
+   ],
+   "muscles": [
+    "Biceps, long head",
+    "Biceps, short head",
+    "Brachialis",
+    "Brachioradialis"
+   ],
+   "latin": [
+    "M. biceps brachii, caput longum",
+    "M. biceps brachii, caput breve",
+    "M. brachialis",
+    "M. brachioradialis"
+   ],
+   "rig": "arm-side",
+   "file": "content/biceps-curl.json",
+   "swole": [
+    "B01",
+    "B03",
+    "B08"
+   ],
+   "thumbAt": 38
+  },
+  {
+   "id": "triceps-overhead",
+   "state": "live",
+   "title": "Overhead Cable Triceps Extension",
+   "categories": [
+    "Arms"
+   ],
+   "exercises": [
+    "Overhead cable extension (rope)",
+    "Rope pushdown"
+   ],
+   "muscles": [
+    "Triceps, long head",
+    "Triceps, lateral head",
+    "Triceps, medial head"
+   ],
+   "latin": [
+    "M. triceps brachii, caput longum",
+    "M. triceps brachii, caput laterale",
+    "M. triceps brachii, caput mediale"
+   ],
+   "rig": "arm-side",
+   "file": "content/triceps-overhead.json",
+   "swole": [
+    "T02",
+    "T03"
+   ],
+   "thumbAt": 0
+  },
+  {
+   "id": "gait-cycle",
+   "state": "live",
+   "title": "Walking: One Step of One Foot",
+   "categories": [
+    "Foot and Ankle",
+    "Walking"
+   ],
+   "exercises": [
+    "Walking"
+   ],
+   "muscles": [
+    "Tibialis posterior",
+    "Plantar fascia",
+    "Calf and Achilles tendon"
+   ],
+   "latin": [
+    "M. tibialis posterior",
+    "Aponeurosis plantaris",
+    "M. triceps surae, tendo calcaneus"
+   ],
+   "rig": "foot-inside",
+   "file": "content/gait-cycle.json",
+   "swole": [],
+   "thumbAt": 46
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Tibialis Posterior: Route and Arch Support",
+   "categories": [
+    "Foot and Ankle"
+   ],
+   "exercises": [
+    "Standing",
+    "Walking"
+   ],
+   "muscles": [
+    "Tibialis posterior"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Plantar Fascia and the Windlass",
+   "categories": [
+    "Foot and Ankle"
+   ],
+   "exercises": [
+    "Standing",
+    "Toe raise"
+   ],
+   "muscles": [
+    "Plantar fascia"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Walking From Behind: Heel Tilt",
+   "categories": [
+    "Foot and Ankle",
+    "Walking"
+   ],
+   "exercises": [
+    "Walking"
+   ],
+   "muscles": [
+    "Tibialis posterior",
+    "Peroneals"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Walking From Underneath: Pressure Path",
+   "categories": [
+    "Foot and Ankle",
+    "Walking"
+   ],
+   "exercises": [
+    "Walking"
+   ],
+   "muscles": [
+    "Plantar fascia",
+    "Tibialis posterior"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Tendons Crossing the Ankle",
+   "categories": [
+    "Foot and Ankle"
+   ],
+   "exercises": [
+    "Walking"
+   ],
+   "muscles": [
+    "Achilles tendon",
+    "Peroneus longus",
+    "Peroneus brevis",
+    "Tibialis anterior"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Gastrocnemius Against Soleus: Knee Angle",
+   "categories": [
+    "Foot and Ankle",
+    "Legs"
+   ],
+   "exercises": [
+    "Seated calf raise",
+    "Calf press"
+   ],
+   "muscles": [
+    "Gastrocnemius",
+    "Soleus"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Seated Calf Raise",
+   "categories": [
+    "Foot and Ankle",
+    "Legs"
+   ],
+   "exercises": [
+    "Seated calf raise"
+   ],
+   "muscles": [
+    "Soleus",
+    "Tibialis posterior",
+    "Plantar fascia"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Calf Press on the Leg Press",
+   "categories": [
+    "Foot and Ankle",
+    "Legs"
+   ],
+   "exercises": [
+    "Calf press on leg press"
+   ],
+   "muscles": [
+    "Gastrocnemius",
+    "Soleus",
+    "Tibialis posterior",
+    "Plantar fascia"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Leg Press: Ankle and Foot Pressure",
+   "categories": [
+    "Foot and Ankle",
+    "Legs"
+   ],
+   "exercises": [
+    "Leg press"
+   ],
+   "muscles": [
+    "Quadriceps",
+    "Gluteus maximus",
+    "Soleus"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Hack Squat: Ankle Dorsiflexion",
+   "categories": [
+    "Foot and Ankle",
+    "Legs"
+   ],
+   "exercises": [
+    "Hack squat"
+   ],
+   "muscles": [
+    "Quadriceps",
+    "Gluteus maximus",
+    "Soleus"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Seated Leg Curl",
+   "categories": [
+    "Legs"
+   ],
+   "exercises": [
+    "Seated leg curl"
+   ],
+   "muscles": [
+    "Hamstrings",
+    "Gastrocnemius"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Neutral-Grip Chest Press Machine",
+   "categories": [
+    "Chest"
+   ],
+   "exercises": [
+    "Chest press machine"
+   ],
+   "muscles": [
+    "Pectoralis major",
+    "Anterior deltoid",
+    "Triceps"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Neutral-Grip Lat Pulldown",
+   "categories": [
+    "Back"
+   ],
+   "exercises": [
+    "Lat pulldown"
+   ],
+   "muscles": [
+    "Latissimus dorsi",
+    "Biceps",
+    "Brachialis"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Chest-Supported Row",
+   "categories": [
+    "Back"
+   ],
+   "exercises": [
+    "Machine row"
+   ],
+   "muscles": [
+    "Latissimus dorsi",
+    "Rhomboids",
+    "Trapezius"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  },
+  {
+   "id": null,
+   "state": "planned",
+   "title": "Cable Lateral Raise",
+   "categories": [
+    "Shoulders"
+   ],
+   "exercises": [
+    "Cable lateral raise"
+   ],
+   "muscles": [
+    "Deltoid",
+    "Supraspinatus"
+   ],
+   "latin": [],
+   "rig": null,
+   "file": null,
+   "swole": [],
+   "thumbAt": 0
+  }
+ ]
+}

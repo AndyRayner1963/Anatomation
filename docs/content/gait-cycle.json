@@ -1,0 +1,553 @@
+{
+ "id": "gait-cycle",
+ "title": "Walking: One Step of One Foot",
+ "subtitle": "Tibialis posterior, the plantar fascia and the arch",
+ "categories": [
+  "Foot and Ankle",
+  "Walking"
+ ],
+ "exercises": [
+  "Walking"
+ ],
+ "rig": "foot-inside",
+ "thumbAt": 46,
+ "loopSeconds": 7,
+ "view": "Left foot from the inside.",
+ "brief": "One step of the left foot. Tibialis posterior (red) holds the arch up, and the plantar fascia (blue) tightens as the heel lifts and the big toe bends.",
+ "summary": [
+  "Tibialis posterior (red) runs down behind the inside ankle bone and under it to the navicular, the keystone of the arch. It works twice in each step: as the foot takes weight, and again from mid-stance to push-off [1][2].",
+  "The plantar fascia (blue) ties the heel bone to the toes. Its tension builds through stance and peaks late, after the heel lifts [3][9]; as the big toe bends up, the fascia is wound round the joint and tightens further. That winding is the windlass [4].",
+  "The arch lowers as weight comes on and recovers at push-off. Both structures hold it up, the fascia passively and the muscle actively."
+ ],
+ "structures": [
+  {
+   "id": "tib_post",
+   "name": "Tibialis posterior",
+   "latin": "M. tibialis posterior",
+   "colour": "#c0504d",
+   "act": "tib_post",
+   "unit": "activity"
+  },
+  {
+   "id": "plantar_fascia",
+   "name": "Plantar fascia",
+   "latin": "Aponeurosis plantaris",
+   "colour": "#4f63c6",
+   "act": "plantar_fascia",
+   "unit": "tension"
+  },
+  {
+   "id": "achilles",
+   "name": "Calf and Achilles tendon",
+   "latin": "M. triceps surae, tendo calcaneus",
+   "colour": "#d0872a",
+   "act": "achilles",
+   "unit": "activity"
+  }
+ ],
+ "tracks": {
+  "ankle": [
+   [
+    0,
+    0
+   ],
+   [
+    7,
+    -7
+   ],
+   [
+    12,
+    -5
+   ],
+   [
+    20,
+    0
+   ],
+   [
+    31,
+    5
+   ],
+   [
+    47,
+    10
+   ],
+   [
+    55,
+    -4
+   ],
+   [
+    62,
+    -18
+   ],
+   [
+    70,
+    -10
+   ],
+   [
+    80,
+    -2
+   ],
+   [
+    87,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "pitch": [
+   [
+    0,
+    22
+   ],
+   [
+    10,
+    0
+   ],
+   [
+    31,
+    0
+   ],
+   [
+    40,
+    -8
+   ],
+   [
+    50,
+    -26
+   ],
+   [
+    58,
+    -45
+   ],
+   [
+    62,
+    -54
+   ],
+   [
+    70,
+    -56
+   ],
+   [
+    75,
+    -48
+   ],
+   [
+    87,
+    0
+   ],
+   [
+    95,
+    14
+   ],
+   [
+    100,
+    22
+   ]
+  ],
+  "arch": [
+   [
+    0,
+    0
+   ],
+   [
+    12,
+    2
+   ],
+   [
+    31,
+    3.5
+   ],
+   [
+    47,
+    5
+   ],
+   [
+    55,
+    2
+   ],
+   [
+    62,
+    -3
+   ],
+   [
+    70,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "toe": [
+   [
+    0,
+    18
+   ],
+   [
+    10,
+    0
+   ],
+   [
+    62,
+    54
+   ],
+   [
+    68,
+    25
+   ],
+   [
+    80,
+    12
+   ],
+   [
+    100,
+    18
+   ]
+  ],
+  "grf": [
+   [
+    0,
+    0
+   ],
+   [
+    3,
+    0.6
+   ],
+   [
+    12,
+    1.1
+   ],
+   [
+    30,
+    0.78
+   ],
+   [
+    47,
+    1.12
+   ],
+   [
+    55,
+    0.7
+   ],
+   [
+    62,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ],
+  "cop": [
+   [
+    0,
+    84
+   ],
+   [
+    8,
+    96
+   ],
+   [
+    28,
+    190
+   ],
+   [
+    40,
+    282
+   ],
+   [
+    54,
+    292
+   ],
+   [
+    62,
+    338
+   ],
+   [
+    100,
+    338
+   ]
+  ]
+ },
+ "activity": {
+  "tib_post": [
+   [
+    0,
+    0.3
+   ],
+   [
+    5,
+    0.6
+   ],
+   [
+    13,
+    0.35
+   ],
+   [
+    26,
+    0.5
+   ],
+   [
+    42,
+    1
+   ],
+   [
+    50,
+    0.7
+   ],
+   [
+    58,
+    0.15
+   ],
+   [
+    62,
+    0.05
+   ],
+   [
+    75,
+    0
+   ],
+   [
+    90,
+    0.08
+   ],
+   [
+    100,
+    0.3
+   ]
+  ],
+  "plantar_fascia": [
+   [
+    0,
+    0.12
+   ],
+   [
+    4,
+    0.2
+   ],
+   [
+    12,
+    0.2
+   ],
+   [
+    31,
+    0.45
+   ],
+   [
+    42,
+    0.75
+   ],
+   [
+    50,
+    1
+   ],
+   [
+    57,
+    0.5
+   ],
+   [
+    62,
+    0.04
+   ],
+   [
+    80,
+    0.02
+   ],
+   [
+    94,
+    0.06
+   ],
+   [
+    100,
+    0.12
+   ]
+  ],
+  "achilles": [
+   [
+    0,
+    0
+   ],
+   [
+    10,
+    0.08
+   ],
+   [
+    30,
+    0.5
+   ],
+   [
+    45,
+    1
+   ],
+   [
+    55,
+    0.4
+   ],
+   [
+    62,
+    0
+   ],
+   [
+    100,
+    0
+   ]
+  ]
+ },
+ "readouts": [
+  "ankle",
+  "toe",
+  "arch"
+ ],
+ "stageNote": "Black bar under the navicular: arch height now. Dashed tick: arch height unloaded. Arch movement is drawn at twice its real size.",
+ "evidence": {
+  "claim": "Why this view, and what it cannot show",
+  "for": [
+   "The inside view is the only single view that shows all four things asked for: the tendon's path behind the ankle bone, the height of the arch, the fascia from heel to big toe, and the big-toe joint that winds it.",
+   "An underneath view would add the fan of tibialis posterior's attachments across the sole and the path of pressure from heel to forefoot. That is the second view to build."
+  ],
+  "against": [
+   "A side view cannot show the heel tilting outward and back (pronation and supination). Controlling that tilt is tibialis posterior's main job as the foot takes weight, so the first burst of activity is shown here without the movement it brakes. A view from behind is needed.",
+   "In walking the arch does not rise in step with the big toe as the classic windlass picture suggests: it is still falling when the toe starts to bend, and rises late [6]. The animation follows the measured pattern."
+  ],
+  "verdict": "Build order for the foot section: this inside view first, then the view from behind (heel tilt), then underneath (attachments and pressure path)."
+ },
+ "phases": [
+  {
+   "from": 0,
+   "to": 12,
+   "name": "Heel strike and loading",
+   "short": "Load",
+   "stance": true,
+   "joints": "Ankle neutral, then 5° to 10° foot-down as the sole lowers to the floor.",
+   "active": "Tibialis posterior: first burst, braking the heel's outward tilt. Fascia lightly pre-tensioned. Floor force rises to its first peak, slightly above body weight.",
+   "cite": "Phase limits and ankle [7]; two-burst pattern [1]; early fascia tension [4]; floor force [8]. What the first burst does is the standard account, from memory; the 1.1 figure drawn is typical, from memory."
+  },
+  {
+   "from": 12,
+   "to": 31,
+   "name": "Mid-stance",
+   "short": "Mid",
+   "stance": true,
+   "joints": "Shin rolls forward over the foot: ankle to about 5° foot-up. Sole flat.",
+   "active": "Arch lowering under body weight. Tibialis posterior and the fascia share the job of holding it; fascia tension climbing. Calf controls the shin.",
+   "cite": "[1] [3] [7]. Size of the arch movement (a few degrees) is unverified; see note."
+  },
+  {
+   "from": 31,
+   "to": 50,
+   "name": "Heel rise",
+   "short": "Heel off",
+   "stance": true,
+   "joints": "Ankle to about 10° foot-up, then the heel lifts and the big toe starts to bend up.",
+   "active": "Tibialis posterior at its peak, about 60% of its maximum voluntary effort [2]. Fascia tension rising to its peak. Arch at its lowest. Second floor-force peak.",
+   "cite": "[2] 30 normal-arched adults, barefoot; [3]; [6]; [8]. Exact timing of the muscle's peak within this phase is approximate."
+  },
+  {
+   "from": 50,
+   "to": 62,
+   "name": "Push-off",
+   "short": "Push",
+   "stance": true,
+   "joints": "Ankle swings to about 20° foot-down. Big toe bent up 50° to 65° [5].",
+   "active": "Fascia tension peaks late in stance, near 1 × body weight [3], then drops as weight moves to the other foot. Windlass: the fascia is wound round the big-toe joint and the arch recovers, ending about 3° higher than unloaded [5].",
+   "cite": "[3] seven cadaver feet, 0.96 ± 0.36 × body weight; [9] puts the peak at 83% of stance; [4]; [5] toe 52° to 64°; [6]."
+  },
+  {
+   "from": 62,
+   "to": 75,
+   "name": "Early swing",
+   "short": "Swing",
+   "stance": false,
+   "joints": "Foot off the floor. Ankle coming back from 20° foot-down.",
+   "active": "Fascia and tibialis posterior unloaded.",
+   "cite": "[1] [7]"
+  },
+  {
+   "from": 75,
+   "to": 87,
+   "name": "Mid-swing",
+   "short": "",
+   "stance": false,
+   "joints": "Ankle back to neutral.",
+   "active": "Unloaded.",
+   "cite": "[7]"
+  },
+  {
+   "from": 87,
+   "to": 100,
+   "name": "Late swing",
+   "short": "",
+   "stance": false,
+   "joints": "Ankle neutral, toes lifted ready for heel strike.",
+   "active": "Low-level tibialis posterior activity returns before contact [1].",
+   "cite": "[1] [7]"
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Semple R, Murley GS, Woodburn J, Turner DE. Tibialis posterior in health and disease: a review of structure and function with specific reference to electromyographic studies. Journal of Foot and Ankle Research 2009;2:24.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2739849",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Murley GS, Menz HB, Landorf KB. Foot posture influences the electromyographic activity of selected lower limb muscles during gait. Journal of Foot and Ankle Research 2009;2:35. Fine-wire electrodes in tibialis posterior.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2788543",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Erdemir A and others. Dynamic loading of the plantar aponeurosis in walking. Journal of Bone and Joint Surgery (American) 2004;86(3).",
+   "url": "https://pure.psu.edu/en/publications/dynamic-loading-of-the-plantar-aponeurosis-in-walking/",
+   "checked": true
+  },
+  {
+   "n": 4,
+   "text": "Caravaggi P and others. A dynamic model of the windlass mechanism of the foot: evidence for early stance phase preloading of the plantar aponeurosis. Journal of Experimental Biology 2009;212:2491. The windlass itself was described by Hicks in 1954.",
+   "url": "https://doi.org/10.1242/jeb.025767",
+   "checked": true
+  },
+  {
+   "n": 5,
+   "text": "Caravaggi P and others. Study of arch support and plantar aponeurosis tension at three walking speeds (title paraphrased). Journal of Anatomy 2010; PubMed Central PMC2972539.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2972539",
+   "checked": true
+  },
+  {
+   "n": 6,
+   "text": "Sichting F, Ebrecht F. The rise of the longitudinal arch when sitting, standing, and walking: contributions of the windlass mechanism. PLoS One 2021;16(4):e0249965.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8031382",
+   "checked": true
+  },
+  {
+   "n": 7,
+   "text": "Phase limits and ankle angles after Perry (Gait Analysis), as summarised by Thompson, University of Oklahoma, and in the joint-angle table of a review on PubMed Central.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC555760/table/T3",
+   "checked": true
+  },
+  {
+   "n": 8,
+   "text": "Floor reaction force: two peaks slightly above body weight with a dip between. Paper on PubMed Central, PMC6656910.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6656910",
+   "checked": true
+  },
+  {
+   "n": 9,
+   "text": "Computer-model study of plantar fascia loading in walking: peak tension at 83.3% of stance, about 0.7 × body weight. Foot and Ankle International; abstract read.",
+   "url": "https://journals.sagepub.com/doi/full/10.1177/1071100714549189",
+   "checked": true
+  }
+ ],
+ "simplified": [
+  "The arch movement is drawn at twice its real size so that it shows on a phone. The figure in the readout is the real-size estimate, and that estimate (up to about 5°) is from memory of gait studies, not checked this session; one checked study reports less [5].",
+  "The foot is drawn as three rigid blocks: heel, midfoot with first metatarsal, and big toe. The real foot has 26 bones.",
+  "Activity and tension curves are smoothed from published averages. People vary, tibialis posterior more than most muscles [1].",
+  "The tendon's slips beyond the navicular run under the sole and are only hinted at.",
+  "The floor-force figure and the account of what the first burst of tibialis posterior does are the standard ones, not checked against a study."
+ ],
+ "swole": {},
+ "checked": false
+}

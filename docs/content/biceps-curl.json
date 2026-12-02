@@ -1,0 +1,264 @@
+{
+ "id": "biceps-curl",
+ "title": "Biceps Curl",
+ "subtitle": "The three elbow flexors through one repetition",
+ "categories": [
+  "Arms"
+ ],
+ "exercises": [
+  "Dumbbell curl",
+  "Cable curl",
+  "Machine curl",
+  "Hammer curl"
+ ],
+ "rig": "arm-side",
+ "thumbAt": 38,
+ "loopSeconds": 5,
+ "view": "Right arm from the outside.",
+ "brief": "Three muscles bend the elbow: the biceps, brachialis beneath it and brachioradialis in the forearm. Watch which is active through the lift and where each crosses the elbow.",
+ "summary": [
+  "Three muscles bend the elbow. Brachialis attaches to the ulna, so it pulls the same way whichever way the palm faces. The biceps attaches to the radius and also turns the palm up, so it does most with the palm up [1][3].",
+  "Brachioradialis runs from the lower humerus to the wrist end of the radius. Each belly shortens and thickens as the elbow bends, then lengthens under load on the way down."
+ ],
+ "structures": [
+  {
+   "id": "biceps_long",
+   "name": "Biceps, long head",
+   "latin": "M. biceps brachii, caput longum",
+   "colour": "#c0504d",
+   "act": "flex"
+  },
+  {
+   "id": "biceps_short",
+   "name": "Biceps, short head",
+   "latin": "M. biceps brachii, caput breve",
+   "colour": "#4f63c6",
+   "act": "flex"
+  },
+  {
+   "id": "brachialis",
+   "name": "Brachialis",
+   "latin": "M. brachialis",
+   "colour": "#4e9a5a",
+   "act": "flex"
+  },
+  {
+   "id": "brachioradialis",
+   "name": "Brachioradialis",
+   "latin": "M. brachioradialis",
+   "colour": "#d0872a",
+   "act": "flex"
+  }
+ ],
+ "drawOrder": [
+  "brachialis",
+  "brachioradialis",
+  "biceps_short",
+  "biceps_long"
+ ],
+ "variantLabel": "Grip",
+ "variants": [
+  {
+   "id": "supinated",
+   "label": "Palm up",
+   "pose": {
+    "shoulder": [
+     140,
+     124
+    ],
+    "shoulderFlex": 4,
+    "load": "dumbbell-end"
+   },
+   "gain": {
+    "biceps_long": 1,
+    "biceps_short": 1,
+    "brachialis": 0.9,
+    "brachioradialis": 0.6
+   },
+   "note": "Palm up is the strongest position for the biceps. In ten trained lifters, biceps activity was 12% higher palm up than with a neutral grip and 19% higher than palm down [1]."
+  },
+  {
+   "id": "neutral",
+   "label": "Neutral grip",
+   "pose": {
+    "shoulder": [
+     140,
+     124
+    ],
+    "shoulderFlex": 4,
+    "load": "dumbbell-side"
+   },
+   "gain": {
+    "biceps_long": 0.86,
+    "biceps_short": 0.86,
+    "brachialis": 0.95,
+    "brachioradialis": 0.6
+   },
+   "note": "A neutral grip (hammer handle or rope) lowers biceps activity by about 12% [1]; brachialis is expected to make up the difference, and the studies disagree about brachioradialis [1][2]."
+  }
+ ],
+ "tracks": {
+  "elbow": [
+   [
+    0,
+    12
+   ],
+   [
+    45,
+    135
+   ],
+   [
+    50,
+    135
+   ],
+   [
+    95,
+    12
+   ],
+   [
+    100,
+    12
+   ]
+  ]
+ },
+ "activity": {
+  "flex": [
+   [
+    0,
+    0.15
+   ],
+   [
+    6,
+    0.6
+   ],
+   [
+    26,
+    1
+   ],
+   [
+    42,
+    0.75
+   ],
+   [
+    48,
+    0.55
+   ],
+   [
+    55,
+    0.55
+   ],
+   [
+    72,
+    0.68
+   ],
+   [
+    92,
+    0.4
+   ],
+   [
+    100,
+    0.15
+   ]
+  ]
+ },
+ "readouts": [
+  "elbow"
+ ],
+ "labels": [
+  {
+   "text": "Radius",
+   "anchor": "radius",
+   "dx": 16,
+   "dy": -16
+  },
+  {
+   "text": "Ulna",
+   "anchor": "ulna",
+   "dx": -6,
+   "dy": 22
+  },
+  {
+   "text": "Shoulder blade",
+   "anchor": "scapula",
+   "dx": -34,
+   "dy": 44
+  }
+ ],
+ "phases": [
+  {
+   "from": 0,
+   "to": 45,
+   "name": "Lifting",
+   "short": "Lift",
+   "joints": "Elbow 12° to 135° of flexion. Upper arm still.",
+   "active": "All three shorten under load (concentric). The effort peaks near 90°, where a free weight is furthest from the elbow.",
+   "cite": "[1] activity by grip; [4] attachments. Range of movement is a typical one, not from a study."
+  },
+  {
+   "from": 45,
+   "to": 50,
+   "name": "Top",
+   "short": "Top",
+   "joints": "Elbow about 135°.",
+   "active": "Bellies at their shortest and thickest. With a free weight the load on the elbow is small here.",
+   "cite": "[4]"
+  },
+  {
+   "from": 50,
+   "to": 95,
+   "name": "Lowering",
+   "short": "Lower",
+   "joints": "Elbow 135° back to 12°.",
+   "active": "The same muscles lengthen under load (eccentric), at lower activity than when lifting the same weight.",
+   "cite": "[1] reports the lowering phase separately; the size of the drop is from memory."
+  },
+  {
+   "from": 95,
+   "to": 100,
+   "name": "Bottom",
+   "short": "",
+   "joints": "Elbow about 12°.",
+   "active": "Biceps at its longest. Little activity.",
+   "cite": "[4]"
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Coratella G and others. Biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy. Sports 2023;11(3):64. Ten competitive bodybuilders, 8-repetition-maximum load.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Kleiber T, Kunz L, Disselhorst-Klug C. Muscular coordination of biceps brachii and brachioradialis in elbow flexion with respect to hand position. Frontiers in Physiology 2015;6:215. Sixteen subjects, unloaded movement.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4526813",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Naito A and others. Electromyographic study of the elbow flexors during supination and pronation of the forearm. Tohoku Journal of Experimental Medicine 1995;175:285. One volunteer.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/7570586/",
+   "checked": true
+  },
+  {
+   "n": 4,
+   "text": "Attachments and actions: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System).",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "A true side view hides the short head behind the long head. It is drawn slightly forward so that it shows.",
+  "Activity bars are relative (low, moderate, high), built from the studies listed. They are not measurements of you.",
+  "Brachialis is hard to record with surface electrodes, so its bar rests on anatomy more than on measurement.",
+  "Bones are simplified to rods and joints; the shoulder blade is a sketch.",
+  "The range of movement, and the lower activity on the way down, are typical values and not measurements."
+ ],
+ "swole": {
+  "B01": "neutral",
+  "B03": "supinated",
+  "B08": "supinated"
+ },
+ "checked": false
+}

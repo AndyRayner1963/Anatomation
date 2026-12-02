@@ -1,0 +1,288 @@
+{
+ "id": "triceps-overhead",
+ "title": "Overhead Cable Triceps Extension",
+ "subtitle": "The long head against the lateral and medial heads",
+ "categories": [
+  "Arms"
+ ],
+ "exercises": [
+  "Overhead cable extension (rope)",
+  "Rope pushdown"
+ ],
+ "rig": "arm-side",
+ "thumbAt": 0,
+ "loopSeconds": 5,
+ "view": "Right arm from the outside, facing right.",
+ "brief": "All three heads straighten the elbow. Only the long head also crosses the shoulder, so raising the arm overhead stretches it.",
+ "summary": [
+  "The long head starts on the shoulder blade, so it crosses the shoulder as well as the elbow. The lateral and medial heads start on the humerus and cross only the elbow.",
+  "Raising the arm overhead therefore lengthens the long head before the elbow bends at all; bending the elbow then lengthens all three. Switch to Arm by the Side to compare the same movement as a rope pushdown."
+ ],
+ "structures": [
+  {
+   "id": "triceps_long",
+   "name": "Triceps, long head",
+   "latin": "M. triceps brachii, caput longum",
+   "colour": "#c0504d",
+   "act": "ext"
+  },
+  {
+   "id": "triceps_lateral",
+   "name": "Triceps, lateral head",
+   "latin": "M. triceps brachii, caput laterale",
+   "colour": "#4f63c6",
+   "act": "ext"
+  },
+  {
+   "id": "triceps_medial",
+   "name": "Triceps, medial head",
+   "latin": "M. triceps brachii, caput mediale",
+   "colour": "#4e9a5a",
+   "act": "ext"
+  }
+ ],
+ "drawOrder": [
+  "triceps_medial",
+  "triceps_long",
+  "triceps_lateral"
+ ],
+ "variantLabel": "Arm position",
+ "variants": [
+  {
+   "id": "overhead",
+   "label": "Overhead",
+   "pose": {
+    "shoulder": [
+     176,
+     350
+    ],
+    "shoulderFlex": 165,
+    "load": "cable",
+    "anchor": [
+     30,
+     440
+    ],
+    "head": true
+   },
+   "gain": {
+    "triceps_long": 0.7,
+    "triceps_lateral": 0.65,
+    "triceps_medial": 1
+   },
+   "note": "Overhead, the long head is longest and the medial head does most of the extending [2]. The rope gives a neutral grip; check full shoulder elevation under load against your own shoulder limits."
+  },
+  {
+   "id": "side",
+   "label": "Arm by the side",
+   "pose": {
+    "shoulder": [
+     176,
+     124
+    ],
+    "shoulderFlex": 6,
+    "load": "cable",
+    "anchor": [
+     290,
+     -14
+    ],
+    "head": true
+   },
+   "gain": {
+    "triceps_long": 1,
+    "triceps_lateral": 0.6,
+    "triceps_medial": 0.7
+   },
+   "note": "Arm by the side (rope pushdown): the long head is shorter and, in the activation study, does more of the extending than either other head [2]."
+  }
+ ],
+ "tracks": {
+  "elbow": [
+   [
+    0,
+    115
+   ],
+   [
+    45,
+    8
+   ],
+   [
+    50,
+    8
+   ],
+   [
+    95,
+    115
+   ],
+   [
+    100,
+    115
+   ]
+  ]
+ },
+ "activity": {
+  "ext": [
+   [
+    0,
+    0.3
+   ],
+   [
+    6,
+    0.75
+   ],
+   [
+    26,
+    1
+   ],
+   [
+    42,
+    0.72
+   ],
+   [
+    48,
+    0.5
+   ],
+   [
+    55,
+    0.5
+   ],
+   [
+    75,
+    0.62
+   ],
+   [
+    94,
+    0.45
+   ],
+   [
+    100,
+    0.3
+   ]
+  ]
+ },
+ "readouts": [
+  "elbow",
+  "shoulder",
+  "longhead"
+ ],
+ "labels": [
+  {
+   "text": "Long head starts here,",
+   "text2": "on the shoulder blade",
+   "anchor": "tubercle",
+   "dx": 40,
+   "dy": 44,
+   "align": "start",
+   "by": {
+    "side": {
+     "dx": -46,
+     "dy": 20,
+     "align": "end"
+    }
+   }
+  },
+  {
+   "text": "All three heads end on",
+   "text2": "the point of the elbow",
+   "anchor": "olecranon",
+   "dx": 34,
+   "dy": -10,
+   "align": "start",
+   "by": {
+    "side": {
+     "dx": -30,
+     "dy": 36,
+     "align": "end"
+    }
+   }
+  }
+ ],
+ "evidence": {
+  "claim": "Does the overhead position train the long head harder because it is stretched across the shoulder?",
+  "for": [
+   "The anatomy is certain: only the long head crosses the shoulder, so only it is lengthened by raising the arm. In this drawing it is about a fifth longer overhead than by the side, at the same elbow angle (the drawing's geometry, not a measurement).",
+   "Maeo and others [1]: 21 adults trained one arm overhead and the other by the side for 12 weeks (cable, elbow 90° to 0°, 70% of one-repetition maximum, 5 sets of 10, twice a week). Long head volume grew 28.5% overhead against 19.6% by the side. The overhead arm lifted 34% to 39% less weight."
+  ],
+  "against": [
+   "Activation points the other way. Kholinne and others [2] (10 people, surface electrodes and a computer model): the long head produced its highest force and activity with the arm by the side; at 90° of shoulder elevation and above, the medial head took over.",
+   "In the Maeo study the lateral and medial heads also grew more overhead (14.6% against 10.5%), although shoulder position does not change their length. Stretch of the long head cannot be the whole explanation; the authors raise others, such as reduced blood flow with the arm raised [1].",
+   "Stasinaki and others [3]: 9 untrained women, 6 weeks, pushdown against overhead extension: similar growth. A small, short study."
+  ],
+  "verdict": "The mechanism in the claim is real, and one well-run trial found more growth overhead, most of all in the long head. The long head does not work harder overhead in the sense of being more active. It grows more there, probably because it is loaded at a longer length."
+ },
+ "phases": [
+  {
+   "from": 0,
+   "to": 45,
+   "name": "Extending",
+   "short": "Extend",
+   "joints": "Elbow 115° to 8° of flexion. Overhead: shoulder about 165° raised. By the side: about 5°.",
+   "active": "All three heads shorten under load (concentric). Overhead, the medial head leads; by the side, the long head leads.",
+   "cite": "[2] which head leads; [4] attachments. [1] trained through 90° to 0°; the deeper bend drawn here shows the stretch."
+  },
+  {
+   "from": 45,
+   "to": 50,
+   "name": "Arm straight",
+   "short": "Top",
+   "joints": "Elbow about 8°.",
+   "active": "All three heads at their shortest for this arm position.",
+   "cite": "[4]"
+  },
+  {
+   "from": 50,
+   "to": 95,
+   "name": "Lowering",
+   "short": "Lower",
+   "joints": "Elbow 8° back to 115°.",
+   "active": "All three heads lengthen under load (eccentric).",
+   "cite": "[4]; lower activity than when extending is from memory."
+  },
+  {
+   "from": 95,
+   "to": 100,
+   "name": "Bottom, stretched",
+   "short": "",
+   "joints": "Elbow about 115°. Overhead: long head at its longest.",
+   "active": "The stretch the claim is about: long head lengthened at both shoulder and elbow.",
+   "cite": "[1] rationale; length figure from the drawing."
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "text": "Maeo S and others. Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position. European Journal of Sport Science 2023;23(7):1240 (online 2022).",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35819335/",
+   "checked": true
+  },
+  {
+   "n": 2,
+   "text": "Kholinne E and others. The different role of each head of the triceps brachii muscle in elbow extension. Acta Orthopaedica et Traumatologica Turcica 2018;52(3):201.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6136322",
+   "checked": true
+  },
+  {
+   "n": 3,
+   "text": "Stasinaki A-N and others. Triceps brachii muscle strength and architectural adaptations with resistance training exercises at short or long fascicle length. Journal of Functional Morphology and Kinesiology 2018;3(2):28.",
+   "url": "https://www.mdpi.com/2411-5142/3/2/28",
+   "checked": true
+  },
+  {
+   "n": 4,
+   "text": "Attachments: standard anatomy texts (Gray's Anatomy; Neumann, Kinesiology of the Musculoskeletal System).",
+   "url": "",
+   "checked": false
+  }
+ ],
+ "simplified": [
+  "The long head length shown is read off this drawing. It shows the direction and rough size of the effect; it is not a measured value.",
+  "The activation study used elbow extension without a gym load, so the split between heads may differ under a heavy cable.",
+  "The shoulder blade is a sketch. It turns by a fifth of the arm's angle, an approximation of how it follows the arm when seen from the side.",
+  "The lateral head covers the medial head in life; here the medial head is left visible near the elbow.",
+  "The lower activity while lowering is an estimate."
+ ],
+ "swole": {
+  "T03": "overhead",
+  "T02": "side"
+ },
+ "checked": false
+}
