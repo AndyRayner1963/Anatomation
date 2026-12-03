@@ -1,1 +1,1 @@
-window.ANAT_VERSION='0.7.0';
+window.ANAT_VERSION='0.7.1';

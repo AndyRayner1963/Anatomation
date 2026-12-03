@@ -546,7 +546,7 @@
   },
   {
    "n": 2,
-   "text": "Wickham J, Pizzari T, Stansfeld K, Burnside A, Watson L. Quantifying 'normal' shoulder muscle activity during abduction. Journal of Electromyography and Kinesiology 2010;20:212-222. 24 healthy shoulders; surface and fine-wire electrodes in 15 muscles; abduction 0° to 166° with a light dumbbell; supraspinatus onset 0.102 s, middle trapezius 0.019 s and middle deltoid 0.014 s before movement. Abstract read.",
+   "text": "Wickham J, Pizzari T, Stansfeld K, Burnside A, Watson L. Quantifying 'normal' shoulder muscle activity during abduction. Journal of Electromyography and Kinesiology 2010;20:212-222. 24 healthy shoulders; surface and fine-wire electrodes in 15 muscles; abduction 0° to 166° with a light dumbbell; supraspinatus onset 0.102 s, middle trapezius 0.019 s and middle deltoid 0.014 s before movement. Abstract read. Second half of the abstract re-read on PubMed through a browser on 3 December 2026 and consistent with what is said here; the figures quoted are in its first half, which was not re-read.",
    "url": "https://doi.org/10.1016/j.jelekin.2009.06.004",
    "checked": true
   },
@@ -558,7 +558,7 @@
   },
   {
    "n": 4,
-   "text": "Ludewig PM, Phadke V, Braman JP, Hassett DR, Cieminski CJ, LaPrade RF. Motion of the shoulder complex during multiplanar humeral elevation. Journal of Bone and Joint Surgery, American volume 2009;91:378-389. Pins in collarbone, shoulder blade and arm bone, 12 people; collarbone rises, moves back and rotates; shoulder blade turns upwards and tilts back. Abstract read (no figures for upward rotation in it).",
+   "text": "Ludewig PM, Phadke V, Braman JP, Hassett DR, Cieminski CJ, LaPrade RF. Motion of the shoulder complex during multiplanar humeral elevation. Journal of Bone and Joint Surgery, American volume 2009;91:378-389. Pins in collarbone, shoulder blade and arm bone, 12 people; collarbone rises, moves back and rotates; shoulder blade turns upwards and tilts back. Full text read on PubMed Central through a browser on 3 December 2026: as the arm was raised overhead the collarbone moved back 16° (23° to 39°), rose 6° (11° to 17°) and rotated backwards 31°; the shoulder blade turned upwards 39° on the trunk (11° to 50°), of which 11° (5° to 16°) was at its joint with the collarbone.",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2657311/",
    "checked": true
   },
@@ -596,8 +596,8 @@
  "simplified": [
   "Everything moves in the plane of the page. In life the arm is usually lifted a little forward of it, in the plane of the shoulder blade; the drawing flattens that.",
   "The shoulder blade turns by a rule: hardly at all in the first 25° to 30°, then 0.4° for each degree of arm lift, about 26° with the arm level. This follows the pattern measured in [3], which was in the plane of the shoulder blade, not straight out to the side. Its tilting back and turning outwards [3] are left out.",
-  "The collarbone's outer end rises about 0.3° for each degree the shoulder blade turns (about 7° with the arm level). The figures read range from about 10° [3] to about 30° (Inman, as reported in [3]) over the whole lift; its movement backwards is left out.",
-  "With the arm level, the head of the upper arm bone is drawn about 3 cm higher on the page than with the arm at the side: about 1.7 cm from the rise of the collarbone's outer end and about 1.4 cm from the turn of the shoulder blade. This follows from the collarbone and shoulder-blade angles drawn, with the collarbone's length kept; it is not a measured figure.",
+  "The collarbone rises about 0.15° for each degree the shoulder blade turns, the ratio measured with pins in the bones of 12 people (about 6° of collarbone rise for 39° of shoulder-blade turn) [4]; that is about 4° with the arm level. The figures read range from about 10° [3] to about 30° (Inman, as reported in [3]) over the whole lift; its movement backwards is left out.",
+  "With the arm level, the head of the upper arm bone is drawn about 2.3 cm higher on the page than with the arm at the side: about 0.9 cm from the rise of the collarbone's outer end and about 1.4 cm from the turn of the shoulder blade. This follows from the collarbone and shoulder-blade angles drawn, with the collarbone's length kept; it is not a measured figure.",
   "The arm bone also turns outwards on its long axis as it rises, which helps it clear the acromion. That turn is out of the page and is not shown; the tendon of supraspinatus is simply drawn over the top of the head.",
   "The shoulder blade, supraspinatus and both parts of trapezius lie behind the rib cage or on the back of the body. They are drawn as if seen through it, in their projected positions. The lower corner of the shoulder blade is drawn kept within the side of the chest, because in life it slides round the curved chest wall.",
   "Deltoid parts and serratus slips are drawn as flat fans. Their thickening as they shorten comes from a constant-area rule in the drawing, not from measurement.",

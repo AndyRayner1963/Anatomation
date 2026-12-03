@@ -19,7 +19,7 @@
   "The heel lands slightly tilted in, then tilts out as the foot takes weight [4][9]. Tibialis posterior (red) runs behind the inside ankle bone, on the inside of the tilt axis, so its pull tilts the heel in. Its first burst of activity [1] brakes the outward tilt. The inside view cannot show that tilt; this one can.",
   "The heel stays tilted out through mid-stance and only starts back towards inversion when the heel lifts [4]. Across the whole step the heel moves through about 11° relative to the shin in a small bone-pin study [5]. A larger study of 100 people, with zero taken as the heel's position in relaxed standing, measured 4° in at heel strike, at most about 4° out, and 7° in at toe-off [9].",
   "Peroneus longus (green) runs behind the outside ankle bone, on the outside of the axis, so it tilts the heel out: it is tibialis posterior's opponent. It is active as the foot takes weight and again from mid-stance to push-off [2]. Its tendon then runs under the sole to the base of the big toe's long bone (the first metatarsal), which this view cannot show.",
-  "The calf and Achilles tendon (amber) run down the middle and are drawn on the tilt axis: in the one study read its leverage about it was small and acted to bring the heel back towards the middle [8]. Its main work is pushing off, in the inside view."
+  "The calf and Achilles tendon (amber) run down the middle and are drawn on the tilt axis: the two studies read disagree about which way its small leverage about that axis acts [8][11], so no pull to either side is shown. Its main work is pushing off, in the inside view."
  ],
  "structures": [
   {
@@ -396,7 +396,7 @@
    "stance": true,
    "joints": "Heel reaches its most tilted-out, about 4°, at about 24% of the step, and stays near it. Shin passing over the foot.",
    "active": "Tibialis posterior and peroneus longus both working, holding the heel between them. Calf controlling the shin.",
-   "cite": "[1] [2] [3]; eversion held until heel rise [4]. Peak tilt out 3.9° (3.3° to 4.7°) [9], smaller than the 6° to 9° quoted from earlier studies by [4]. Peak at about 38% of stance, from the abstract of [4] as seen by the manager in a search extract, not read by this builder."
+   "cite": "[1] [2] [3]; eversion held until heel rise [4]. Peak tilt out 3.9° (3.3° to 4.7°) [9], smaller than the 6° to 9° quoted from earlier studies by [4]. Peak at about 38% of stance, from a search extract of the abstract of another paper by McPoil and Cornwall (not [4]), not read."
   },
   {
    "from": 31,
@@ -509,13 +509,19 @@
    "text": "Jeon and Cho (authors' initials not captured). International Journal of Environmental Research and Public Health 2020, PubMed Central PMC7663129. Title, volume and pages not captured. Read through a page-fetch tool, which returns a summary of the page, in the phase 9 source check. 90 healthy adults aged 19 to 29, barefoot on a pressure mat at a comfortable pace (129 cm/s). Position across the foot as a percentage of foot width from the line from the heel's centre to the toe (plus = outer side): 2.2% to the inner side at first contact; 3.6%, 5.6% and 8.1% to the outer side up to foot flat; 6.0% to the inner side in late push-off, at about 71% of foot length from the heel. Sideways travel about 16 mm in late push-off, least (about 3.6 mm) during foot flat. Events as a percentage of stance: midfoot on the floor 8.8%, foot flat 40.9%, heel off 59.3%, midfoot off 87.0%. No end point given.",
    "url": "",
    "checked": true
+  },
+  {
+   "n": 11,
+   "text": "Lee SSM, Piazza SJ. Inversion-eversion moment arms of gastrocnemius and tibialis anterior measured in vivo. Journal of Biomechanics 2008;41(16):3366-3370. Ultrasound in ten healthy people. With the foot tilted out, the outer head of the calf muscle had leverage to tilt it further out and the inner head a slight leverage to tilt it in; from neutral to 20° tilted in, the leverage of both heads to tilt it in grew; in neutral the inner head's inward leverage was the larger. Abstract read on PubMed through a browser on 3 December 2026.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19019375/",
+   "checked": true
   }
  ],
  "simplified": [
-  "Heel tilt is drawn at twice its real size so that it shows on a phone; the readout gives the real size. Zero is the heel's position in relaxed standing. The values drawn follow the larger measured study [9]: 4° in at heel strike, about 4° out at about 24% of the step, 7° in at toe-off. That study also found the heel most tilted in, 8.9°, during stance; the curve drawn does not reach that. Earlier studies quoted by [4] found 6° to 9° out at most, and a small bone-pin study [5] about 11° in all; this larger study measured a smaller peak. The timing of the peak, about 38% of stance, is from the abstract of [4] as seen by the manager in a search extract. The swing values are from memory.",
+  "Heel tilt is drawn at twice its real size so that it shows on a phone; the readout gives the real size. Zero is the heel's position in relaxed standing. The values drawn follow the larger measured study [9]: 4° in at heel strike, about 4° out at about 24% of the step, 7° in at toe-off. That study also found the heel most tilted in, 8.9°, during stance; the curve drawn does not reach that. Earlier studies quoted by [4] found 6° to 9° out at most, and a small bone-pin study [5] about 11° in all; this larger study measured a smaller peak. The timing of the peak, about 38% of stance, is from a search extract of the abstract of another paper by McPoil and Cornwall, which was not read; it is not in [4]. The swing values are from memory.",
   "Heel lift is drawn at a quarter of its real size. It is worked out from the inside view's foot angle, not measured from behind, and the heights in swing are rough.",
   "The heel bone tilts about one fixed point under the talus. The real subtalar axis is oblique, and part of the measured tilt happens at the ankle joint itself [5]; here the talus moves with the shin.",
-  "The Achilles tendon is drawn on the tilt axis. In the one study read, in donated legs, its leverage about this axis was small and acted to bring the heel back towards the middle [8]; a study in living people was not read.",
+  "The Achilles tendon is drawn on the tilt axis. The two studies read disagree: in donated legs its leverage about this axis was small and acted to bring the heel back towards the middle [8]; in living people both heads of the calf muscle tilted the heel further in once it was tilted in [11].",
   "The shin is drawn upright. Its small side-to-side lean in walking was not checked and is not drawn.",
   "Peroneus longus activity: present in both the loading phase and from mid-stance to push-off, at 37% and 39% of maximum voluntary effort in normal-arched feet [2]. The shape of the curve within those phases, and the late peak, are from memory.",
   "Peroneus brevis is left out: the checked study did not record it, so nothing here separates its timing from longus.",

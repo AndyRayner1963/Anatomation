@@ -22,10 +22,9 @@
               pose.rhythm [start, ratio] changes the 25 and the 0.4.
               The joint between the arm bone and the socket (glenohumeral joint) takes the rest: arm - blade.
               The shoulder girdle is a chain of two rigid bones: the collarbone (13.85 cm, breastbone end to the
-              joint with the acromion) turns up about its breastbone end by 0.28 degrees for each degree of
-              blade, and the shoulder blade, hung from the collarbone's outer end, turns by blade about that
-              joint.  0.28 is the ratio that makes the blade turn, for small angles, about a point on the line of
-              the collarbone 3.9 cm in from its outer end.  No other shift is added (except pose.lift).  So the
+              joint with the acromion) turns up about its breastbone end by 0.15 degrees for each degree of
+              blade (the ratio measured with bone pins, Ludewig and others 2009), and the shoulder blade, hung
+              from the collarbone's outer end, turns by blade about that joint.  No other shift is added (except pose.lift).  So the
               head of the arm bone rises, from arm 0: about 3.1 cm at arm 90 (blade 26: 1.7 cm from the collarbone,
               1.4 cm from the blade's turn), about 7.5 cm at arm 165 (blade 56: 3.7 and 3.8 cm).
               (Before phase 9 the blade turned about that fixed point, which shortened the collarbone by up to
@@ -160,9 +159,11 @@ var U=window.ANAT,s=U.s,rad=U.rad,deg=U.deg,sm=U.sm,mixP=U.mixP,f1=U.f1,mkTrack=
 var LH=31,LF=25,RH=2.4,FC=LF+3.8,FR=3.4;
 /* Rest positions on the body, cm from the sternal notch; x to the viewer's right (the person's left), y down. */
 var SCJ=[-1.8,0.3],ACJ=[-15.6,-0.9],H0=[-17.6,3.9],PIV=[-11.7,-0.65];
-/* the collarbone turns up KCL degrees for each degree the shoulder blade turns: the ratio that makes the shoulder blade
-   turn, for small angles, about PIV, a point on the line of the collarbone 3.9 cm in from its outer end (0.28) */
-var KCL=Math.hypot(ACJ[0]-PIV[0],ACJ[1]-PIV[1])/Math.hypot(ACJ[0]-SCJ[0],ACJ[1]-SCJ[1]);
+/* the collarbone turns up KCL degrees for each degree the shoulder blade turns.  0.15 is the measured ratio: with pins
+   in the bones of 12 people, the collarbone rose 6 degrees (11 to 17) while the shoulder blade turned up 39 degrees
+   (11 to 50) on the trunk as the arm was raised overhead (Ludewig and others 2009).  It was 0.28 until version 0.7.0,
+   a ratio chosen to make the blade turn about a point on the collarbone, which no source supported. */
+var KCL=0.15;
 var SCAP=[[-16.3,2.0,0],[-13.6,1.5,0],[-12.4,1.1,0],[-8.4,-0.9,0],[-7.3,2.4,0],[-7.2,4.7,0],[-7.5,9,1],[-8.3,13.4,1],[-9.4,16.8,1],[-11.2,14,1],[-13.2,10.4,1],[-14.8,7.8,0],[-15.5,6.4,0],[-15.6,5.6,0]];
 var ACRO=[[-15.0,-1.5],[-17.6,-1.75],[-19.7,-1.1],[-20.7,0.05],[-20.1,0.7],[-17.6,0.55],[-15.3,0.25]];
 var RIBS=[[1.4,-8.6,5.0],[4.2,-11.2,5.2],[7.0,-12.6,5.6],[9.6,-13.5,6.0],[12.0,-14.0,6.4],[14.2,-14.2,6.8],[16.2,-14.2,7.0]];
