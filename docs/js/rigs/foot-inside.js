@@ -11,7 +11,12 @@
                 walk:  one step of walking, as in Walking: One Step of One Foot.  Heel contact, foot flat, heel lift
                        about the big-toe joint (heel off at 31%, toe off at 62% are built in), swing with the ground
                        scrolling.  Floor-force arrow from grf and cop.  Arch marker shown up to 60%.
-                stand: the foot stays on the floor on heel and ball.  The arch track lowers or raises the arch; the
+                stand: the foot stays on the floor on heel and ball.  The heel block does not turn: its underside stays
+                       on the floor.  The arch movement is taken by the 'fore' block, turning about the first
+                       metatarsal head on the floor (which slides a little), and by the talus, drawn in its own
+                       group in stand families and turning on the heel bone so that its head follows the navicular;
+                       the shin sits on the talus.  The navicular's drawn change in height is the same as in the
+                       one-block model of walk mode.  The arch track lowers or raises the arch; the
                        toe track bends the big toe up while the rest of the foot stays down; the heel track raises
                        the heel, the foot turning about the big-toe joint with the toes flat (as in walking after
                        heel lift).  The shin keeps the angle of the lean track (default upright), so the ankle
@@ -115,7 +120,11 @@ function footRig(svg,A,opt){
    hal:['M296,319C302,316 310,318 318,323C324,326 329,329 330,334C330,340 325,342 320,341C312,340 304,338 298,336C293,333 293,324 296,319Z',
         'M331,330C338,329 346,332 351,337C353,341 351,345 346,345C340,345 334,343 331,341C329,338 329,333 331,330Z']
   };
-  for(k in B)B[k].forEach(function(d){s('path',{d:d},seg[k]);});
+  /* Stand families: the talus gets its own group ('tal'), so that the arch can move while the heel bone stays on the
+     floor.  Other families keep it in 'rear', unchanged. */
+  var split=modes.indexOf('stand')>=0;
+  if(split){seg.tal=s('g',{fill:'#e6e4df',stroke:'#98958e','stroke-width':1.3,'stroke-linejoin':'round'});svg.insertBefore(seg.tal,seg.fore);}
+  for(k in B)B[k].forEach(function(d,i){s('path',{d:d},split&&k==='rear'&&i===1?seg.tal:seg[k]);});
   /* the outside ankle bone (fibula's lower end), on the far side: dashed outline, drawn only with the peroneals */
   if(want.peroneals)s('path',{d:'M94,236C93,252 94,270 98,282C101,290 108,293 113,289C118,282 119,268 117,252C116,244 112,236 106,232',fill:'none','stroke-dasharray':'3 2.5','stroke-width':1.1},seg.shank);
   var gTP=want.tib_post?s('g',{},svg):null,tp=gTP?musclePair(gTP,col.tib_post):null,tpSlips=gTP?s('path',{fill:'none','stroke-width':1.7,'stroke-linecap':'round',opacity:0.85},gTP):null;
@@ -180,16 +189,18 @@ function footRig(svg,A,opt){
 
   /* stand and hinge: the frames of the four blocks in the picture */
   function otherM(t,p,mode){
-    var dV=tr('arch',t)*(p.archScale==null?EX:p.archScale),Tf=rotM(R.M,rad(-dV)),toe=tr('toe',t),W,Th,an,anR,heel=0,toeR;
+    var dV=tr('arch',t)*(p.archScale==null?EX:p.archScale),Tf=rotM(R.M,rad(-dV)),toe=tr('toe',t),W,Wt=null,Th,an,anR,heel=0,toeR;
     if(mode==='stand'){
-      var Fc=ap(Tf,R.Fc),aflat=-Math.atan2(Fc[1]-R.Hc[1],Fc[0]-R.Hc[0]),W0=mulM(trM(Xh-R.Hc[0],G-R.Hc[1]),rotM(R.Hc,aflat)),MH0=ap(mulM(W0,Tf),R.MH);
-      heel=tr('heel',t);W=mulM(rotM(MH0,rad(heel)),W0);Th=mulM(Tf,rotM(R.MH,rad(-(deg(aflat)-dV+heel+toe))));
-      an=tr('lean',t)-deg(aflat)-heel;toeR=heel+toe;anR=tr('lean',t)-heel;
+      var ch=chain(dV),W0=trM(Xh-R.Hc[0],G-R.Hc[1]),MH0=ap(mulM(W0,ch.Tf),R.MH);Tf=ch.Tf;
+      heel=tr('heel',t);W=mulM(rotM(MH0,rad(heel)),W0);Th=mulM(ch.Tf,rotM(R.MH,rad(-(deg(ch.th)+heel+toe))));
+      Wt=mulM(W,ch.Tt);an=tr('lean',t)-heel-deg(ch.b);toeR=heel+toe;anR=tr('lean',t)-heel;
     }else{
       an=tr('ankle',t);W=mulM(trM((p.ax==null?138:p.ax)-R.A[0],(p.ay==null?100:p.ay)-R.A[1]),rotM(R.A,rad(-an)));Th=mulM(Tf,rotM(R.MH,rad(-toe)));toeR=toe;anR=an;
     }
     var Ts=rotM(R.A,rad(an));
-    return {M:{rear:W,fore:mulM(W,Tf),hal:mulM(W,Th),shank:mulM(W,Ts),mid:mulM(W,rotM(R.A,rad(an/2)))},an:anR,heel:heel,toe:toeR,stand:mode==='stand'};
+    var Wb=Wt||W,Mo={rear:W,fore:mulM(W,Tf),hal:mulM(W,Th),shank:mulM(Wb,Ts),mid:mulM(Wb,rotM(R.A,rad(an/2)))};
+    if(Wt)Mo.tal=Wt;
+    return {M:Mo,an:anR,heel:heel,toe:toeR,stand:mode==='stand'};
   }
   var REST={};(function(){var I=[1,0,0,1,0,0];function P(fr,x,y){return [x,y];}
     var ex={tib_post:[[99,-110],[99,30],[100,130],[102,200],[105,236],[108,258],[114,278],[134,290],[158,295],[178,297]],achilles:[[77,-110],[78,30],[79,125],[80,185],[79,236],[69,306]]};
@@ -198,6 +209,19 @@ function footRig(svg,A,opt){
   /* navicular height above the line from the heel bone to the first metatarsal head, mm, with the arch at real size a */
   function navH(a){var Tf=rotM(R.M,rad(-a)),c=ap(Tf,[286,339]),n=ap(Tf,R.NT),q=[96,333],ux=c[0]-q[0],uy=c[1]-q[1];return Math.abs((n[0]-q[0])*uy-(n[1]-q[1])*ux)/Math.hypot(ux,uy);}
   var NAV0=navH(0);
+  /* stand: the arch moves with the heel bone still on the floor.  The block of navicular, cuneiform and first
+     metatarsal turns by th about the first metatarsal head on the floor (R.Fc), which may slide a little along the
+     floor (s); the talus turns by b about the back of its lower surface, where it sits on the heel bone (PT), so that
+     its head stays against the navicular (R.M).  th is chosen so that the navicular's height above the line from the
+     heel bone to the first metatarsal head changes exactly as in the one-block model (navH): the drawn change is the
+     same as before, but the heel bone no longer turns.  The shin sits on the talus. */
+  var PT=[108,284],TR=Math.hypot(R.M[0]-PT[0],R.M[1]-PT[1]),TA=Math.atan2(R.M[1]-PT[1],R.M[0]-PT[0]),chainC={},nC=0;
+  function chainAt(th){var Tr=rotM(R.Fc,th),m=ap(Tr,R.M),q=Math.max(-1,Math.min(1,(m[1]-PT[1])/TR)),b=Math.asin(q)-TA,sx=PT[0]+TR*Math.cos(TA+b)-m[0];
+    var Tf=mulM(trM(sx,0),Tr),n=ap(Tf,R.NT),c=ap(Tf,[286,339]),a=[96,333],ux=c[0]-a[0],uy=c[1]-a[1];
+    return {Tf:Tf,Tt:rotM(PT,b),th:th,b:b,h:Math.abs((n[0]-a[0])*uy-(n[1]-a[1])*ux)/Math.hypot(ux,uy)};}
+  function chain(dV){var key=dV.toFixed(4);if(chainC[key])return chainC[key];
+    var target=navH(dV),lo=-0.5,hi=0.5,i,m;for(i=0;i<44;i++){m=(lo+hi)/2;if(chainAt(m).h>target)hi=m;else lo=m;}
+    var r=chainAt((lo+hi)/2);if(++nC>4000){chainC={};nC=0;}chainC[key]=r;return r;}
   function actOf(id,t,gain){var x=want[id],c=x&&act[(curP.act&&curP.act[id])||x.act];if(!c)return 0;var a=c(t);return gain[id]==null?a:Math.min(1,a*gain[id]);}
 
   function update(t,vi){
@@ -210,12 +234,12 @@ function footRig(svg,A,opt){
       W=mulM(trM(0,(G-20*Math.sin(Math.PI*s0))-low),W);scroll=-1200*s0;}
     M={rear:W,fore:mulM(W,Lc.Tf),hal:mulM(W,Lc.Th),shank:mulM(W,Lc.Ts)};
     }else{om=otherM(t,p,mode);M=om.M;}
-    for(var n in seg)seg[n].setAttribute('transform',mstr(M[n]));
+    for(var n in seg)seg[n].setAttribute('transform',mstr(M[n]||M.fore));
     if(!walk&&!M.mid)M.mid=M.shank;
     function P(fr,x,y){if(fr==='mid'&&!M.mid)M.mid=mulM(M.rear,rotM(R.A,rad(tr('ankle',t)/2)));return ap(M[fr],[x,y]);}
     var sk=closedSpline(SKIN.map(function(q){return P(q[0],q[1],q[2]);}));skinF.setAttribute('d',sk);skinO.setAttribute('d',sk);
     var aTP=actOf('tib_post',t,gain),aPF=actOf('plantar_fascia',t,gain),aAT=actOf('achilles',t,gain),out={act:{},read:{}};
-    var ank=P('rear',120,264),Lb=function(id){return walk?undefined:REST[id];};
+    var ank=P(M.tal?'tal':'rear',120,264),Lb=function(id){return walk?undefined:REST[id];};
     if(tp){
     var rTP=ribbon([P('shank',99,-110),P('shank',99,30),P('shank',100,130),P('shank',102,200),P('shank',105,236),P('shank',108,258),P('shank',114,278),P('rear',134,290),P('rear',158,295),P('fore',178,297)],{tp:10,td:150,wt:2.6,wb:9,n:44,Lb0:Lb('tib_post')});tp.set(rTP,aTP);
     var nt0=P('fore',178,297);tpSlips.setAttribute('d','M'+f1(nt0)+'L'+f1(P('fore',204,304))+'M'+f1(nt0)+'L'+f1(P('fore',226,307))+'M'+f1(P('rear',150,296))+'L'+f1(P('rear',140,303)));

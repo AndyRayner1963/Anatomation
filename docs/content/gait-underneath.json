@@ -13,9 +13,9 @@
  "thumbAt": 40,
  "loopSeconds": 7,
  "view": "Sole of the left foot from underneath.",
- "brief": "The same step from underneath. The black dot shows where the floor presses, from the outer heel to the big toe. Tibialis posterior (red) and peroneus longus (green) cross under the midfoot.",
+ "brief": "The same step from underneath. The black dot shows where the floor presses, from the heel to the big toe. Tibialis posterior (red) and peroneus longus (green) cross under the midfoot.",
  "summary": [
-  "Seen from underneath, the black dot is the centre of pressure: the one point where the floor's push on the foot can be said to act. It starts under the heel, a little to the outside, runs forward along the outer side of the midfoot, slows under the ball of the foot and moves inward across it, and leaves the floor under the big toe [8][9]. The ball of the foot is the row of heads of the five long bones of the forefoot (the metatarsals).",
+  "Seen from underneath, the black dot is the centre of pressure: the one point where the floor's push on the foot can be said to act. It starts under the middle of the heel and runs forward close to the foot's long axis, drifting only a few millimetres to the outer side; it stays within about a centimetre of that axis until the heel lifts [10]. It then crosses to the inner side across the ball of the foot and leaves the floor under the big toe [8][10]. The ball of the foot is the row of heads of the five long bones of the forefoot (the metatarsals).",
   "The grey patches show which parts of the sole are on the floor: the heel first, then the ball of the foot and the toes. The midfoot carries little load [7].",
   "Tibialis posterior (red) comes from behind the inside ankle bone. Its main attachment is the navicular, a bone on the inner side of the midfoot; from there it fans out under the sole to the other midfoot bones and the bases of the middle three metatarsals [1]. Peroneus longus (green) comes along the outer edge, turns under the cuboid (the outer midfoot bone) and crosses the sole to the base of the big toe's metatarsal. So the two tendons cross under the midfoot from opposite sides, and both work through most of stance [1][2].",
   "The plantar fascia (blue) is a sheet of tough tissue under the sole, from the heel bone to the bases of the toes. It lies nearest the skin, so it is drawn see-through. Its tension builds through stance and peaks late, after the heel lifts [3][4].",
@@ -53,31 +53,39 @@
   "copx": [
    [
     0,
-    4
+    2.5
    ],
    [
     8,
     5
    ],
    [
-    20,
-    8
+    16,
+    5
+   ],
+   [
+    25,
+    4
    ],
    [
     31,
-    6
+    1
    ],
    [
-    40,
-    0
+    37,
+    -4
    ],
    [
-    50,
+    42,
     -8
    ],
    [
-    56,
+    50,
     -14
+   ],
+   [
+    56,
+    -17
    ],
    [
     62,
@@ -216,11 +224,7 @@
     0.45
    ],
    [
-    38,
-    0.1
-   ],
-   [
-    44,
+    37,
     0
    ],
    [
@@ -247,10 +251,14 @@
    ],
    [
     40,
-    0.15
+    0.2
    ],
    [
     48,
+    0.1
+   ],
+   [
+    54,
     0
    ],
    [
@@ -503,9 +511,9 @@
    "name": "Heel strike and loading",
    "short": "Load",
    "stance": true,
-   "joints": "Heel on the floor; the sole lowers to the floor. Pressure under the heel, starting a little to the outside of its middle and moving forward.",
+   "joints": "Heel on the floor; the sole lowers to the floor. Pressure under the middle of the heel, moving forward.",
    "active": "Tibialis posterior: first burst. Peroneus longus working on the outside. Fascia lightly tensed. Floor force rises to its first peak.",
-   "cite": "Phase limits [5]; tibialis posterior's two bursts [1][2]; peroneus longus in this phase [2]; floor force [6]; heel load [7], largest just inside the heel print's midline at heel strike. That the centre of pressure starts a little to the outside is the standard account, from memory [9]."
+   "cite": "Phase limits [5]; tibialis posterior's two bursts [1][2]; peroneus longus in this phase [2]; floor force [6]; heel load [7], largest just inside the heel print's midline at heel strike. That the centre of pressure starts on the line from the heel's centre to the toe (2.2% of foot width to the inner side) and then drifts a few millimetres outward, and that the midfoot reaches the floor at about 9% of stance, are measured [10]."
   },
   {
    "from": 12,
@@ -513,9 +521,9 @@
    "name": "Mid-stance",
    "short": "Mid",
    "stance": true,
-   "joints": "Sole flat. Pressure moves forward along the outer side of the midfoot.",
+   "joints": "Sole flat. Pressure moves forward close to the foot's long axis, a few millimetres to the outer side of it.",
    "active": "Heel and ball of the foot carry the load; the outer midfoot only a little. Tibialis posterior and peroneus longus both working, from opposite sides. Fascia tension climbing.",
-   "cite": "Low midfoot load [7]; [1][2][3]. Path along the outer midfoot and its timing from memory [9]."
+   "cite": "Low midfoot load [7]; [1][2][3]. The path's position across the foot (3.6% to 8.1% of foot width to the outer side up to foot flat, with the least sideways travel, about 3.6 mm, during foot flat) [10]; its timing scaled from that study's events as a share of stance."
   },
   {
    "from": 31,
@@ -523,9 +531,9 @@
    "name": "Heel rise",
    "short": "Heel off",
    "stance": true,
-   "joints": "Heel lifts. Pressure reaches the ball of the foot, slows there and moves inward across the metatarsal heads.",
+   "joints": "Heel lifts. Pressure reaches the ball of the foot, slows there and crosses to the inner side of the foot's long axis.",
    "active": "Tibialis posterior at its peak. Peroneus longus working hard. Fascia tension rising to its peak. Second floor-force peak.",
-   "cite": "[2][3][6]; forefoot loading and its variation between people [7]. The inward path across the ball of the foot is from memory [9]."
+   "cite": "[2][3][6]; forefoot loading and its variation between people [7]. The crossing to the inner side after the heel lifts, about 6% of foot width inside the axis in late push-off at about 71% of the foot's length, with about 16 mm of sideways travel, and the heel leaving the floor at about 59% of stance and the midfoot at about 87% [10]."
   },
   {
    "from": 50,
@@ -535,7 +543,7 @@
    "stance": true,
    "joints": "Pressure moves onto the big toe, and the foot leaves the floor from it.",
    "active": "Fascia tension peaks near 1 × body weight, then drops. Muscle activity falling as weight passes to the other foot.",
-   "cite": "Pressure moves to the big toe at the end [8]; fascia [3][4]; [1][2]."
+   "cite": "Pressure moves to the big toe at the end [8]; the study of the path gives no end point [10]; fascia [3][4]; [1][2]."
   },
   {
    "from": 62,
@@ -619,14 +627,20 @@
   },
   {
    "n": 9,
-   "text": "Grundy M, Tosh PA, McLeish RD, Smidt L. An investigation of the centres of pressure under the foot while walking. Journal of Bone and Joint Surgery (British) 1975;57B(1):98. The classic study of the pressure path. Not read this session (the page could not be opened); the path drawn is the standard account, from memory.",
+   "text": "Grundy M, Tosh PA, McLeish RD, Smidt L. An investigation of the centres of pressure under the foot while walking. Journal of Bone and Joint Surgery (British) 1975;57B(1):98. The classic study of the pressure path. Not read (the page could not be opened); nothing drawn rests on it now.",
    "url": "https://doi.org/10.1302/0301-620X.57B1.98",
    "checked": false
+  },
+  {
+   "n": 10,
+   "text": "Jeon and Cho (authors' initials not captured). International Journal of Environmental Research and Public Health 2020, PubMed Central PMC7663129. Title, volume and pages not captured. Read through a page-fetch tool, which returns a summary of the page, in the phase 9 source check. 90 healthy adults aged 19 to 29, barefoot on a pressure mat at a comfortable pace (129 cm/s). Position across the foot as a percentage of foot width from the line from the heel's centre to the toe (plus = outer side): 2.2% to the inner side at first contact; 3.6%, 5.6% and 8.1% to the outer side up to foot flat; 6.0% to the inner side in late push-off, at about 71% of foot length from the heel. Sideways travel about 16 mm in late push-off, least (about 3.6 mm) during foot flat. Events as a percentage of stance: midfoot on the floor 8.8%, foot flat 40.9%, heel off 59.3%, midfoot off 87.0%. No end point given.",
+   "url": "",
+   "checked": true
   }
  ],
  "simplified": [
-  "The pressure path drawn (starting a little to the outside of the heel's middle, along the outer midfoot, inward across the ball of the foot, off under the big toe) is the standard account, from memory [9]; its positions and timings are not measured figures. Of the sources read, one shows only that pressure moves to the big toe at the end [8], and another that the heel's heaviest load at heel strike lies just inside the midline of the heel print [7].",
-  "The strength of each floor-contact patch is from memory, except that the midfoot is kept light: under 15% of body weight in the normal subjects of [7]. In some people the ball of the foot is loaded most under the big toe's metatarsal, in others under the second and third [7]; the patch does not show this.",
+  "The pressure path drawn follows a measured study of 90 young adults walking barefoot [10]: it starts on the line from the heel's centre to the toe, drifts outward by no more than about 8% of the drawn foot's width, stays within about a centimetre of that line until the heel lifts, crosses to the inner side and reaches about 6% inside it in late push-off. Foot width is taken as the drawn foot's widest part, about 95 mm, and the line as running from the heel's centre to the second toe; the study's events are scaled to stance lasting 62% of the loop. That the path ends under the big toe rests on [8]; the study gives no end point. Between its measured points the path's shape is smoothed by eye.",
+  "The strength of each floor-contact patch is from memory, except that the midfoot is kept light, under 15% of body weight in the normal subjects of [7], and that the heel leaves the floor at about 37% of the loop and the midfoot at about 54%, scaled from [10]. In some people the ball of the foot is loaded most under the big toe's metatarsal, in others under the second and third [7]; the patch does not show this.",
   "Layering: nearest the skin the plantar fascia, deeper the tendons, deepest the bones. The fascia is drawn see-through so that the rest can be seen. It is shown as one sheet with five slips, the central band strongest; its exact width and its outer band are from memory.",
   "Tibialis posterior's attachments: the navicular first, then the other tarsal bones and the middle three metatarsals [1]. That the tarsal slips go to the three cuneiforms, the cuboid and the inner shelf of the heel bone is standard textbook anatomy, from memory; a slip to a short muscle of the big toe is not drawn.",
   "The course and attachments of peroneus longus are standard textbook anatomy, from memory. Its activity curve is copied from the view from behind; its shape within each phase is from memory.",

@@ -16,10 +16,10 @@
  "brief": "The same step as the inside view, seen from behind. As the foot takes weight the heel tilts outward and tibialis posterior (red) brakes it; the peroneals (green) work on the outside.",
  "summary": [
   "Seen from behind, the heel bone tilts under the shin at the subtalar joint, the joint just below the ankle. Tilting out is eversion, part of pronation (the foot rolling in); tilting in is inversion, part of supination.",
-  "The heel lands slightly tilted in, then tilts out as the foot takes weight [4]. Tibialis posterior (red) runs behind the inside ankle bone, on the inside of the tilt axis, so its pull tilts the heel in. Its first burst of activity [1] brakes the outward tilt. The inside view cannot show that tilt; this one can.",
-  "The heel stays tilted out through mid-stance and only starts back towards inversion when the heel lifts [4]. Across the whole step the heel moves through about 11° relative to the shin [5].",
+  "The heel lands slightly tilted in, then tilts out as the foot takes weight [4][9]. Tibialis posterior (red) runs behind the inside ankle bone, on the inside of the tilt axis, so its pull tilts the heel in. Its first burst of activity [1] brakes the outward tilt. The inside view cannot show that tilt; this one can.",
+  "The heel stays tilted out through mid-stance and only starts back towards inversion when the heel lifts [4]. Across the whole step the heel moves through about 11° relative to the shin in a small bone-pin study [5]. A larger study of 100 people, with zero taken as the heel's position in relaxed standing, measured 4° in at heel strike, at most about 4° out, and 7° in at toe-off [9].",
   "Peroneus longus (green) runs behind the outside ankle bone, on the outside of the axis, so it tilts the heel out: it is tibialis posterior's opponent. It is active as the foot takes weight and again from mid-stance to push-off [2]. Its tendon then runs under the sole to the base of the big toe's long bone (the first metatarsal), which this view cannot show.",
-  "The calf and Achilles tendon (amber) run down the middle, close to the axis. Their main work is pushing off, in the inside view."
+  "The calf and Achilles tendon (amber) run down the middle and are drawn on the tilt axis: in the one study read its leverage about it was small and acted to bring the heel back towards the middle [8]. Its main work is pushing off, in the inside view."
  ],
  "structures": [
   {
@@ -62,35 +62,39 @@
   "tilt": [
    [
     0,
-    -3
+    -4
    ],
    [
     6,
-    0
-   ],
-   [
-    12,
-    3.5
-   ],
-   [
-    20,
-    6
-   ],
-   [
-    31,
-    5.5
-   ],
-   [
-    42,
-    2
-   ],
-   [
-    50,
     -1
    ],
    [
+    12,
+    2.5
+   ],
+   [
+    24,
+    4
+   ],
+   [
+    31,
+    3.6
+   ],
+   [
+    42,
+    0.5
+   ],
+   [
+    50,
+    -3
+   ],
+   [
+    56,
+    -5.5
+   ],
+   [
     62,
-    -4
+    -7
    ],
    [
     75,
@@ -102,7 +106,7 @@
    ],
    [
     100,
-    -3
+    -4
    ]
   ],
   "lift": [
@@ -188,23 +192,31 @@
   "cop": [
    [
     0,
-    -10
+    0
    ],
    [
     8,
+    -3.3
+   ],
+   [
+    24,
+    -7.5
+   ],
+   [
+    32,
     -6
    ],
    [
-    20,
-    -1
+    38,
+    -2.5
    ],
    [
-    31,
-    2
+    42,
+    0
    ],
    [
     50,
-    7
+    5.7
    ],
    [
     62,
@@ -212,7 +224,7 @@
    ],
    [
     100,
-    -10
+    0
    ]
   ]
  },
@@ -351,7 +363,7 @@
  "readoutLabels": {
   "heel": "Heel tilt"
  },
- "stageNote": "Solid line: back of the heel. Dashed line: the shin's line, zero tilt. Heel tilt is drawn at twice its real size and heel lift at a quarter.",
+ "stageNote": "Solid line: back of the heel. Dashed line: the shin's line, zero tilt (the heel's position in relaxed standing). Heel tilt is drawn at twice its real size and heel lift at a quarter.",
  "evidence": {
   "claim": "Why this view, and what it cannot show",
   "for": [
@@ -372,9 +384,9 @@
    "name": "Heel strike and loading",
    "short": "Load",
    "stance": true,
-   "joints": "Ankle about 5° to 10° foot-down. Heel lands tilted in about 3° and tilts out as weight comes on.",
-   "active": "Tibialis posterior: first burst, braking the heel's outward tilt. Peroneus longus active on the outside. Floor force rises to its first peak, under the outer edge of the heel at first.",
-   "cite": "Phase limits [3]; heel inverted at strike, then everting [4]; two-burst pattern of tibialis posterior [1]; peroneus longus active in this phase, 37% of maximum in normal arches [2]; floor force [6]. That the first burst brakes the outward tilt is the standard account, from memory; the angles drawn are from memory."
+   "joints": "Ankle about 5° to 10° foot-down. Heel lands tilted in about 4° and tilts out as weight comes on.",
+   "active": "Tibialis posterior: first burst, braking the heel's outward tilt. Peroneus longus active on the outside. Floor force rises to its first peak, under the middle of the heel at first, then drifting a few millimetres outward.",
+   "cite": "Phase limits [3]; heel inverted at strike, then everting [4]; 4.0° in at heel strike (95% confidence interval 3.2° to 4.8°) [9]; two-burst pattern of tibialis posterior [1]; peroneus longus active in this phase, 37% of maximum in normal arches [2]; floor force [6]; where it acts across the foot, on the line from the heel's centre to the toe at first contact, then a few millimetres to the outer side [10]. That the first burst brakes the outward tilt is the standard account, from memory."
   },
   {
    "from": 12,
@@ -382,9 +394,9 @@
    "name": "Mid-stance",
    "short": "Mid",
    "stance": true,
-   "joints": "Heel near its most tilted-out, about 6°, and stays there. Shin passing over the foot.",
+   "joints": "Heel reaches its most tilted-out, about 4°, at about 24% of the step, and stays near it. Shin passing over the foot.",
    "active": "Tibialis posterior and peroneus longus both working, holding the heel between them. Calf controlling the shin.",
-   "cite": "[1] [2] [3]; eversion held until heel rise [4]. Peak size and timing from memory, within the 6° to 9° quoted by [4]."
+   "cite": "[1] [2] [3]; eversion held until heel rise [4]. Peak tilt out 3.9° (3.3° to 4.7°) [9], smaller than the 6° to 9° quoted from earlier studies by [4]. Peak at about 38% of stance, from the abstract of [4] as seen by the manager in a search extract, not read by this builder."
   },
   {
    "from": 31,
@@ -394,7 +406,7 @@
    "stance": true,
    "joints": "Heel lifts. The heel starts back towards tilting in.",
    "active": "Tibialis posterior at its peak [2]. Peroneus longus working hard on the outside. Calf at its peak.",
-   "cite": "[2]; reinversion with heel rise [4]; heel height worked out from the inside view. Peroneal peak timing from memory."
+   "cite": "[2]; reinversion with heel rise [4]; heel height worked out from the inside view. Peroneal peak timing from memory. The floor force crossing to the inner side after the heel lifts [10]."
   },
   {
    "from": 50,
@@ -402,9 +414,9 @@
    "name": "Push-off",
    "short": "Push",
    "stance": true,
-   "joints": "Heel high, tilted in about 4°. Toes still on the floor.",
+   "joints": "Heel high, tilted in about 7°. Toes still on the floor.",
    "active": "Activity falling as weight passes to the other foot.",
-   "cite": "[1] [2] [3]; tilt range about 11° in all [5]. Toe-off angle from memory."
+   "cite": "[1] [2] [3]; tilt range about 11° in all [5]; 6.8° in at toe-off (5.5° to 8.1°) [9]."
   },
   {
    "from": 62,
@@ -479,16 +491,35 @@
    "text": "Youberg LD, Cornwall MW, McPoil TG, Hannon PR. The amount of rearfoot motion used during the stance phase of walking. Journal of the American Podiatric Medical Association 2005;95(4):376-382. 40 adults; walking used 68.1% of the passive eversion range and 13.2% of the passive inversion range. Abstract read.",
    "url": "https://experts.nau.edu/en/publications/the-amount-of-rearfoot-motion-used-during-the-stance-phase-of-wal/",
    "checked": true
+  },
+  {
+   "n": 8,
+   "text": "Klein P, Mattys S, Rooze M. Moment arm length variations of selected muscles acting on talocrural and subtalar joints during movement: an in vitro study. Journal of Biomechanics 1996;29(1):21-30. Ten donated legs. Abstract re-read through a page-fetch tool, which returns a summary of the page, by a research agent in the phase 9 source check: the calf's small lever about the heel's tilt axis tilted the heel inwards when the heel was tilted out, and outwards when it was tilted in.",
+   "url": "https://doi.org/10.1016/0021-9290(95)00025-9",
+   "checked": true
+  },
+  {
+   "n": 9,
+   "text": "Nester CJ, Jarvis HL, Jones RK, Bowden PD, Liu A. Movement of the human foot in 100 pain free individuals aged 18 to 45: implications for understanding normal foot function. Journal of Foot and Ankle Research 2014;7:51, Table 1. Read through a page-fetch tool, which returns a summary of the page, in the phase 9 source check. Barefoot walking, skin markers; heel relative to the leg, zero in relaxed standing: 4.0° in at heel strike (95% confidence interval 3.2 to 4.8); peak tilt out 3.9° (3.3 to 4.7); 6.8° in at toe-off (5.5 to 8.1); most tilted in during stance 8.9°.",
+   "url": "",
+   "checked": true
+  },
+  {
+   "n": 10,
+   "text": "Jeon and Cho (authors' initials not captured). International Journal of Environmental Research and Public Health 2020, PubMed Central PMC7663129. Title, volume and pages not captured. Read through a page-fetch tool, which returns a summary of the page, in the phase 9 source check. 90 healthy adults aged 19 to 29, barefoot on a pressure mat at a comfortable pace (129 cm/s). Position across the foot as a percentage of foot width from the line from the heel's centre to the toe (plus = outer side): 2.2% to the inner side at first contact; 3.6%, 5.6% and 8.1% to the outer side up to foot flat; 6.0% to the inner side in late push-off, at about 71% of foot length from the heel. Sideways travel about 16 mm in late push-off, least (about 3.6 mm) during foot flat. Events as a percentage of stance: midfoot on the floor 8.8%, foot flat 40.9%, heel off 59.3%, midfoot off 87.0%. No end point given.",
+   "url": "",
+   "checked": true
   }
  ],
  "simplified": [
-  "Heel tilt is drawn at twice its real size so that it shows on a phone; the readout gives the real size. The curve's shape follows the checked sources (tilted in at heel strike, tilting out as weight comes on, back towards inversion from heel lift [4], about 11° in all [5]). The exact values drawn (3° in at heel strike, 6° out at about 20% of the step, 4° in at toe-off) and the swing values are from memory.",
+  "Heel tilt is drawn at twice its real size so that it shows on a phone; the readout gives the real size. Zero is the heel's position in relaxed standing. The values drawn follow the larger measured study [9]: 4° in at heel strike, about 4° out at about 24% of the step, 7° in at toe-off. That study also found the heel most tilted in, 8.9°, during stance; the curve drawn does not reach that. Earlier studies quoted by [4] found 6° to 9° out at most, and a small bone-pin study [5] about 11° in all; this larger study measured a smaller peak. The timing of the peak, about 38% of stance, is from the abstract of [4] as seen by the manager in a search extract. The swing values are from memory.",
   "Heel lift is drawn at a quarter of its real size. It is worked out from the inside view's foot angle, not measured from behind, and the heights in swing are rough.",
   "The heel bone tilts about one fixed point under the talus. The real subtalar axis is oblique, and part of the measured tilt happens at the ankle joint itself [5]; here the talus moves with the shin.",
+  "The Achilles tendon is drawn on the tilt axis. In the one study read, in donated legs, its leverage about this axis was small and acted to bring the heel back towards the middle [8]; a study in living people was not read.",
   "The shin is drawn upright. Its small side-to-side lean in walking was not checked and is not drawn.",
   "Peroneus longus activity: present in both the loading phase and from mid-stance to push-off, at 37% and 39% of maximum voluntary effort in normal-arched feet [2]. The shape of the curve within those phases, and the late peak, are from memory.",
   "Peroneus brevis is left out: the checked study did not record it, so nothing here separates its timing from longus.",
-  "Where the floor force acts across the heel (outer edge at heel strike, moving inward) is the standard account, from memory. After the heel lifts, the force is under the front of the foot, hidden behind the heel in this view.",
+  "Where the floor force acts across the foot follows the path drawn in Walking From Underneath, from a measured study [10]: on the line from the heel's centre to the toe at first contact, at most about 7.5 mm (8% of foot width) to the outer side by foot flat, across to the inner side after the heel lifts, about 6 mm inside the line in late push-off. After the heel lifts, the force is under the front of the foot, hidden behind the heel in this view.",
   "Tibialis posterior, calf and floor-force curves are copied from the inside view so that the two agree; see that page's notes."
  ],
  "swole": {},

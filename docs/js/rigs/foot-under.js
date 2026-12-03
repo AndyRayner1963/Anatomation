@@ -40,7 +40,9 @@
                       than 35% colour strength, so that the attachments stay visible when the muscle is quiet; the
                       activity returned (and shown in the bars) is not changed.
      plantar_fascia   plantar fascia: from the underside of the heel bone forward, widening into five slips to the
-                      bases of the toes; the central band drawn strongest.  Fill and band strength follow tension.
+                      bases of the toes; the central band drawn strongest.  Tension is shown by the colour and width
+                      of the outline and bands; the fill and the bands' opacity are capped low so that the bones and
+                      tendons under it stay readable at full tension.
                       Ring at the toe joint of the second toe (central slip).
      peroneus_longus  peroneus longus tendon: arrives along the outer edge (from behind the outside ankle bone),
                       turns under the cuboid and crosses the sole obliquely to the base of the first metatarsal and
@@ -129,7 +131,7 @@ function underRig(svg,A,opt){
   order.forEach(function(id){
     if(id==='plantar_fascia'){
       var g=s('g',{},gM);
-      draw[id]={body:s('path',{'stroke-width':1.2,'stroke-linejoin':'round'},g),bands:s('path',{fill:'none','stroke-linecap':'round'},g),centre:s('path',{fill:'none','stroke-linecap':'round'},g)};
+      draw[id]={body:s('path',{'stroke-linejoin':'round'},g),bands:s('path',{fill:'none','stroke-linecap':'round'},g),centre:s('path',{fill:'none','stroke-linecap':'round'},g)};
       var o=[[-4,20],[-6,60],[-8,110],[-6,150]];
       /* body: from the heel to where the slips separate */
       draw[id].bodyD=U.closedSpline(PL([[-14,16],[-4,13],[8,16],[18,40],[26,90],[30,140],[26,152],[10,156],[-6,158],[-22,156],[-34,150],[-30,120],[-22,70],[-18,36]]));
@@ -185,9 +187,11 @@ function underRig(svg,A,opt){
       var a=Math.min(1,(act[want[id].act]?act[want[id].act](t):0)*(gain[id]==null?1:gain[id])),c=col[id],pale=mixCHex(c,'#f6f5f2',0.66),full=mixC(pale,c,a);
       out.act[id]=a;
       if(id==='plantar_fascia'){var d=draw[id];
-        d.body.setAttribute('fill',full);d.body.setAttribute('fill-opacity',(0.05+0.1*a).toFixed(3));d.body.setAttribute('stroke',mixC(pale,c,0.4+0.6*a));
-        d.bands.setAttribute('stroke',full);d.bands.setAttribute('stroke-width',(2.4+1.8*a).toFixed(2));d.bands.setAttribute('stroke-opacity',(0.55+0.4*a).toFixed(3));
-        d.centre.setAttribute('stroke',full);d.centre.setAttribute('stroke-width',(4+3*a).toFixed(2));d.centre.setAttribute('stroke-opacity',(0.45+0.45*a).toFixed(3));
+        /* Tension shows mainly in the strength of the outline and of thin bands; the fill and the bands' opacity are
+           capped so that the bones and tendons under the fascia stay readable at full tension. */
+        d.body.setAttribute('fill',full);d.body.setAttribute('fill-opacity',(0.04+0.05*a).toFixed(3));d.body.setAttribute('stroke',mixC(pale,c,0.4+0.6*a));d.body.setAttribute('stroke-width',(1.1+1.1*a).toFixed(2));
+        d.bands.setAttribute('stroke',full);d.bands.setAttribute('stroke-width',(1.6+0.9*a).toFixed(2));d.bands.setAttribute('stroke-opacity',(0.5+0.2*a).toFixed(3));
+        d.centre.setAttribute('stroke',full);d.centre.setAttribute('stroke-width',(2.6+1.4*a).toFixed(2));d.centre.setAttribute('stroke-opacity',(0.45+0.2*a).toFixed(3));
         if(rings[id])rings[id].put(P(DEF[id].ring[0],DEF[id].ring[1]));
         return;}
       draw[id].mp.set(R[id],a);draw[id].end.setAttribute('fill',mixC(c,'#000000',0.3));

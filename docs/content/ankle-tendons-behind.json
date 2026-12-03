@@ -17,7 +17,7 @@
   "Seen from behind, the heel bone tilts under the talus (the bone between the ankle bones) at the subtalar joint. Tilting in, the sole turning to face inward, is inversion; tilting out is eversion. The usual range is about 30° in all, roughly twice as much in as out [1].",
   "What a tendon does depends on which side of the tilt axis it passes. Tibialis posterior (red) and the long toe flexors (violet) run behind the inside ankle bone, inside the axis, so they tilt the heel in. Tibialis posterior has the longest lever for this of the muscles measured [2].",
   "Peroneus longus (green) and peroneus brevis (teal) run behind the outside ankle bone, outside the axis, so they tilt the heel out, with levers about as long as tibialis posterior's [2]. Peroneus is the older name; fibularis is the newer one.",
-  "The calf and Achilles tendon (amber) run down the middle, close to the axis. Its lever for tilting is short, and which way it tilts the heel changes with the heel's position [2], so it is drawn nearly at rest here.",
+  "The calf and Achilles tendon (amber) run down the middle and are drawn on the tilt axis. In the one study read its leverage about this axis was small and acted to bring the heel back towards the middle [2]; a study in living people was not read. So it is drawn nearly at rest here.",
   "This view answers which tendons tilt the heel. Which ones lift or point the foot is a different question, about the ankle's hinge, and needs the inside view."
  ],
  "structures": [
@@ -254,7 +254,7 @@
   },
   {
    "n": 2,
-   "text": "Klein P, Mattys S, Rooze M. Moment arm length variations of selected muscles acting on talocrural and subtalar joints during movement: an in vitro study. Journal of Biomechanics 1996;29(1):21-30. Ten specimens. Mean subtalar levers: tibialis posterior about 19 mm (inversion), peroneus longus 21.8 mm and brevis 20.5 mm (eversion), triceps surae about 5 mm, changing role with joint position. Abstract read (in summary; the sign convention was not clear from it).",
+   "text": "Klein P, Mattys S, Rooze M. Moment arm length variations of selected muscles acting on talocrural and subtalar joints during movement: an in vitro study. Journal of Biomechanics 1996;29(1):21-30. Ten specimens. Mean subtalar levers: tibialis posterior about 19 mm (inversion), peroneus longus 21.8 mm and brevis 20.5 mm (eversion), triceps surae about 5 mm, changing role with joint position. Abstract read (in summary). Abstract re-read through a page-fetch tool, which returns a summary of the page, by a research agent in the phase 9 source check: it states that the calf muscle (triceps surae) has an inward-tilting leverage when the heel is tilted out and an outward-tilting leverage when it is tilted in. The sign of the mean figure of about 5 mm was not settled. A study in living people (Lee and Piazza 2008) was not read.",
    "url": "https://doi.org/10.1016/0021-9290(95)00025-9",
    "checked": true
   },
@@ -269,7 +269,7 @@
   "The heel bone tilts about one fixed point under the talus. The real subtalar axis runs obliquely, from the back and outside of the heel forward, upward and inward, so the tilt also turns the foot. Here the talus moves with the shin.",
   "The ranges drawn (20° in, 10° out) split the usual total of about 30° in the usual two-to-one ratio [1]; they are not measured values for any one person.",
   "Activity levels are illustrative: which group works follows the tendons' levers [2], but how hard each works was not checked.",
-  "The Achilles tendon is drawn nearly at rest. Its effect on the tilt is small and changes with the heel's position [2]; in this flat picture it appears to swing to one side of the axis, which should not be read as a strong pull either way.",
+  "The Achilles tendon is drawn on the tilt axis. In the one study read its leverage was small and acted to bring the heel back towards the middle [2]; a study in living people was not read. It is drawn nearly at rest, and not on the side that would show that restoring pull: one abstract is not enough to draw a leverage.",
   "Flexor digitorum longus and flexor hallucis longus are drawn as one tendon. Their tilting role is from standard anatomy, not checked, and they were not measured in [2] for the subtalar joint.",
   "Tendon paths beyond the ankle bones turn forward, out of view; they end at a dot."
  ],

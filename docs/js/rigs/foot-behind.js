@@ -39,6 +39,10 @@
      peroneus_brevis  belly lower on the fibula, tendon behind the outside ankle bone just in front of longus,
                       above the bump, forward out of view to the fifth metatarsal.  Ring at the outside ankle bone.
      achilles         calf and Achilles tendon down the middle to the back of the heel bone.  Ring at the tilt axis.
+                      The tendon is drawn through the tilt axis at every tilt (its centre line passes through the
+                      axis point and runs straight from there to the insertion along the heel's middle), so that it
+                      shows no leverage to either side: the one measurement read found the calf's lever about this
+                      axis small.
    Each structure's activity is activity[structure.act](t) times variant.gain[id] (default 1), capped at 1.
 
    Readout keys returned (a family lists the ones it wants in readouts):
@@ -84,7 +88,7 @@ function behindRig(svg,A,opt){
       tp:4,td:70,wt:2.3,wb:9,ring:function(P){return P('shank',-30,-6);},end:1},
     peroneus_longus:{P:function(P){return [P('shank',-35,-215),P('shank',-37,-160),P('shank',-38,-80),P('shank',-38,-36),P('shank',-38,-10),P('heel',-32,14),P('heel',-26,24),P('heel',-24,27)];},
       tp:4,td:200,wt:2.4,wb:10,ring:function(P){return P('shank',-30,-6);},end:1},
-    achilles:{P:function(P){return [P('shank',-3,-215),P('shank',-3,-130),P('shank',-2,-60),P('shank',-1,-20),P('heel',1,8),P('heel',1,26)];},
+    achilles:{P:function(P){return [P('shank',-3,-215),P('shank',-3,-130),P('shank',-2,-60),P('shank',-1,-24),P('shank',0,0),P('heel',0.5,13),P('heel',1,26)];},
       tp:4,td:120,wt:3.2,wb:16,ring:function(P){return P('shank',0,0);}}
   };
   var order=(A.drawOrder||['tib_post','flexors','peroneus_brevis','peroneus_longus','achilles']).filter(function(id){return want[id];});

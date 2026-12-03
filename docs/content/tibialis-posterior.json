@@ -291,7 +291,7 @@
    "short": "Weight on",
    "joints": "Standing up: the arch lowers about 6 mm at the navicular.",
    "active": "Fascia tightening as the arch lowers. Tibialis posterior gives a little, briefly; ligaments and the fascia take most of the load.",
-   "cite": "Ordinary standing loads carried without the muscles [2]. The size of the arch drop (about 6 mm) is from memory, not checked. Route and attachments [1]."
+   "cite": "Ordinary standing loads carried without the muscles [2]. The arch drop of about 6 mm lies within the mean drops of 3.6 to 8.1 mm that earlier studies of the standing test found in healthy adults, and near the 5.3 mm mean (range 1.7 to 13.4 mm) measured in 280 people walking [4]. Route and attachments [1]."
   },
   {
    "from": 22,
@@ -357,7 +357,7 @@
   },
   {
    "n": 2,
-   "text": "Basmajian JV, Stecko G. The role of muscles in arch support of the foot. Journal of Bone and Joint Surgery (American) 1963;45(6):1184-1190. Abstract read: loads of 100 to 200 pounds on one foot were carried by the ligaments and bones without the muscles; at 400 pounds muscles came into play, though many stayed inactive. The abstract names no single muscle. The size of the arch's drop under body weight (about 6 mm) is from memory, not from this study.",
+   "text": "Basmajian JV, Stecko G. The role of muscles in arch support of the foot. Journal of Bone and Joint Surgery (American) 1963;45(6):1184-1190. Abstract read: loads of 100 to 200 pounds on one foot were carried by the ligaments and bones without the muscles; at 400 pounds muscles came into play, though many stayed inactive. The abstract names no single muscle. The size of the arch's drop under body weight is not from this study; see [4].",
    "url": "https://scilit.com/publications/b8a62ff3ee75d521430bd8ecf57d1bba",
    "checked": true
   },
@@ -366,12 +366,18 @@
    "text": "Kulig K and others. Selective activation of tibialis posterior: evaluation by magnetic resonance imaging. Medicine and Science in Sports and Exercise 2004. Five healthy adults. After a one-legged heel raise exercise the imaging signal rose 27 ± 11% in tibialis posterior, 39 ± 8% in soleus, 57 ± 14% in peroneus longus and 99 ± 12% in the inner calf (medial gastrocnemius). Abstract read.",
    "url": "https://pubmed.ncbi.nlm.nih.gov/15126722/",
    "checked": true
+  },
+  {
+   "n": 4,
+   "text": "Nielsen, Rathleff, Simonsen and Langberg (initials not captured). Determination of normal values for navicular drop during walking: a new model correcting for foot length and gender. Journal of Foot and Ankle Research 2009;2:12. Full-text page read through a page-fetch tool, which returns a summary of the page, in the phase 9 source check. Earlier studies of the standing test found mean navicular drops of 3.6 to 8.1 mm in healthy adults; in 280 people walking on a treadmill the navicular dropped 5.3 mm on average (range 1.7 to 13.4 mm).",
+   "url": "",
+   "checked": true
   }
  ],
  "simplified": [
-  "The low activity in quiet standing follows a classic study's finding that ordinary standing loads are carried without the muscles [2]; its abstract names no single muscle, so no figure for tibialis posterior itself was checked. The 6 mm arch drop is from memory.",
+  "The low activity in quiet standing follows a classic study's finding that ordinary standing loads are carried without the muscles [2]; its abstract names no single muscle, so no figure for tibialis posterior itself was checked. The arch drop of about 6 mm lies within the mean drops of 3.6 to 8.1 mm found by earlier studies of the standing test [4]; it is a typical figure, not one person's.",
   "Activity in the heel raise is scaled from an imaging study that measured the muscles after a set of heel raises, not moment by moment [3]; the shape of the curve within the raise is illustrative.",
-  "The arch movement is drawn at twice its real size. The heel raise's 30° and the arch's rise during it are illustrative.",
+  "The arch movement is drawn at twice its real size. The heel bone is kept flat on the floor; the drawn movement is taken by the talus and the bones in front of it. The heel raise's 30° and the arch's rise during it are illustrative.",
   "The tendon's slips beyond the navicular, under the sole, are only hinted at; Tibialis Posterior Under the Foot shows them.",
   "The heel's inward and outward tilt, which tibialis posterior also controls, cannot be shown in this view; see Tendons Crossing the Ankle: Tilting In and Out."
  ],

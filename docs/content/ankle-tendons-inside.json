@@ -14,7 +14,7 @@
  "thumbAt": 58,
  "brief": "Tendons in front of the ankle's hinge lift the foot; those behind it point it, the Achilles tendon most.",
  "summary": [
-  "Seen from the inside, the ankle is a hinge between the shin and the talus (the bone that sits between the two ankle bones). Lifting the foot, toes towards the shin, is dorsiflexion; pointing it, toes down, is plantarflexion. The usual ranges are roughly 20° up and 40° to 50° down; the animation draws 20° and 45° [2].",
+  "Seen from the inside, the ankle is a hinge between the shin and the talus (the bone that sits between the two ankle bones). Lifting the foot, toes towards the shin, is dorsiflexion; pointing it, toes down, is plantarflexion. In a large study of healthy people the average range was about 12° to 14° up and 49° to 62° down, depending on age and sex, measured sitting with the knee bent [3]; textbooks often quote 20° up [2]. The animation draws 13° and 55°.",
   "What a tendon does at this hinge depends on which side of it the tendon passes. Tibialis anterior (teal) and the long toe extensors (blue) run down the front of the shin and across the front of the ankle, so they lift the foot. The extensors carry on along the top of the foot to the toes [2].",
   "Behind the hinge run the calf and Achilles tendon (amber), the long toe flexors (violet), tibialis posterior (red) and the peroneal tendons (green), so all of them point the foot. Peroneus is the older name; fibularis is the newer one. The peroneals pass behind the outside ankle bone, on the far side of the foot in this view, so they are drawn pale and dashed [2].",
   "They do not point it equally. The Achilles tendon runs well behind the hinge to the back of the heel bone, so it has by far the longest lever. In a study of ten specimens the strongest pointers by lever were the calf, then flexor hallucis longus (the big toe's long flexor), and to a much lesser extent the peroneals and tibialis posterior [1]. Those last three hug the ankle bones and pass only just behind the hinge.",
@@ -75,7 +75,8 @@
    "id": "unloaded",
    "label": "Unloaded",
    "pose": {
-    "mode": "hinge"
+    "mode": "hinge",
+    "ay": 84
    },
    "gain": {
     "tib_post": 0.45,
@@ -94,11 +95,11 @@
    ],
    [
     17,
-    20
+    13
    ],
    [
     33,
-    20
+    13
    ],
    [
     50,
@@ -106,11 +107,11 @@
    ],
    [
     67,
-    -45
+    -55
    ],
    [
     83,
-    -45
+    -55
    ],
    [
     100,
@@ -194,8 +195,8 @@
  "labels": [
   {
    "id": "ankle",
-   "dx": 62,
-   "dy": -46
+   "dx": 72,
+   "dy": -30
   },
   {
    "id": "hinge",
@@ -209,18 +210,18 @@
    "to": 17,
    "name": "Lifting the foot",
    "short": "Up",
-   "joints": "Ankle bends foot-up (dorsiflexion) to about 20°.",
+   "joints": "Ankle bends foot-up (dorsiflexion) to about 13°.",
    "active": "Tibialis anterior and the long toe extensors working, in front of the hinge. The tendons behind it are quiet.",
-   "cite": "Which side of the hinge each tendon passes is standard anatomy, from memory [2]. The range of about 20° is from memory [2], not checked. Activity levels are illustrative."
+   "cite": "Which side of the hinge each tendon passes is standard anatomy, from memory [2]. Range about 13°: mean foot-up range 11.6° to 13.8° by age and sex, measured sitting with the knee bent [3]; textbooks often quote 20° [2]. Activity levels are illustrative."
   },
   {
    "from": 17,
    "to": 33,
    "name": "Held up",
    "short": "Held",
-   "joints": "Foot held about 20° up.",
+   "joints": "Foot held about 13° up.",
    "active": "Front group holding the position. The Achilles tendon and the other tendons behind the hinge are stretched.",
-   "cite": "[2]. Activity levels are illustrative, not measured."
+   "cite": "[2] [3]. Activity levels are illustrative, not measured."
   },
   {
    "from": 33,
@@ -236,18 +237,18 @@
    "to": 67,
    "name": "Pointing the foot",
    "short": "Down",
-   "joints": "Ankle bends foot-down (plantarflexion) to about 45°.",
+   "joints": "Ankle bends foot-down (plantarflexion) to about 55°.",
    "active": "Calf and Achilles tendon working hardest, with the long toe flexors. Tibialis posterior and the peroneals help a little. Front group quiet.",
-   "cite": "Ranking of the pointers by lever, calf first, then flexor hallucis longus, then much less the peroneals and tibialis posterior [1] (abstract read; it gives no lever lengths for this hinge). Range of 40° to 50° from memory [2]. How hard each works is illustrative and follows that ranking."
+   "cite": "Ranking of the pointers by lever, calf first, then flexor hallucis longus, then much less the peroneals and tibialis posterior [1] (abstract read; it gives no lever lengths for this hinge). Range about 55°: mean foot-down range 49.4° to 62.1° by age and sex [3]. How hard each works is illustrative and follows that ranking."
   },
   {
    "from": 67,
    "to": 83,
    "name": "Held down",
    "short": "Held",
-   "joints": "Foot held about 45° down.",
+   "joints": "Foot held about 55° down.",
    "active": "Back group holding the position. Tibialis anterior and the toe extensors stretched.",
-   "cite": "[1] [2]. Activity levels are illustrative."
+   "cite": "[1] [3]. Activity levels are illustrative."
   },
   {
    "from": 83,
@@ -268,13 +269,19 @@
   },
   {
    "n": 2,
-   "text": "Standard textbook anatomy of the tendons crossing the front and back of the ankle, and the usual ranges of the ankle (about 20° up, 40° to 50° down), from memory. A large study of ankle range in healthy people exists (Soucie and others, Haemophilia 2011;17:500-507); its abstract was read but gives no figures.",
+   "text": "Standard textbook anatomy of the tendons crossing the front and back of the ankle, and the usual textbook ranges of the ankle (about 20° up, 40° to 50° down), from memory.",
    "url": "",
    "checked": false
+  },
+  {
+   "n": 3,
+   "text": "Soucie JM and others. Range of motion measurements: reference values and a database for comparison studies. Haemophilia 2011;17:500-507, as tabulated by the US Centers for Disease Control and Prevention. Table re-read by the manager through a page-fetch tool, which returns a summary of the page, in the phase 9 source check. Measured sitting with the knee bent. Mean foot-up range: adults 20 to 44, men 12.7°, women 13.8°; adults 45 to 69, men 11.9°, women 11.6°. Mean foot-down range: adults 20 to 44, men 54.6°, women 62.1°; adults 45 to 69, men 49.4°, women 56.5°.",
+   "url": "",
+   "checked": true
   }
  ],
  "simplified": [
-  "The ranges drawn (20° up, 45° down) are usual textbook figures from memory, not checked against a measured study for this page.",
+  "The ranges drawn (13° up, 55° down) are round figures near the means of a large study of healthy adults [3], measured sitting with the knee bent; they are not values for any one person. Textbooks often quote 20° up [2].",
   "The ankle is drawn as a simple hinge about one fixed point. The real axis is slanted, so lifting the foot also turns it slightly outward and pointing it turns it inward.",
   "The tendons are drawn where standard anatomy puts them relative to the hinge; their distances from it were not measured from a source. The one study read ranks the levers but its summary gives no lengths [1].",
   "Activity levels are illustrative: which group works follows the side of the hinge, and the share among the pointers follows the ranking in [1], but how hard each works was not checked.",
