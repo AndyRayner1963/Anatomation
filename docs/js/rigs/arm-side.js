@@ -36,6 +36,11 @@
                            from the shoulder joint): T7 at y 55, T12 at y 118, top of the hip crest (about L4) at
                            y 183, hip joint at [2, 236] (49 cm below the shoulder joint).  The thighs hang straight
                            down the page from the hip joint, whatever the lean.  Needed by 'latissimus'.
+     view          [s, dx, dy] For one variant: the whole drawing (bones, muscles, body, props, rings) is scaled by s
+                           about the view box's origin and then moved by dx, dy (view-box units), so that a figure that
+                           runs out of the frame in that variant only fits.  Labels keep their size and follow their
+                           anchors (their dx, dy are not scaled).  Pure in t.  Families that name it on no variant get
+                           exactly the drawing they had before.
      frame         [x,y,w,h] Read from the FIRST variant only: the view box (default [0, 0, 400, 440]).  A figure that
                            does not fit (the long trunk with the arm overhead) may use a larger frame, keeping h/w
                            near 1.1: the stage scales to the phone, so a larger frame only draws the figure smaller.
@@ -61,16 +66,26 @@
      triceps_medial   Back of the lower humerus to the olecranon.  Crosses the elbow.
      latissimus       Latissimus dorsi (blue #4f63c6; needs trunk 'long'): a fan from the spinous processes of T7
                       to L5 (through the lumbar fascia) and the back of the hip crest, up the side of the trunk,
-                      across the lower corner of the shoulder blade, converging under the armpit; then a flat
-                      tendon to the arm bone 6.5 cm below the centre of its head.  In life the tendon wraps round
-                      the inner side of the bone to its front (the groove between the two tubercles); from the
-                      outside that part is hidden, so the drawing stops where the tendon meets the bone.  It
-                      passes behind and below the shoulder joint's centre at every arm angle.  Ring: shoulder.
+                      converging under the armpit beside the shoulder blade; then a flat tendon that winds round the
+                      upper end of the arm bone (a wrapping point on a circle about the joint centre) to the bone 6.5 cm
+                      below the centre of its head.  In life the tendon wraps round the inner side of the bone to its
+                      front (the groove between the two tubercles); from the outside that part is hidden, so the drawing
+                      stops where the tendon meets the bone.  Its drawn line of pull passes the joint centre, on the side
+                      that draws the arm down and back, at a distance that follows the leverage measured in cadaver arms
+                      (R_LAT in the code): 1.3 cm by the side, largest (about 2 cm) at 45 degrees of lift, about 1 cm at
+                      90, near zero (0.1 to 0.2 cm) from 120 up.  Ring: shoulder.
      teres_major      Teres major (violet #8a5fb0): lower corner of the shoulder blade to the arm bone just below
-                      the latissimus (same hidden wrap).  Behind and below the joint.  Ring: shoulder.
+                      the latissimus (same hidden wrap).  Behind and below the joint.  Below 20 degrees of lift it runs
+                      straight (its line passes 7.6 to 8.3 cm from the joint centre); from 45 degrees up a middle point
+                      draws it in so that its line passes at the measured leverage (R_TER: 5.4 cm at 45 to 56 degrees,
+                      2.0 cm at 120, 1.7 cm at 145); between 20 and 45 degrees it blends from one to the other.  Ring:
+                      shoulder.
      deltoid_post     Deltoid, rear part (teal #3a9a9a): ridge (spine) of the shoulder blade, round the back and
                       underside of the humeral head, along the back of the arm to the deltoid tuberosity halfway
-                      down the outside of the humerus.  Behind and below the joint at every angle.  Ring: shoulder.
+                      down the outside of the humerus.  Behind and below the joint at every angle; its wrap point lies
+                      on a circle about the joint whose radius follows the measured leverage (R_DEL: 3.3 cm up to 30
+                      degrees, 1.65 cm at 120, 1.6 cm beyond).  Ring: shoulder.
+     (latissimus, teres_major and deltoid_post are drawn only by families that list them: straight-arm-pull.)
 
    LABEL ANCHORS (data.labels[].anchor): radius, ulna, scapula, tubercle, olecranon, elbow, shoulder;
      with trunk 'long' also spine (T10), crest (back of the hip crest), armpit (where the latissimus converges).
@@ -85,8 +100,10 @@
 (function(){
 'use strict';
 var U=window.ANAT,h=U.h,s=U.s,rad=U.rad,deg=U.deg,sm=U.sm,mid=U.mid,mixP=U.mixP,f1=U.f1,hex=U.hex,mixC=U.mixC,mixCHex=U.mixCHex,level=U.level,mkTrack=U.mkTrack,ribbon=U.ribbon,musclePair=U.musclePair,rotM=U.rotM,trM=U.trM,mulM=U.mulM,ap=U.ap,mstr=U.mstr,closedSpline=U.closedSpline;
-function armRig(svg,A,opt){
+function armRig(svgEl,A,opt){
   opt=opt||{};
+  /* pose.view (opt-in): the drawing goes in one root group that is scaled and moved for that variant; labels stay outside it. */
+  var needView=(A.variants||[]).some(function(v){return v.pose&&v.pose.view;}),svg=needView?s('g',{},svgEl):svgEl;
   var LH=150,LF=128;
   var trk={},act={},k;
   for(k in A.tracks)trk[k]=mkTrack(A.tracks[k]);
@@ -95,7 +112,7 @@ function armRig(svg,A,opt){
   var needLong=(A.variants||[]).some(function(v){return v.pose&&v.pose.trunk==='long';});
   var gBack=s('g',{},svg),gCable=s('g',{},svg),gFO=s('g',{stroke:'#d2cfc8',fill:'none','stroke-linecap':'round'},svg),gFF=s('g',{stroke:'#f6f5f2',fill:'none','stroke-linecap':'round'},svg),
       gHead2=s('g',{},svg),gBO=s('g',{stroke:'#98958e',fill:'#98958e','stroke-linecap':'round'},svg),gBF=s('g',{stroke:'#e6e4df',fill:'#e6e4df','stroke-linecap':'round'},svg),
-      gMus=s('g',{},svg),gX=s('g',{},svg),gHand=s('g',{},svg),gLab=s('g',{},svg);
+      gMus=s('g',{},svg),gX=s('g',{},svg),gHand=s('g',{},svg),gLab=s('g',{},svgEl);
   var torso=s('path',{fill:'#f4f2ee',stroke:'#cfccc5','stroke-width':1.2},gBack),head=s('path',{fill:'#f4f2ee',stroke:'#cfccc5','stroke-width':1.2},gBack),head2=null;
   var cable=s('path',{stroke:'#55595e','stroke-width':1.6,fill:'none'},gCable);
   /* Props (incline bench, preacher pad): made only when a variant asks for them; behind the arm. */
@@ -168,6 +185,30 @@ function armRig(svg,A,opt){
     g.SC=function(x,y){return [S[0]+x*Math.cos(sc)+y*Math.sin(sc),S[1]-x*Math.sin(sc)+y*Math.cos(sc)];};
     return g;
   }
+  /* Leverage at the shoulder for drawing the arm down and back, cm, by shoulder flexion in degrees (Ackland et al. 2008,
+     cadaver arms, 10 to 120 degrees: the largest values and the values at 120 are theirs; the shape between and
+     beyond them is a smooth guess kept below the largest): the radius of the circle about the joint centre round
+     which wrapCord leads latissimus and teres major, and the radius of the rear deltoid's wrap point. */
+  var R_LAT=mkTrack([[-90,1.0],[12,1.3],[45,1.95],[90,1.0],[120,0.15],[200,0.1]]),
+      R_TER=mkTrack([[-90,5.2],[56,5.4],[120,2.0],[200,1.6]]),
+      R_DEL=mkTrack([[-90,3.3],[30,3.3],[120,1.65],[200,1.6]]);
+  /* Points between P0 and P1 for a cord that passes the joint centre C at distance r on the side whose turning sense is
+     sg (sign of (T - C) x (direction of travel), page units with y down; -1 for a pull that draws the arm down and back).
+     Where the straight line from P0 to P1 would pass nearer than r, or on the other side, the cord wraps round the circle
+     of radius r about C (tangent point from P0, points round the arc, tangent point to P1).  Where it would pass further
+     away, one point at distance r, nearest the line, draws the cord in towards the joint (in life the tendon winds round
+     the bone out of the plane of the page).  Either way the drawn line of pull passes the joint centre at r. */
+  function wrapCord(P0,P1,C,r,sg){
+    var vx=P1[0]-P0[0],vy=P1[1]-P0[1],vl=Math.hypot(vx,vy)||1,m=((P0[0]-C[0])*vy-(P0[1]-C[1])*vx)/vl;
+    if(m*sg>=r){var nx=-vy/vl*sg,ny=vx/vl*sg;return [[C[0]-nx*r,C[1]-ny*r]];}
+    function tang(X,out){var dx=X[0]-C[0],dy=X[1]-C[1],L=Math.hypot(dx,dy),th=Math.atan2(dy,dx),al=Math.acos(Math.min(1,r/Math.max(L,1e-6))),best=th;
+      [th+al,th-al].forEach(function(an){var T=[C[0]+r*Math.cos(an),C[1]+r*Math.sin(an)],tv=out?[X[0]-T[0],X[1]-T[1]]:[T[0]-X[0],T[1]-X[1]];
+        if(((T[0]-C[0])*tv[1]-(T[1]-C[1])*tv[0])*sg>0)best=an;});return best;}
+    var a1=tang(P0,false),a2=tang(P1,true),dA=a2-a1;
+    if(sg>0){while(dA<0)dA+=2*Math.PI;while(dA>=2*Math.PI)dA-=2*Math.PI;}else{while(dA>0)dA-=2*Math.PI;while(dA<=-2*Math.PI)dA+=2*Math.PI;}
+    var n=Math.max(1,Math.ceil(Math.abs(dA)/0.35)),out=[],k;
+    for(k=0;k<=n;k++){var an=a1+dA*k/n;out.push([C[0]+r*Math.cos(an),C[1]+r*Math.sin(an)]);}
+    return out;}
   var DEF={
     biceps_long:{P:function(g){return [g.SC(-2,-15),g.H(1,16),g.H(42,20),g.H(100,20),g.F(24,5)];},tp:44,td:30,wt:2.6,wb:11.5},
     biceps_short:{P:function(g){return [g.SC(17,-13),g.H(24,27),g.H(60,34),g.H(100,32),g.F(24,5)];},tp:22,td:30,wt:2.6,wb:11},
@@ -176,25 +217,28 @@ function armRig(svg,A,opt){
     triceps_long:{P:function(g){var o=g.SC(-7,15),p1=g.H(34,-25),w=sm((g.phiDeg-40)/70);return [o,mixP(mid(o,p1),g.H(8,-23),w),p1,g.H(95,-28),g.H(124,-17),g.F(-9,-6)];},tp:10,td:38,wt:2.8,wb:13},
     triceps_lateral:{P:function(g){return [g.H(30,-9),g.H(66,-16),g.H(112,-13),g.F(-9,-6)];},tp:3,td:42,wt:2.8,wb:10.5},
     triceps_medial:{P:function(g){return [g.H(72,-6),g.H(104,-11),g.H(128,-10),g.F(-9,-6)];},tp:2,td:8,wt:2.8,wb:8},
-    /* Teres major: lower corner of the shoulder blade; with the arm raised it runs under the armpit (a point fixed to
-       the underside of the arm), so it stays behind and below the joint. */
-    teres_major:{P:function(g){var o=g.SC(-24,58),i=g.H(40,-1),w=sm((g.phiDeg-30)/80);return [o,mixP(mid(o,i),g.H(18,-16),w),i];},tp:4,td:10,wt:2.6,wb:10},
+    /* Teres major: lower corner of the shoulder blade to the arm bone.  From 20 to 45 degrees of arm lift and above, a
+       middle point draws it in towards the joint (wrapCord) so that its line of pull passes the joint centre at the
+       measured leverage (R_TER); below 20 degrees it runs straight, as drawn before. */
+    teres_major:{P:function(g){var o=g.SC(-24,58),i=g.H(40,-1),w=sm((g.phiDeg-20)/25),wc=wrapCord(o,i,g.S,R_TER(g.phiDeg)*4.8,-1);
+      return wc.length===1?[o,mixP(mid(o,i),wc[0],w),i]:[o].concat(wc,[i]);},tp:4,td:10,wt:2.6,wb:10},
     /* Rear deltoid: spine of the shoulder blade, round the back and underside of the humeral head (a wrap point on a
        circle about the joint, midway round the arc from the arm's underside to the origin, so the muscle stays behind
        and below the joint centre at every angle), along the back of the arm to the tuberosity. */
     deltoid_post:{P:function(g){var S=g.S,o=g.SC(-22,-22),p2=g.H(28,-17),a1=Math.atan2(p2[1]-S[1],p2[0]-S[0]),a0=Math.atan2(o[1]-S[1],o[0]-S[0]);
       while(a0<=a1)a0+=2*Math.PI;while(a0-a1>2*Math.PI)a0-=2*Math.PI;var am=(a0+a1)/2;
-      return [o,[S[0]+21*Math.cos(am),S[1]+21*Math.sin(am)],p2,g.H(72,-3)];},tp:6,td:8,wt:2.6,wb:7.5},
+      var rr=R_DEL(g.phiDeg)*4.8;return [o,[S[0]+rr*Math.cos(am),S[1]+rr*Math.sin(am)],p2,g.H(72,-3)];},tp:6,td:8,wt:2.6,wb:7.5},
     /* Latissimus: fan origin line (spine T7 to L5 and the back of the hip crest, trunk frame), the armpit point where
-       it converges (by the side: beside the lower shoulder blade; raised: under the arm), and the tendon to the bone. */
+       it converges (beside the shoulder blade, under the joint), and the tendon to the bone, wrapping round the upper
+       end of the arm bone (a circle about the joint whose radius follows the measured leverage, wrapCord). */
     latissimus:{fan:true,O:function(g){return [g.T(-45,55),g.T(-47,112),g.T(-45,165),g.T(-40,200),g.T(-30,188),g.T(-14,184)];},
-      A:function(g){var w=sm((g.phiDeg-30)/80);return mixP(g.SC(-14,42),g.H(14,-20),w);},I:function(g){return g.H(32,-1);},tp:0,td:12,wt:2.4,wb:7}
+      A:function(g){var w=sm((g.phiDeg-30)/80);return mixP(g.T(-20,22),g.T(-8,26),w);},I:function(g){return g.H(32,-1);},tp:0,td:12,wt:2.4,wb:7}
   };
   /* The latissimus in one pose: fan (origin line to a short line across the armpit point) and tendon (from inside the
      fan's narrow end, through the armpit point, to the bone). */
   function latGeom(g,rest){var D=DEF.latissimus,O=D.O(g),a=D.A(g),I=D.I(g),om=O[2],dx=a[0]-om[0],dy=a[1]-om[1],dl=Math.hypot(dx,dy)||1;dx/=dl;dy/=dl;
     var fanR=U.fan(O,[[a[0]-dy*9,a[1]+dx*9],[a[0]+dy*9,a[1]-dx*9]],{n:6,rest:rest&&rest.fan,b0:0.06}),
-        back=[a[0]-dx*16,a[1]-dy*16],ten=ribbon([back,a,mixP(a,I,0.5),I],{tp:D.tp,td:D.td,wt:D.wt,wb:D.wb,Lb0:rest&&rest.Lb});
+        back=[a[0]-dx*16,a[1]-dy*16],ten=ribbon([back,a].concat(wrapCord(a,I,g.S,R_LAT(g.phiDeg)*4.8,-1),[I]),{n:40,tp:D.tp,td:D.td,wt:D.wt,wb:D.wb,Lb0:rest&&rest.Lb});
     return {fan:fanR,ten:ten,L:fanR.L+Math.hypot(I[0]-a[0],I[1]-a[1]),pts:ten.pts.concat(fanR.pts)};}
   /* Resting lengths: arm by the side, elbow nearly straight. */
   var g0=geom({pose:{shoulder:[0,0],shoulderFlex:5}},10),REST={};
@@ -257,7 +301,9 @@ function armRig(svg,A,opt){
       if(hd2==='bar'){var bp=g.F(LF+19,2);hBar.setAttribute('transform','translate('+bp[0].toFixed(1)+','+bp[1].toFixed(1)+')');hBar.style.display='';}else hBar.style.display='none';}
     var anchors={radius:g.F(74,6),ulna:g.F(62,-5),scapula:g.SC(-34,20),tubercle:g.SC(-7,15),olecranon:g.F(-9,-6),elbow:E,shoulder:S};
     if(P.trunk==='long'){anchors.spine=g.T(-46,98);anchors.crest=g.T(-28,188);anchors.armpit=out.latA?DEF.latissimus.A(g):g.H(14,-20);}
-    labels.forEach(function(o){var LL=(o.L.by&&o.L.by[v.id])||o.L,p=anchors[o.L.anchor],q=[p[0]+LL.dx,p[1]+LL.dy];o.tx.setAttribute('text-anchor',LL.align||'middle');o.dot.setAttribute('cx',p[0]);o.dot.setAttribute('cy',p[1]);
+    var VW=needView&&P.view?P.view:null;
+    if(needView){if(VW)svg.setAttribute('transform','translate('+VW[1]+','+VW[2]+') scale('+VW[0]+')');else svg.removeAttribute('transform');}
+    labels.forEach(function(o){var LL=(o.L.by&&o.L.by[v.id])||o.L,p=anchors[o.L.anchor];if(VW)p=[p[0]*VW[0]+VW[1],p[1]*VW[0]+VW[2]];var q=[p[0]+LL.dx,p[1]+LL.dy];o.tx.setAttribute('text-anchor',LL.align||'middle');o.dot.setAttribute('cx',p[0]);o.dot.setAttribute('cy',p[1]);
       o.ln.setAttribute('d','M'+f1(p)+'L'+f1(q));var ty=q[1]+(LL.dy<0?-(o.t2?16:4):11);o.tx.setAttribute('x',q[0]);o.tx.setAttribute('y',ty);if(o.t2)o.t2.setAttribute('x',q[0]);});
     var sf=Math.round(phiN==null?v.pose.shoulderFlex:phiN);
     out.read={elbow:Math.round(th)+'° bent',shoulder:sf<0?(-sf)+'° behind the trunk':sf+'° raised'};

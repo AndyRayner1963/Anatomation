@@ -112,7 +112,12 @@
     "lean": 50,
     "bench": true,
     "load": "dumbbell-end",
-    "elbow": "elbow_incline"
+    "elbow": "elbow_incline",
+    "view": [
+     0.93,
+     -8,
+     27
+    ]
    },
    "gain": {
     "biceps_long": 1,
@@ -120,7 +125,7 @@
     "brachialis": 0.9,
     "brachioradialis": 0.6
    },
-   "note": "Lying back on the bench leaves the upper arm hanging behind the trunk, so the long head starts stretched across the shoulder. In 22 trained men, biceps activity followed the same pattern as in the standing curl [5], so the bars are the same."
+   "note": "Lying back on the bench leaves the upper arm hanging behind the trunk, so the long head starts stretched across the shoulder. In 22 trained men, biceps activity followed the same pattern as in the standing curl [5], so the bars are the same. This version is drawn a little smaller than the others (93%) so that the head and bench fit."
   },
   {
    "id": "preacher",
@@ -493,6 +498,10 @@
     "cable-behind": {
      "dx": -62,
      "dy": -8
+    },
+    "incline": {
+     "dx": -74,
+     "dy": 66
     }
    }
   }
