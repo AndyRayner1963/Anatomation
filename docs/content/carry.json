@@ -14,15 +14,15 @@
  "view": "Right side from the front; the right arm is on your left.",
  "loopSeconds": 6,
  "thumbAt": 50,
- "brief": "The grip holds the weight and the shoulder is held up against it. With one weight, the side wall of the trunk away from it keeps the trunk upright.",
+ "brief": "Grip and shoulder hold the weight. With one weight, the far side wall keeps the trunk upright.",
  "summary": [
   "The picture shows the right side of the body from the front, with the arm hanging and a weight in the hand. Each loop the weight is taken up slowly, held for the carry, and let down again, so that the activity bars rise and fall with the load. The walking itself is not drawn: the legs are out of the picture, and the arm's swing forwards and back is out of the plane of the page.",
   "The grip muscles (the flexors of the fingers and wrist) start on the inner side of the lower end of the upper arm bone (the medial epicondyle, the bony bump on the inner side of the elbow) and on the front of the forearm bones. They run down the front of the forearm and become tendons that cross the wrist and the finger joints to the fingers, so they close the hand round the handle [6]. In a carry they work for as long as the weight is held. No carry study read here recorded them.",
   "The weight also pulls the upper arm bone (the humerus) down, out of its socket. The classic electrode study of a downward pull on the hanging arm is usually reported as finding that supraspinatus (the muscle above the ridge of the shoulder blade, whose tendon passes over the top of the joint) was active, the muscles that run down the length of the arm were not, and that the upper part of the joint capsule, a ligament above the joint and the upward slope of the socket held the bone in place [4]; that report is from memory, not read here. A study on shoulders from donated bodies found the opposite order for what the muscles could do: pulled in proportion to their size against a downward force, the middle deltoid lifted the head of the bone furthest and supraspinatus least [3]. So both are drawn, at moderate levels that are a guess.",
   "The upper trapezius runs from the side of the neck to the outer end of the collarbone and the point of the shoulder (the acromion), so it holds the shoulder girdle (the collarbone and shoulder blade) up against the pull of the weight [6]. In five people pushing up against a shrug load, the upper trapezius was always active but changed little with the type of load, and the middle trapezius did more of the work [5]. No carry study read here recorded the trapezius.",
-  "The side wall of the abdomen is made of the external and internal oblique muscles, with quadratus lumborum behind them; between them they run from the lower ribs to the crest of the hip bone (the upper rim of the pelvis), on each side of the lumbar spine (the spine of the lower back) [6]. In three strongman competitors carrying 75 kg in each hand, the obliques were most active during the walking, while the back muscles and latissimus (the broad back muscle) were most active while the weight was lifted [1].",
+  "The side wall of the abdomen is made of the external and internal oblique muscles, with quadratus lumborum behind them; between them they run from the lower ribs to the crest of the hip bone (the upper rim of the pelvis), on each side of the lumbar spine (the spine of the lower back) [6]. In three strongman competitors carrying 75 kg in each hand, the obliques were most active during the walking, while the back muscles and latissimus dorsi (the wide back muscle) were most active while the weight was lifted [1]. Latissimus peaked at about 152% of a maximum effort on the right and 169% on the left in the farmer's walk, and in the suitcase carry it was higher on the side of the weight (97% on the left with the weight in the left hand, against 65% on the right), mostly as the weight was lifted from the floor; its level during the walk itself was not reported [1].",
   "In the suitcase carry the weight is in one hand only, so it pulls the trunk to bend towards the weight, and the side wall on the other side holds it upright. In the same three athletes, carrying about 37 kg in the left hand, the external oblique on the right, away from the weight, peaked at 65% of a maximum effort against 13% on the left, and the right lumbar back muscles at 97% against 32%; with the weight in the right hand the pattern reversed [1]. The internal oblique did not follow one pattern. In six men carrying 30 kg in the right hand, the left external oblique averaged 47% of a maximum effort and the right 13% [2]. That is why the suitcase picture shows the side away from the weight: the weight is in the left hand, out of the picture. The loaded side's grip and shoulder work as in the farmer's carry.",
-  "The trunk hardly bends: the average peak bend to the side was about 4° in both carries [1]. Carrying 30 kg in one hand loaded the lower back more than carrying it split between the two hands: about 2,870 N of compression at the lower back against about 2,340 N [2]."
+  "The trunk hardly bends: the average peak bend to the side was about 4° in both carries [1]. Carrying 30 kg in one hand loaded the lower back more than carrying it split between the two hands, 15 kg in each: about 2,870 N of compression at the lower back against about 1,630 N. It loaded it more even than carrying 30 kg in each hand, twice the weight (about 2,340 N, in five of the men) [2]."
  ],
  "structures": [
   {
@@ -59,9 +59,17 @@
    "latin": "Mm. obliqui abdominis, m. quadratus lumborum",
    "colour": "#4e9a5a",
    "act": "wall"
+  },
+  {
+   "id": "latissimus",
+   "name": "Latissimus dorsi",
+   "latin": "M. latissimus dorsi",
+   "colour": "#4f63c6",
+   "act": "lat"
   }
  ],
  "drawOrder": [
+  "latissimus",
   "supraspinatus",
   "trapezius_upper",
   "obliques",
@@ -96,7 +104,8 @@
     "trapezius_upper": 1,
     "supraspinatus": 1,
     "deltoid_mid": 0.85,
-    "obliques": 1
+    "obliques": 1,
+    "latissimus": 1
    },
    "note": "A weight in each hand. Both sides of the trunk work; the picture shows the right."
   },
@@ -118,9 +127,10 @@
     "trapezius_upper": 0.35,
     "supraspinatus": 0.25,
     "deltoid_mid": 0.25,
-    "obliques": 1.25
+    "obliques": 1.25,
+    "latissimus": 0.43
    },
-   "note": "The weight is in the left hand, out of the picture. This is the side away from the weight, whose side wall holds the trunk upright; the loaded side's grip and shoulder work as in the farmer's carry [1]."
+   "note": "The weight is in the left hand, out of the picture. This is the side away from the weight, whose side wall holds the trunk upright; the loaded side's grip and shoulder work as in the farmer's carry [1]. Latissimus works harder on the side of the weight [1]."
   }
  ],
  "tracks": {
@@ -225,6 +235,28 @@
     100,
     0.08
    ]
+  ],
+  "lat": [
+   [
+    0,
+    0.08
+   ],
+   [
+    28,
+    0.9
+   ],
+   [
+    42,
+    0.5
+   ],
+   [
+    58,
+    0.45
+   ],
+   [
+    100,
+    0.08
+   ]
   ]
  },
  "readouts": [
@@ -251,8 +283,8 @@
    "name": "Taking the weight",
    "short": "Take",
    "joints": "Arm hanging 5° out from the side, elbow straight; trunk upright.",
-   "active": "Grip closes on the handle and the shoulder and trunk muscles take up the load as the weight is taken up; the bars rise with it. The lift from the floor itself (bending down and standing up) is not drawn.",
-   "cite": "[1] back muscles and latissimus most active while lifting; [6] attachments and actions, from memory. How quickly each bar rises is drawn, not measured."
+   "active": "Grip closes on the handle and the shoulder and trunk muscles take up the load as the weight is taken up; the bars rise with it. Latissimus dorsi is at its highest here. The lift from the floor itself (bending down and standing up) is not drawn.",
+   "cite": "[1] back muscles and latissimus most active while lifting, the latissimus peaks mostly while the load was lifted from the floor (farmer's walk 4 of 5 trials on each side; the load-side latissimus in the suitcase carry 4 of 5 and 4 of 6 trials), here standing for the lift, which is not drawn; [6] attachments and actions, from memory. How quickly each bar rises is drawn, not measured."
   },
   {
    "from": 40,
@@ -260,8 +292,8 @@
    "name": "Carrying",
    "short": "Carry",
    "joints": "Unchanged: arm hanging, trunk upright (average peak bend to the side about 4° [1]).",
-   "active": "Farmer's: grip high, upper trapezius, supraspinatus and middle deltoid hold the shoulder against the downward pull, the obliques work on both sides. Suitcase: the side wall away from the weight works hardest; this side's arm is unloaded.",
-   "cite": "[1] obliques most active while walking, peak bend about 4°, and the opposite-side pattern in the suitcase carry; [2] the same pattern at 30 kg; [3] and [4] the shoulder (they point different ways, and [4] is from memory); [5] upper trapezius under a shrug load; [6] attachments, from memory. Grip, trapezius and shoulder bars are not from a carry study."
+   "active": "Farmer's: grip high, upper trapezius, supraspinatus and middle deltoid hold the shoulder against the downward pull, the obliques work on both sides; latissimus lower than while the weight was taken up. Suitcase: the side wall away from the weight works hardest; this side's arm is unloaded, and its latissimus works less than the one on the side of the weight.",
+   "cite": "[1] obliques most active while walking, peak bend about 4°, and the opposite-side pattern in the suitcase carry; [2] the same pattern at 30 kg; [3] and [4] the shoulder (they point different ways, and [4] is from memory); [5] upper trapezius under a shrug load; [6] attachments, from memory. Grip, trapezius and shoulder bars are not from a carry study. Latissimus: [1] higher on the side of the weight in the suitcase carry; its level during the carry is reasoned, since [1] did not report it."
   },
   {
    "from": 60,
@@ -276,13 +308,13 @@
  "sources": [
   {
    "n": 1,
-   "text": "McGill SM, McDermott A, Fenwick CMJ. Comparison of different strongman events: trunk muscle activation and lumbar spine motion, load, and stiffness. Journal of Strength and Conditioning Research 2009;23(4):1148-1161. Three strongman competitors; electrodes on both sides over rectus abdominis, external and internal obliques, latissimus and the upper and lumbar back muscles (quadratus lumborum not recorded); farmer's walk 75 kg each hand; suitcase carry about 36.9 kg in the left hand, and in the right; peaks normalised to a maximum voluntary effort; left-hand suitcase carry: right external oblique 65.1 against left 12.6, right lumbar back muscles 96.9 against left 31.6; right-hand carry: left external oblique 61.5 against right 29.0; farmer's walk external oblique 50.4 right and 39.3 left, internal oblique 110.8 and 80.9; obliques peaked while walking, latissimus and back muscles while lifting; average peak side bend 3.6° (farmer's) and 4.2° (left-hand suitcase). Full-text PDF read through a page-fetch tool, which returns a summary of the page.",
+   "text": "McGill SM, McDermott A, Fenwick CMJ. Comparison of different strongman events: trunk muscle activation and lumbar spine motion, load, and stiffness. Journal of Strength and Conditioning Research 2009;23(4):1148-1161. Three strongman competitors; electrodes on both sides over rectus abdominis, external and internal obliques, latissimus and the upper and lumbar back muscles (quadratus lumborum not recorded); farmer's walk 75 kg each hand; suitcase carry about 36.9 kg in the left hand, and in the right; peaks normalised to a maximum voluntary effort; left-hand suitcase carry: right external oblique 65.1 against left 12.6, right lumbar back muscles 96.9 against left 31.6; right-hand carry: left external oblique 61.5 against right 29.0; farmer's walk external oblique 50.4 right and 39.3 left, internal oblique 110.8 and 80.9; obliques peaked while walking, latissimus and back muscles while lifting; average peak side bend 3.6° (farmer's) and 4.2° (left-hand suitcase). Full-text PDF read through a page-fetch tool, which returns a summary of the page. Latissimus peaks: farmer's walk right 151.7, left 169.2; suitcase carry in the left hand left 97.4, right 65.3; in the right hand right 91.4, left 68.9; latissimus peaked mainly while the load was lifted from the floor (farmer's walk 4 of 5 trials on each side; the load-side latissimus in the suitcase carry 4 of 5 and 4 of 6 trials), not while walking; its level during the walk not reported. Latissimus figures re-read by the manager through a page-fetch tool.",
    "url": "https://instituteofmotion.com/wp-content/uploads/2018/03/Trunk-Activation-Strong-Man.pdf",
    "checked": true
   },
   {
    "n": 2,
-   "text": "McGill SM, Marshall L, Andersen J. Low back loads while walking and carrying: comparing the load carried in one hand or in both hands. Ergonomics 2013;56(2):293-302. Six men with complete data; 5 to 30 kg in the right hand or split between both; 30 kg in one hand: left external oblique 47.3% and right 12.7% of a maximum effort, left lumbar back muscles 25.3% and right 11.7%; compression at L4/L5 2874 N in one hand against 2339 N split. Full-text PDF read through a page-fetch tool, which returns a summary of the page.",
+   "text": "McGill SM, Marshall L, Andersen J. Low back loads while walking and carrying: comparing the load carried in one hand or in both hands. Ergonomics 2013;56(2):293-302. Six men with complete data; 5 to 30 kg in the right hand or split between both; 30 kg in one hand: left external oblique 47.3% and right 12.7% of a maximum effort, left lumbar back muscles 25.3% and right 11.7%; compression at L4/L5 (Table 1) 2874 N with 30 kg in one hand, 1628 N with 15 kg in each hand (the abstract says 1570 N) and 2339 N with 30 kg in each hand (five men). Full-text PDF read through a page-fetch tool, which returns a summary of the page.",
    "url": "https://doi.org/10.1080/00140139.2012.752528",
    "checked": true
   },
@@ -317,7 +349,7 @@
   "The lift from the floor and the setting down are not drawn; the arrow growing and shrinking stands for the weight being taken up and let down, drawn slowly so the bars can be read.",
   "The obliques and quadratus lumborum are drawn as one band, seen edge on. Neither study read recorded quadratus lumborum, and in [1] the external and internal obliques did not follow the same pattern; the band follows the external oblique.",
   "The grip, upper trapezius, supraspinatus and middle deltoid bars are estimates: no carry study read here recorded these muscles. The supraspinatus and deltoid levels rest on [3], a study on donated shoulders, and on [4], from memory.",
-  "In the suitcase picture the unloaded right arm is drawn with low activity; this is reasoned, not measured. The latissimus, which in [1] was very active while lifting the weight, is not drawn.",
+  "In the suitcase picture the unloaded right arm is drawn with low activity; this is reasoned, not measured. Latissimus dorsi is drawn highest while the weight is taken up, where [1] found its peaks; its level during the carry itself was not reported, so the lower bar there is reasoned. In the suitcase picture this side's latissimus is drawn at about 0.43 of the farmer's, the ratio of the peaks in [1] (65% against 152% of a maximum effort); the timing figures re-read are for the side of the weight only. Its route, from the lower back round the side of the chest to the front of the upper arm bone, is standard textbook anatomy, from memory; from the front only its outer edge shows, and its origin is drawn as a line low on the side of the trunk.",
   "The finger and wrist flexors are drawn as one muscle, over the front of the forearm. The shoulder blade is drawn not moving: whether the weight draws it down was not checked.",
   "The weight is drawn as a dumbbell held end on. The hip bone is drawn in outline; the thigh bone and the legs are not drawn."
  ],

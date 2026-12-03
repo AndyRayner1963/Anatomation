@@ -20,7 +20,7 @@
   "Triceps runs down the back of the arm to the point of the elbow (the olecranon), and its long head also starts just below the socket on the shoulder blade, so it crosses both the shoulder and the elbow [4]. It straightens the elbow as the weight goes up. With the forearm upright the weight passes close to the elbow, so in this flat picture the elbow needs most help near the top, where the hands come in over the head.",
   "As the arm goes up, the shoulder blade (scapula) turns upwards on the chest wall so that its socket faces up (upward rotation) [1]. The upper and lower parts of the trapezius and serratus anterior are the muscles that turn it [2]; serratus anterior was most active with the arm raised above about 120° [2]. Here the shoulder blade turns from about 24° at the bottom to about 56° at the top, so about half of its whole turn happens during the press, and in the bone-pin study the rate of turning rose near the top of the range [1]. The rings for trapezius and serratus anterior sit where they pull on the collarbone and shoulder blade, not on a joint with a socket. Supraspinatus, under the acromion, holds the head of the arm bone in the socket while the arm is raised [4]; no press study read here recorded it.",
   "In eight competitive bodybuilders, a barbell press excited the shoulder muscles more than a press machine did, which the authors put down to steadying the path of a free weight; the chest muscle was more active pressing in front of the head than behind it, on the bar and on the machine [3]. In another group pressing a barbell in front of the head, the front deltoid and the chest muscle were more active than pressing behind the neck [5]. No study read here compared a dumbbell press with a machine, so one picture serves both.",
-  "Pressing with the elbows forward and the palms facing each other (a neutral grip) moves the arm forward out of the plane of the page, towards lifting it forwards (flexion), for which the front deltoid and the upper chest are the main lifters [4]. The machine press with a neutral grip in front of the head excited the chest muscle much more than the machine press behind the head [3]; a difference in the front deltoid between those two was not reported. This picture shows the elbows out to the side only."
+  "Pressing with the elbows forward and the palms facing each other (a neutral grip) moves the arm forward out of the plane of the page, towards lifting it forwards (flexion), for which the front deltoid and the upper chest are the main lifters [4]. The machine press with a neutral grip in front of the head excited the chest muscle much more than the machine press behind the head [3]; the front deltoid did not differ between those two while pressing, but was more active behind the head while lowering. This picture shows the elbows out to the side only."
  ],
  "structures": [
   {
@@ -83,7 +83,7 @@
     "scale": 3.3,
     "notch": [
      340,
-     296
+     276
     ],
     "frame": [
      0,
@@ -360,7 +360,7 @@
   },
   {
    "n": 3,
-   "text": "Coratella G, Tornatore G, Longo S, Esposito F, Cè E. Front vs back and barbell vs machine overhead press: an electromyographic analysis and implications for resistance training. Frontiers in Physiology 2022;13:825880. Eight competitive bodybuilders; barbell in front and behind the head, machine in front (neutral grip) and behind; surface electrodes on the three parts of the deltoid, upper trapezius, pectoralis major and triceps. Abstract read.",
+   "text": "Coratella G, Tornatore G, Longo S, Esposito F, Cè E. Front vs back and barbell vs machine overhead press: an electromyographic analysis and implications for resistance training. Frontiers in Physiology 2022;13:825880. Eight competitive bodybuilders; barbell in front and behind the head, machine in front (neutral grip) and behind; surface electrodes on the three parts of the deltoid, upper trapezius, pectoralis major and triceps. Full text read through a page-summary tool.",
    "url": "https://doi.org/10.3389/fphys.2022.825880",
    "checked": true
   },
@@ -380,6 +380,7 @@
  "simplified": [
   "Everything moves in the plane of the page, with the elbows out to the side. A press with the elbows forward moves the arm out of the page and is not drawn.",
   "The shoulder blade turns by a rule: hardly at all in the first 25° to 30° of arm lift, then 0.4° for each degree, from about 24° at the bottom of the press to 56° at the top. This follows the pattern measured in [1], which was raising a straight arm in the plane of the shoulder blade, not a press. Its tilting back and turning outwards [1] are left out, and so is the collarbone's movement backwards.",
+  "From the bottom of the press to the top, the head of the upper arm bone is drawn rising about 4.6 cm on the page, and about 7.5 cm counted from the arm hanging at the side: about 3.7 cm from the rise of the collarbone's outer end (about 16° as drawn) and about 3.8 cm from the turn of the shoulder blade. This follows from the collarbone and shoulder-blade angles drawn, with the collarbone's length kept; it is not a measured figure.",
   "The arm bone turns outwards on its long axis as the arm rises; that turn is out of the page and is not shown.",
   "The shoulder blade, supraspinatus and trapezius lie behind the rib cage or on the back of the body and are drawn as if seen through it. The lower corner of the shoulder blade is kept within the side of the chest, because in life it slides round the curved chest wall.",
   "Deltoid parts and serratus slips are drawn as flat fans; their thickening comes from a constant-area rule in the drawing, not from measurement.",

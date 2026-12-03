@@ -21,9 +21,15 @@
                 0.4 degrees for each degree of arm lift: about 26 degrees with the arm level, 54 at 160.
               pose.rhythm [start, ratio] changes the 25 and the 0.4.
               The joint between the arm bone and the socket (glenohumeral joint) takes the rest: arm - blade.
-              The collarbone's outer end rises with the blade: the blade turns about a point on the line of the
-              collarbone 4 cm in from its outer end, so the collarbone rises about 0.3 degrees per degree of
-              blade turn.
+              The shoulder girdle is a chain of two rigid bones: the collarbone (13.85 cm, breastbone end to the
+              joint with the acromion) turns up about its breastbone end by 0.28 degrees for each degree of
+              blade, and the shoulder blade, hung from the collarbone's outer end, turns by blade about that
+              joint.  0.28 is the ratio that makes the blade turn, for small angles, about a point on the line of
+              the collarbone 3.9 cm in from its outer end.  No other shift is added (except pose.lift).  So the
+              head of the arm bone rises, from arm 0: about 3.1 cm at arm 90 (blade 26: 1.7 cm from the collarbone,
+              1.4 cm from the blade's turn), about 7.5 cm at arm 165 (blade 56: 3.7 and 3.8 cm).
+              (Before phase 9 the blade turned about that fixed point, which shortened the collarbone by up to
+              1.2 cm at the top of the range.)
      elbow  : elbow bend, 0 = straight.  The forearm turns towards the front of the arm, which in this plane is
               the outside when the arm hangs and the top when the arm is level: with arm 90 and elbow 90 the
               forearm points straight up (the bottom of an overhead press).
@@ -59,7 +65,20 @@
                        give it; hidden in thumbnails.
      lift      text    Optional name of a track: the shoulder blade lifted (elevation), cm, moved straight up the
                        page together with the socket, acromion and arm; the collarbone turns up about its breastbone
-                       end to follow.  Absent = 0 (no lift).
+                       end to follow (so with a lift its drawn length is not kept exactly).  Absent = 0 (no lift).
+     fixHand   bool    Hold the hand (and a bar) still on the page and move the body instead: the whole drawing except
+                       the labels is shifted by the opposite of the hand's travel from where it is at pose.fixAt.
+                       Label anchors on the body move with it.  Use with 'bar' (hanging).  Absent = the trunk is still.
+     armFromHand bool  With fixHand (both hands fixed on a bar): the arm's angle is not read from the arm track but
+                       solved at each position so that the hand keeps the sideways distance from the trunk's midline
+                       it has at t = 0; the arm track gives only the angle at t = 0.  The body then moves only up and
+                       down the page, as it must when both hands hold a fixed bar.  The arm readout shows the solved
+                       angle.
+     fixAt     number  With fixHand: the position (0 to 100) at which the hand is where the unshifted drawing has it
+                       (default 0).  Choose it so that the body stays inside the frame.
+     barEnds   [x1, x2]  With 'bar': draw the bar from x1 to x2 (view-box units, fixed on the page) with an upright at
+                       each end, from above the frame down to just below the bar, so that it reads as fixed.  Absent =
+                       the bar runs across the whole frame.
      hip       bool    FIRST variant only.  Draw the right half of the pelvis (hip bone with its crest, the sacrum's
                        edge and the pubic bone) and widen the trunk outline at the waist and hips to hold it.  Needed by
                        obliques.  Crest top 37.5 cm below the sternal notch and 15 cm from the midline; the hip
@@ -132,7 +151,8 @@
    LABEL ANCHORS (data.labels, each {text, text2?, anchor, dx, dy, align?, by?:{variantId:{dx,dy,align}}}):
      acromion, clavicle, sternum, ribs, socket, spine (ridge of the shoulder blade), blade (its lower corner),
      humerus, elbow, fist, neck, wrist, waist (side of the trunk 31 cm below the notch), crest (top of the
-     hip-bone crest; with pose.hip).
+     hip-bone crest; with pose.hip), bar (with load 'bar': a point on the bar 12% of the way from its left end,
+     fixed on the page).
 */
 (function(){
 'use strict';
@@ -140,6 +160,9 @@ var U=window.ANAT,s=U.s,rad=U.rad,deg=U.deg,sm=U.sm,mixP=U.mixP,f1=U.f1,mkTrack=
 var LH=31,LF=25,RH=2.4,FC=LF+3.8,FR=3.4;
 /* Rest positions on the body, cm from the sternal notch; x to the viewer's right (the person's left), y down. */
 var SCJ=[-1.8,0.3],ACJ=[-15.6,-0.9],H0=[-17.6,3.9],PIV=[-11.7,-0.65];
+/* the collarbone turns up KCL degrees for each degree the shoulder blade turns: the ratio that makes the shoulder blade
+   turn, for small angles, about PIV, a point on the line of the collarbone 3.9 cm in from its outer end (0.28) */
+var KCL=Math.hypot(ACJ[0]-PIV[0],ACJ[1]-PIV[1])/Math.hypot(ACJ[0]-SCJ[0],ACJ[1]-SCJ[1]);
 var SCAP=[[-16.3,2.0,0],[-13.6,1.5,0],[-12.4,1.1,0],[-8.4,-0.9,0],[-7.3,2.4,0],[-7.2,4.7,0],[-7.5,9,1],[-8.3,13.4,1],[-9.4,16.8,1],[-11.2,14,1],[-13.2,10.4,1],[-14.8,7.8,0],[-15.5,6.4,0],[-15.6,5.6,0]];
 var ACRO=[[-15.0,-1.5],[-17.6,-1.75],[-19.7,-1.1],[-20.7,0.05],[-20.1,0.7],[-17.6,0.55],[-15.3,0.25]];
 var RIBS=[[1.4,-8.6,5.0],[4.2,-11.2,5.2],[7.0,-12.6,5.6],[9.6,-13.5,6.0],[12.0,-14.0,6.4],[14.2,-14.2,6.8],[16.2,-14.2,7.0]];
@@ -170,9 +193,11 @@ function torsoFront(svg,A,opt){
   var WAIST=V0.hip?[[-14.9,20],[-15.4,31],[-16.3,41],[-16.9,52],[-16.6,80]]:[[-14.6,20],[-13.4,36],[-14.6,52],[-15.4,80]];
 
   /* ---------- layers ---------- */
-  var gFO=s('g',{},svg),gFF=s('g',{},svg),gScap=s('g',{},svg),gDeep=s('g',{},svg),gRib=s('g',{},svg),gSerr=s('g',{opacity:0.85},svg),gClav=s('g',{},svg),
-      gBO=s('g',{stroke:'#98958e',fill:'#98958e','stroke-linecap':'round'},svg),gBF=s('g',{stroke:'#e6e4df',fill:'#e6e4df','stroke-linecap':'round'},svg),
-      gFront=s('g',{},svg),gTop=s('g',{},svg),gLoad=s('g',{},svg),gHand=s('g',{},svg),gX=s('g',{},svg),gOver=s('g',{},svg),gLab=s('g',{},svg);
+  /* with pose.fixHand the body is drawn in one group that is shifted so that the hand stays still on the page */
+  var fixAny=variants.some(function(v){return v.pose&&v.pose.fixHand;}),root=fixAny?s('g',{},svg):svg;
+  var gFO=s('g',{},root),gFF=s('g',{},root),gScap=s('g',{},root),gDeep=s('g',{},root),gRib=s('g',{},root),gSerr=s('g',{opacity:0.85},root),gClav=s('g',{},root),
+      gBO=s('g',{stroke:'#98958e',fill:'#98958e','stroke-linecap':'round'},root),gBF=s('g',{stroke:'#e6e4df',fill:'#e6e4df','stroke-linecap':'round'},root),
+      gFront=s('g',{},root),gTop=s('g',{},root),gLoad=s('g',{},root),gHand=s('g',{},root),gX=s('g',{},root),gOver=s('g',{},root),gLab=s('g',{},svg);
   gFront.setAttribute('opacity','0.9');
   var FLO={fill:'#d2cfc8',stroke:'#d2cfc8','stroke-width':2.6,'stroke-linejoin':'round'},FLF={fill:'#f6f5f2',stroke:'none'};
   /* head (pale, behind the neck) and trunk: outline first, then fill, so the arm merges with them */
@@ -225,7 +250,10 @@ function torsoFront(svg,A,opt){
   /* loads and hand */
   var DK='#3c4045',MD='#62676d',LD={};
   var kinds={};variants.forEach(function(v){if(v.pose&&v.pose.load)kinds[v.pose.load]=1;});
-  if(kinds.bar)LD.bar=s('path',{stroke:MD,'stroke-width':2.6*K,'stroke-linecap':'round',fill:'none'},gLoad);
+  if(kinds.bar){LD.bar=s('path',{stroke:MD,'stroke-width':2.6*K,'stroke-linecap':'round',fill:'none'},gLoad);
+    if(variants.some(function(v){return v.pose&&v.pose.barEnds;})){
+      LD.barS=s('path',{stroke:DK,'stroke-width':2.2*K,'stroke-linecap':'butt',fill:'none'},gLoad);
+      LD.barF=s('path',{stroke:DK,'stroke-width':1.6,'stroke-linecap':'round',fill:'none'},gLoad);}}
   if(kinds.cable){LD.cable=s('path',{stroke:'#55595e','stroke-width':1.6,fill:'none'},gLoad);LD.cring=s('circle',{r:1.6*K,fill:'none',stroke:DK,'stroke-width':2.2},gLoad);}
   if(kinds.dumbbell){LD.db=s('circle',{r:5.6*K,fill:MD,stroke:DK,'stroke-width':1.2},gLoad);LD.dbh=s('circle',{r:1.4*K,fill:DK},gLoad);}
   if(kinds['dumbbell-across']){LD.dbx=s('path',{stroke:DK,'stroke-width':1.3*K,'stroke-linecap':'round',fill:'none'},gLoad);LD.dbp=s('path',{stroke:MD,'stroke-width':3.2*K,'stroke-linecap':'butt',fill:'none'},gLoad);}
@@ -244,15 +272,28 @@ function torsoFront(svg,A,opt){
 
   /* ---------- geometry ---------- */
   function trk(name,t,def){return T[name]?T[name](t):def;}
-  function solve(t,v){
-    var P=v.pose||{},th=trk(P.arm||'arm',t,0),el=trk(P.elbow||'elbow',t,0),rh=P.rhythm||[25,0.4],bl;
+  function pose0(t,v,th){
+    var P=v.pose||{},el=trk(P.elbow||'elbow',t,0),rh=P.rhythm||[25,0.4],bl;
     bl=T[P.blade||'blade']?T[P.blade||'blade'](t):rh[1]*soft(th-rh[0],8);
     var o={th:th,el:el,bl:bl};if(P.lift&&T[P.lift])o.lf=T[P.lift](t);
     return o;
   }
+  function solve(t,v){
+    var P=v.pose||{},th=trk(P.arm||'arm',t,0);
+    if(P.armFromHand){
+      /* both hands fixed on the bar: the hand keeps its sideways distance from the midline at t = 0, and the arm's
+         angle is solved for that (Newton steps from the track's angle); the arm track gives only the angle at t = 0 */
+      var hx=function(tt,a){return frames(pose0(tt,v,a)).F(FC,0)[0];},X0=hx(0,trk(P.arm||'arm',0,0));
+      for(var it=0;it<8;it++){var f=hx(t,th)-X0;if(Math.abs(f)<1e-7)break;var d=(hx(t,th+0.01)-f-X0)/0.01;if(Math.abs(d)<1e-9)break;th-=f/d;}
+    }
+    return pose0(t,v,th);
+  }
   function frames(o){
     var g={o:o},b=rad(o.bl),th=rad(o.th),ps=rad(o.th+o.el);
-    g.sc=o.lf?function(p){var q=rot(p,PIV,b);return [q[0],q[1]-o.lf];}:function(p){return rot(p,PIV,b);};
+    /* shoulder girdle as a chain: the collarbone turns up about its breastbone end by KCL x blade (its length kept),
+       and the shoulder blade, hung from the collarbone's outer end, turns by blade about that joint */
+    var ac=rot(ACJ,SCJ,b*KCL),acx=ac[0]-ACJ[0],acy=ac[1]-ACJ[1];
+    g.sc=o.lf?function(p){var q=rot(p,ACJ,b);return [q[0]+acx,q[1]+acy-o.lf];}:function(p){var q=rot(p,ACJ,b);return [q[0]+acx,q[1]+acy];};
     g.scw=function(p,w){var q=g.sc(p);if(w){var ov=-13-q[0];if(ov>-3){var wr=-13-3*Math.tanh(ov/3);q=[q[0]+w*(Math.max(q[0],wr)-q[0]),q[1]];}}return q;};
     g.S=g.sc(H0);g.AC=g.sc(ACJ);
     g.u=[-Math.sin(th),Math.cos(th)];g.nf=[-Math.cos(th),-Math.sin(th)];
@@ -319,6 +360,9 @@ function torsoFront(svg,A,opt){
 
   function update(t,vi){
     vi=vi||0;var v=variants[vi]||variants[0],P=v.pose||{},o=solve(t,v),g=frames(o);g.th=o.th;g.bl=o.bl;
+    var sh=[0,0];
+    if(P.fixHand){var h0=frames(solve(P.fixAt||0,v)).F(FC,0),h1=g.F(FC,0);sh=[(h0[0]-h1[0])*K,(h0[1]-h1[1])*K];}
+    if(fixAny)root.setAttribute('transform','translate('+sh[0].toFixed(2)+','+sh[1].toFixed(2)+')');
     var S=g.S,E=g.E;
     /* trunk outline: neck, the slope of the shoulder to the acromion, the side of the chest; the left side at rest */
     var top=g.sc([-18.6,-2.4]),arm=[-15.0,9.5],R=[[-5.2,-13.5],[-5.9,-7.2],mixP([-10.5,-4.6],top,0.25),top,g.sc([-21.2,1.5]),[-16.5,6.5],arm].concat(WAIST);
@@ -353,10 +397,16 @@ function torsoFront(svg,A,opt){
     fist.setAttribute('cx',fc[0].toFixed(1));fist.setAttribute('cy',fc[1].toFixed(1));
     thumbL.setAttribute('d','M'+f1(W(g.F(FC-1.6,-2.2)))+'L'+f1(W(g.F(FC+1.4,-2.6)))+'M'+f1(W(g.F(FC+2.2,1.8)))+'L'+f1(W(g.F(FC+2.4,-1.4))));
     var ld=P.load;
-    show(LD.bar,ld==='bar');show(LD.cable,ld==='cable');show(LD.cring,ld==='cable');show(LD.db,ld==='dumbbell');show(LD.dbh,ld==='dumbbell');
+    show(LD.bar,ld==='bar');show(LD.barS,ld==='bar'&&!!P.barEnds);show(LD.barF,ld==='bar'&&!!P.barEnds);show(LD.cable,ld==='cable');show(LD.cring,ld==='cable');show(LD.db,ld==='dumbbell');show(LD.dbh,ld==='dumbbell');
     show(LD.dbx,ld==='dumbbell-across');show(LD.dbp,ld==='dumbbell-across');show(LD.lever,ld==='handle');show(LD.grip,ld==='handle');
     var pull=[0,1];
-    if(ld==='bar'){LD.bar.setAttribute('d','M-30,'+fc[1].toFixed(1)+'L430,'+fc[1].toFixed(1));pull=[0,-1];}
+    if(ld==='bar'){var be=P.barEnds,by=fc[1];
+      if(be){var bx1=be[0]-sh[0],bx2=be[1]-sh[0],bt=(V0.frame?V0.frame[1]:0)-10-sh[1],bh=2.6*K;
+        LD.bar.setAttribute('d','M'+bx1.toFixed(1)+','+by.toFixed(1)+'L'+bx2.toFixed(1)+','+by.toFixed(1));
+        LD.barS.setAttribute('d','M'+bx1.toFixed(1)+','+bt.toFixed(1)+'L'+bx1.toFixed(1)+','+(by+bh).toFixed(1)+'M'+bx2.toFixed(1)+','+bt.toFixed(1)+'L'+bx2.toFixed(1)+','+(by+bh).toFixed(1));
+        LD.barF.setAttribute('d','M'+(bx1-3*K).toFixed(1)+','+(by+bh).toFixed(1)+'L'+(bx1+3*K).toFixed(1)+','+(by+bh).toFixed(1)+'M'+(bx2-3*K).toFixed(1)+','+(by+bh).toFixed(1)+'L'+(bx2+3*K).toFixed(1)+','+(by+bh).toFixed(1));}
+      else LD.bar.setAttribute('d','M-30,'+by.toFixed(1)+'L430,'+by.toFixed(1));
+      pull=[0,-1];}
     else if(ld==='cable'){var an=P.anchor||[420,560],cp=W(g.F(FC+FR+0.6,0));LD.cable.setAttribute('d','M'+f1(cp)+'L'+f1(an));LD.cring.setAttribute('cx',cp[0].toFixed(1));LD.cring.setAttribute('cy',cp[1].toFixed(1));pull=unit(sub(an,cp));}
     else if(ld==='dumbbell'){[LD.db,LD.dbh].forEach(function(e){e.setAttribute('cx',fc[0].toFixed(1));e.setAttribute('cy',fc[1].toFixed(1));});}
     else if(ld==='dumbbell-across'){var c0=g.F(FC,0);LD.dbx.setAttribute('d','M'+f1(W(add(c0,nff,-8.5)))+'L'+f1(W(add(c0,nff,8.5))));
@@ -379,6 +429,8 @@ function torsoFront(svg,A,opt){
     var anchors={acromion:W(g.sc([-19.4,-1.3])),clavicle:W(g.C(0.42,0)),sternum:W([0,9]),ribs:W([-12.6,13.4]),socket:W(g.sc([-15.0,3.9])),spine:W(g.sc([-10.5,2.6])),
       blade:W(g.scw([-9.4,16.6],1)),humerus:W(g.H(LH*0.6,0)),elbow:Ep,fist:fc,neck:W([-4.6,-10]),
       wrist:W(g.F(LF,0)),waist:W([-14.5,31]),crest:W([-12.6,37.4])};
+    for(var an in anchors)anchors[an]=[anchors[an][0]+sh[0],anchors[an][1]+sh[1]];
+    if(ld==='bar'){var bxs=P.barEnds?P.barEnds:[fc[0]+sh[0]-120,fc[0]+sh[0]+120];anchors.bar=[bxs[0]+(bxs[1]-bxs[0])*0.12,fc[1]+sh[1]];}
     labels.forEach(function(lb){var LL=(lb.L.by&&lb.L.by[v.id])||lb.L,p=anchors[lb.L.anchor]||[0,0],q=[p[0]+LL.dx,p[1]+LL.dy];lb.tx.setAttribute('text-anchor',LL.align||lb.L.align||'middle');lb.dot.setAttribute('cx',p[0].toFixed(1));lb.dot.setAttribute('cy',p[1].toFixed(1));
       lb.ln.setAttribute('d','M'+f1(p)+'L'+f1(q));var ty=q[1]+(LL.dy<0?-(lb.t2?16:4):11);lb.tx.setAttribute('x',q[0].toFixed(1));lb.tx.setAttribute('y',ty.toFixed(1));if(lb.t2)lb.t2.setAttribute('x',q[0].toFixed(1));});
     out.read.arm=Math.round(o.th)+'°';out.read.blade=Math.round(o.bl)+'°';out.read.joint=Math.round(o.th-o.bl)+'°';

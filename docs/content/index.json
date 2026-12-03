@@ -1142,14 +1142,16 @@
     "Upper trapezius",
     "Supraspinatus",
     "Deltoid, middle part",
-    "Obliques (side wall)"
+    "Obliques (side wall)",
+    "Latissimus dorsi"
    ],
    "latin": [
     "Mm. flexores digitorum et carpi",
     "M. trapezius, pars descendens",
     "M. supraspinatus",
     "M. deltoideus, pars acromialis",
-    "Mm. obliqui abdominis, m. quadratus lumborum"
+    "Mm. obliqui abdominis, m. quadratus lumborum",
+    "M. latissimus dorsi"
    ],
    "rig": "torso-front",
    "file": "content/carry.json",
