@@ -10,6 +10,8 @@ function player(app,A,vStart){
   var svg=s('svg',{role:'img','aria-label':A.title+' animation'}),rig=U.rigs[A.rig](svg,A);svg.setAttribute('viewBox',rig.viewBox);
   var st={t:0,playing:!window.matchMedia('(prefers-reduced-motion: reduce)').matches,speed:1,vi:Math.max(0,vStart||0),last:0};
   var now=h('div',{class:'nowphase'}),view=h('div',{class:'viewnote',text:A.view});
+  /* The phase name and the view note sit in a row above the picture, never on it. The name's box is as wide as the family's longest name, so the note beside it wraps the same way at every position. */
+  var nameLen=0;A.phases.forEach(function(p){nameLen=Math.max(nameLen,p.name.length);});now.style.flex='0 0 '+((nameLen+7)*0.9).toFixed(1)+'ch';
   var ICON={play:'<svg viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z"/></svg>',pause:'<svg viewBox="0 0 20 20"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg>'};
   var pbtn=h('button',{class:'pbtn',type:'button',id:'play'}),sbtn=h('button',{class:'sbtn',type:'button',id:'speed','aria-label':'Playback speed',text:'1×'});
   var strip=h('div',{class:'strip'}),segs=A.phases.map(function(p){var e=h('div',{class:'seg'+(p.stance===false?' swing':''),text:(p.to-p.from)<9?'':p.short});e.style.width=(p.to-p.from)+'%';strip.append(e);return e;});
@@ -40,7 +42,7 @@ function player(app,A,vStart){
     return line;
   }
   var page=h('div',{class:'player'},
-    h('div',{class:'stagecol'},h('div',{class:'stage'},svg,now,view,h('div',{class:'inkey'},key,readLine,h('div',{class:'ringnote',text:'Rings mark where a muscle or tendon crosses a joint.'}))),controls,brace,vwrap,vwrap?vnote:null,A.stageNote?h('p',{class:'vnote',text:A.stageNote}):null),
+    h('div',{class:'stagecol'},h('div',{class:'stage'},h('div',{class:'stagehead'},now,view),svg,h('div',{class:'inkey'},key,readLine,h('div',{class:'ringnote',text:'Rings mark where a muscle or tendon crosses a joint.'}))),controls,brace,vwrap,vwrap?vnote:null,A.stageNote?h('p',{class:'vnote',text:A.stageNote}):null),
     h('div',{},
       h('h2',{style:'margin-top:0',text:'In More Detail'}),A.summary.map(function(x){return h('p',{text:nocite(x)});}),
       h('p',{class:'names',text:'Latin names: '+A.structures.map(function(x){return x.name+' – '+x.latin;}).join('; ')+'.'}),
@@ -73,8 +75,18 @@ function player(app,A,vStart){
   scrub.addEventListener('pointermove',function(e){if(dragging)setFromX(e.clientX);});
   ['pointerup','pointercancel'].forEach(function(n){scrub.addEventListener(n,function(){dragging=false;});});
   scrub.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?0.01:e.key==='ArrowLeft'?-0.01:0;if(e.key==='Home'){st.t=0;}else if(e.key==='End'){st.t=0.9999;}else if(!d)return;st.t=Math.max(0,Math.min(0.9999,st.t+d));st.playing=false;render();e.preventDefault();});
-  window.__anat={frames:[]};render();raf=requestAnimationFrame(tick);
-  return function(){cancelAnimationFrame(raf);};
+  /* One-screen rule: on a phone-width screen the picture gives up height until the controls end on the first screen,
+     and until the variant buttons do too when that costs no more than 40 px. */
+  function fit(){
+    svg.style.maxHeight='';
+    if(window.innerWidth>=940)return;
+    var vh=window.innerHeight,y=window.scrollY||0,h0=svg.getBoundingClientRect().height;
+    var need=controls.getBoundingClientRect().bottom+y+2-vh;if(need<0)need=0;
+    if(vwrap){var nv=vwrap.getBoundingClientRect().bottom+y+2-vh;if(nv>need&&nv<=need+40)need=nv;}
+    if(need>0)svg.style.maxHeight=Math.max(140,Math.floor(h0-need))+'px';
+  }
+  window.__anat={frames:[]};render();fit();var fitRaf=requestAnimationFrame(fit);window.addEventListener('resize',fit);raf=requestAnimationFrame(tick);
+  return function(){cancelAnimationFrame(raf);cancelAnimationFrame(fitRaf);window.removeEventListener('resize',fit);};
 }
 
 U.player=player;

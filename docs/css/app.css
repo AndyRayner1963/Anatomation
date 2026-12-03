@@ -33,8 +33,9 @@ small,.small{font-size:12.5px;color:var(--muted)}
 .stage svg{display:block;width:100%;height:auto;max-height:62vh}
 @media(max-width:939px){.stage svg{max-height:42vh}h1{font-size:22px}.brief{font-size:14px;line-height:1.4;margin-bottom:8px}main{padding-top:10px}}
 .inkey{border-top:1px solid var(--line);padding:7px 10px 8px;background:#fff}
-.nowphase{position:absolute;left:10px;top:8px;font-size:12.5px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:8px;padding:2px 8px}
-.viewnote{position:absolute;right:10px;top:8px;font-size:11px;color:var(--muted);max-width:46%;text-align:right;line-height:1.3}
+.stagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 10px;border-bottom:1px solid var(--line);background:#fff}
+.nowphase{font-size:12.5px;line-height:20px;white-space:nowrap}
+.viewnote{flex:1 1 0;min-width:0;font-size:11px;color:var(--muted);text-align:right;line-height:14px}
 .controls{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:10px}
 .pbtn{width:46px;height:46px;border-radius:50%;border:1px solid var(--ink);background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
 .pbtn svg{width:18px;height:18px;fill:#fff}
