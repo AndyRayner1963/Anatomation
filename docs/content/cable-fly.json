@@ -18,7 +18,7 @@
   "Only the shoulder moves. The upper arm bone (humerus) swings forwards in a level arc, from out to the side to in front of the chest (horizontal adduction); the elbow stays slightly bent and nearly still. The chest muscle (pectoralis major) and the front part of the deltoid pass in front of the shoulder joint, so they shorten as the arm comes forwards [1].",
   "The chest muscle's lower and middle part (sternocostal) starts on the breastbone (sternum) and rib cartilages, its upper part (clavicular) on the inner half of the collarbone (clavicle); both end on one tendon on the front of the humerus below its head. The front deltoid runs from the outer third of the collarbone to halfway down the outside of the humerus [1].",
   "The cable decides where the effort falls. The pulley is to the side of you and a little behind, so the cable pulls the hand outwards and back for the whole sweep. Its leverage at the shoulder (the readout under the key, the distance from the shoulder joint to the line of the cable) is worked out from the drawing: about 30 cm with the arm out to the side, about 60 cm part-way through the sweep, and still about 45 cm with the hands in front of the chest. With a dumbbell, lying on a bench, the weight pulls straight towards the floor, and its leverage at the shoulder shrinks to nothing as the arms come up over the chest. This is mechanics, not measurement: no study read here recorded muscle activity through the range of a cable fly.",
-  "What was measured: in 14 men, chest muscle activity in the bent-forward cable crossover did not differ from the barbell bench press or the pec deck machine [2]. In 17 trained men, chest activity in a dumbbell fly was 16% lower than in the bench press overall, lower mainly in the upper part of the range, and biceps activity was 76% higher [3]. The biceps crosses the front of the shoulder and the elbow, and the authors suggest it helps hold the bent elbow and the arm; that study used dumbbells, not cables [3]."
+  "What was measured: in 14 men, chest muscle activity in the bent-forward cable crossover did not differ from the barbell bench press or the pec deck machine [2]. In 17 trained men, chest activity in the bench press was 16% higher than in a dumbbell fly overall, lower mainly in the upper part of the range, and biceps activity was 76% higher [3]. The biceps crosses the front of the shoulder and the elbow, and the authors suggest it helps hold the bent elbow and the arm; that study used dumbbells, not cables [3]."
  ],
  "structures": [
   {
@@ -68,11 +68,13 @@
      470
     ],
     "frame": [
-     0,
-     34,
-     400,
-     352
-    ]
+     7,
+     69,
+     386,
+     319
+    ],
+    "trueArm": "short",
+    "trueLen": true
    },
    "gain": {
     "pec_sternal": 1,
@@ -307,7 +309,8 @@
   "Seated and standing cable flies are drawn alike. Standing, the trunk must also be held steady; that is not shown.",
   "Whether the shoulder blade moves forward at the end of the sweep was not checked in a source; it is drawn moving only slightly, and serratus anterior is left out.",
   "Activity bars are relative (low, moderate, high). They are not measurements of you.",
-  "Seen from above, the upper arm is drawn almost level with the shoulders; its small tilt out of the page cannot be seen."
+  "Seen from above, the upper arm is drawn almost level with the shoulders; its small tilt out of the page cannot be seen.",
+  "The arm readout is the true angle of the upper arm in front of or behind the shoulder line: the angle between the upper arm and the upright plane through both shoulders, allowing for the small tilt drawn. The tilt is an estimate, not measured; it changes the figure by up to 4°."
  ],
  "swole": {
   "C03": "cable",

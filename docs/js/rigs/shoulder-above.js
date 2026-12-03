@@ -41,11 +41,21 @@
      props    ["bench"] or ["pad"]: the back pad behind the trunk, seen from above as a rectangle.
      act      {structureId: curveName}  Optional.  For this variant, the activity curve a structure follows in place
               of its "act" in data.structures.  variant.gain still scales it.
-     frame    [x, y, w, h]  Read from the FIRST variant only: the view box (default [0, 0, 400, 440]).  Keep w 400 and
-              h at most 440.
+     frame    [x, y, w, h]  Read from the FIRST variant only: the view box (default [0, 0, 400, 440]).  Keep h at most
+              440.  w may be less than 400 to crop empty space: on a phone the stage is about 356 px wide and at
+              most 294 px tall (at 390 by 700), so the figure is drawn largest when w/h is near 1.2 and the frame
+              hugs the figure.  The words Front and Back sit at x + 17 and move with the frame.
      both     true  Optional.  A second, pale left arm (flesh and bones only, no muscles), the right arm mirrored about
               the midline (x = 74).  With ik {x: 74} both fists meet on the midline, for a two-handed task such as a
               press with one handle.  Absent or false: nothing is drawn.
+     trueArm  true or "short"  Optional.  The armH readout becomes the true angle of the upper arm in front of or behind
+              the line of the shoulders, allowing for drop: the angle between the upper arm and the plane through both
+              shoulders and the trunk's long axis, asin(cos(drop) * sin(armH)).  true: "22° behind shoulder line",
+              "76° ahead of shoulder line", "level with shoulder line".  "short" (for a readout line that also carries
+              the lever): "22° behind", "76° in front", "level".  Absent: the angle as drawn ("40° forward").
+     trueLen  true  Optional.  Each muscle's belly keeps its volume over its true length, allowing for drop and fdrop
+              (each point along the arm is given its distance out of the page), not over its shortened drawn length,
+              so a muscle along a tilted upper arm does not swell.  Absent: the drawn length, as before.
      lever3d  true  Optional, with load "cable".  The lever readout also allows for the fist's height below (or above)
               the shoulder, LH*sin(drop) + FC*sin(fdrop), taking the line of pull as parallel to the page (a level
               pull); it becomes the 3D distance from the shoulder joint to that line.  Absent: the in-page distance only.
@@ -54,7 +64,8 @@
      Missing tracks default to: armH 0, elbow 0, drop pose.drop or 0, fdrop 0, rot 0, blade 0.4, reach 200.
    ACTIVITY CURVES (data.activity): any names; each structure's "act" names its curve (0 to 1).
 
-   READOUT KEYS the rig fills: armH ("40° forward", "out to the side", "15° back"), elbow ("90° bent", the true
+   READOUT KEYS the rig fills: armH ("40° forward", "out to the side", "15° back"; with pose.trueArm the true angle,
+     "22° behind shoulder line"), elbow ("90° bent", the true
      angle allowing for drop and fdrop), blade ("drawn back", "midway", "forward"), rot ("25° turned out"), lever (with load
      "cable": the perpendicular distance from the shoulder joint to the cable, in cm, worked out from the drawing;
      see pose.lever3d), twist (with load "cable": the perpendicular distance in cm from the axis of trunk rotation to
@@ -182,13 +193,16 @@ function shoulderAbove(svg,A,opt){
   }
   /* point helpers: along the humerus (a px down the bone as if unshortened, o px towards its front),
      along the forearm, and in the shoulder blade's own frame (p towards the socket, q backwards) */
-  function frames(o){
-    var g={o:o};
-    g.Hm=function(a,q){return [o.H[0]+o.u[0]*a*o.c+o.na[0]*q,o.H[1]+o.u[1]*a*o.c+o.na[1]*q];};
-    g.Fm=function(a,q){return [o.E[0]+o.f[0]*a*o.cf+o.fa[0]*q,o.E[1]+o.f[1]*a*o.cf+o.fa[1]*q];};
+  /* z3 (pose.trueLen only): each arm point also carries its distance out of the page as a third number, so that a
+     muscle's true length can be measured; points on the girdle and rib cage lie in the page (z 0) */
+  function frames(o,z3){
+    var g={o:o},sd=z3?Math.sin(rad(clamp(o.drop,-90,90))):0,sf=z3?Math.sin(rad(clamp(o.fdrop,-85,85))):0;
+    g.Hm=function(a,q){var p=[o.H[0]+o.u[0]*a*o.c+o.na[0]*q,o.H[1]+o.u[1]*a*o.c+o.na[1]*q];if(z3)p.push(a*sd);return p;};
+    g.Fm=function(a,q){var p=[o.E[0]+o.f[0]*a*o.cf+o.fa[0]*q,o.E[1]+o.f[1]*a*o.cf+o.fa[1]*q];if(z3)p.push(LH*sd+a*sf);return p;};
     g.Sc=function(p,q){return [o.H[0]+o.d[0]*p+o.nb[0]*q,o.H[1]+o.d[1]*p+o.nb[1]*q];};
     g.Cl=function(w,q){var dc=unit(sub(o.AC,SC)),an=[dc[1],-dc[0]];return [SC[0]+(o.AC[0]-SC[0])*w+an[0]*q,SC[1]+(o.AC[1]-SC[1])*w+an[1]*q];};
     var h=rad(o.el/2);g.ole=add(o.E,unit([-o.na[0]*Math.cos(h)+o.u[0]*Math.sin(h),-o.na[1]*Math.cos(h)+o.u[1]*Math.sin(h)]),7);
+    if(z3)g.ole.push(LH*sd);
     return g;
   }
   var RIBS=function(off){return [[MX,CY],RA+off,RB+off];};
@@ -355,7 +369,17 @@ function shoulderAbove(svg,A,opt){
     if(lat){var la=out.act.latissimus,rt=ribbon(latTendon(g),{tp:LTO.tp,td:LTO.td,wt:LTO.wt,wb:LTO.wb,Lb0:LREST.ten.Lb}),fs=latSheet(o,clamp(Math.pow(LREST.ten.L/rt.L,0.35),0.8,1.3));
       lat.sheet.set(fs,la);lat.ten.set(rt,la);lat.see.set(rt,la);}
     var ringAt={};
-    SPECIAL.concat(order).forEach(function(id){var D=DEF[id],r=ribbon(wrap(D.P(g),D.obs(o)),{tp:D.tp,td:D.td,wt:D.wt,wb:D.wb,Lb0:REST[id].Lb});
+    /* pose.trueLen: a belly keeps its volume over its true length, not its drawn one.  The control line's length with each
+       point's distance out of the page, over its drawn length, scales the whole drawn line to its true length; the
+       tendons are taken off that to give the true belly length, and Lb0 is set so the ribbon thickens by
+       sqrt(resting belly / true belly) */
+    var g3=P.trueLen?frames(o,true):null;
+    function lb0(id,W){var D=DEF[id];if(!g3)return REST[id].Lb;var Q=D.P(g3),l2=0,l3=0,i;
+      for(i=1;i<Q.length;i++){var dx=Q[i][0]-Q[i-1][0],dy=Q[i][1]-Q[i-1][1],dz=(Q[i][2]||0)-(Q[i-1][2]||0);l2+=Math.hypot(dx,dy);l3+=Math.sqrt(dx*dx+dy*dy+dz*dz);}
+      if(!(l2>0))return REST[id].Lb;
+      var r0=ribbon(W,{tp:D.tp,td:D.td,wt:D.wt,wb:D.wb,n:8}),LbT=Math.max(r0.L*l3/l2-D.tp-D.td,6),Lb=Math.max(r0.L-D.tp-D.td,6);
+      return REST[id].Lb*Lb/LbT;}
+    SPECIAL.concat(order).forEach(function(id){var D=DEF[id],W=wrap(D.P(g),D.obs(o)),r=ribbon(W,{tp:D.tp,td:D.td,wt:D.wt,wb:D.wb,Lb0:lb0(id,W)});
       mus[id].set(r,out.act[id]);(rings[id]||[]).forEach(function(x){var q=softNear(r.pts,JW[x.j]);ringAt[id+x.j]=q;x.ring.put(q);});});
     /* the latissimus ring sits where it passes behind the joint (A); if the rear deltoid's ring is within 13 px it slides
        back along the line towards the sheet until the two rings are apart */
@@ -384,6 +408,9 @@ function shoulderAbove(svg,A,opt){
     /* readouts */
     var Ar=Math.round(o.A);
     out.read.armH=Ar===0?'out to the side':Ar>0?Ar+'° forward':(-Ar)+'° back';
+    /* pose.trueArm: the true angle between the upper arm and the plane through both shoulders and the trunk's long axis */
+    if(P.trueArm){var At=Math.round(deg(Math.asin(clamp(o.c*Math.sin(rad(o.A)),-1,1))));
+      out.read.armH=P.trueArm==='short'?(At===0?'level':At>0?At+'° in front':(-At)+'° behind'):(At===0?'level with shoulder line':At>0?At+'° ahead of shoulder line':(-At)+'° behind shoulder line');}
     out.read.elbow=Math.round(o.elTrue)+'° bent';
     out.read.blade=o.blade<0.34?'drawn back':o.blade<0.67?'midway':'forward';
     var rr=Math.round(o.rot);out.read.rot=rr===0?'forearm forwards':rr>0?rr+'° turned out':(-rr)+'° turned in';

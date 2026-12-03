@@ -319,6 +319,12 @@
    "text": "Villalba MM and others. Forearm position influences triceps brachii activation during triceps push-down exercise. International Journal of Strength and Conditioning 2024;4(1). 22 adults, single-arm pushdown, palms down or up, with a handle or a strap: long head activity was higher palms up with the handle than in every other condition. Not rope against bar. Abstract read.",
    "url": "https://doi.org/10.47206/ijsc.v4i1.250",
    "checked": true
+  },
+  {
+   "n": 7,
+   "text": "Effect of elbow joint angles on electromyographic activity versus force relationships of synergistic muscles of the triceps brachii. PLoS ONE 2021 (authors, volume and article number not captured). 17 adults; held elbow extension at 20%, 40%, 60% and 80% of maximum force with the elbow at 60°, 90° and 120° (120° the most extended); surface recordings from the long, lateral and medial heads; at 60% of maximum and above, activity at 120° was significantly lower than at 60° or 90° in each head. Abstract read through a page-fetch tool (summary) by a research agent in the phase 9 source check. Held efforts at matched force, not a lift under a fixed load.",
+   "url": "",
+   "checked": true
   }
  ],
  "simplified": [
@@ -327,7 +333,8 @@
   "The shoulder blade is a sketch. It turns by a fifth of the arm's angle, an approximation of how it follows the arm when seen from the side.",
   "The lateral head covers the medial head in life; here the medial head is left visible near the elbow.",
   "The lower activity while lowering is an estimate.",
-  "The rope and bar pushdowns are drawn with the same arm and the same activity. The forearm is not drawn turned, so the grip shows only in the handle at the fist."
+  "The rope and bar pushdowns are drawn with the same arm and the same activity. The forearm is not drawn turned, so the grip shows only in the handle at the fist.",
+  "The shape of the activity bars through the lift is reasoned, not measured: no study read reports triceps activity by part of the range in a pushdown or an overhead extension. One study of held efforts at three elbow angles found each head less active with the elbow nearly straight than at the two more bent angles, at 60% of maximum force and above [7]. That agrees with the bars falling towards the straight arm. It found no difference between the two more bent angles, so the low start drawn at the deepest bend has no measurement behind it."
  ],
  "swole": {
   "T01": "bar",

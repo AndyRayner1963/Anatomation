@@ -89,13 +89,18 @@
      400,
      400
     ],
-    "forceAlign": "end"
+    "forceAlign": "end",
+    "view": [
+     1.75,
+     245,
+     236
+    ]
    },
    "gain": {
     "gastrocnemius": 1.0,
     "soleus": 0.9
    },
-   "note": "Calf raise on the leg press, knee nearly straight (6° bent here), ball of the foot on the lower edge of the plate. Both calf muscles work; gastrocnemius stays near its standing length. Also the picture for a standing calf raise. Ankle drawn from 15° foot-up to 30° foot-down."
+   "note": "Calf raise on the leg press, knee nearly straight (6° bent here), ball of the foot on the lower edge of the plate. Both calf muscles work; gastrocnemius stays near its standing length. Also the picture for a standing calf raise. Ankle drawn from 15° foot-up to 30° foot-down. Drawn about 1.75 times larger than the knee-bent picture, so that the shin, ankle and foot can be read."
   },
   {
    "id": "seated",

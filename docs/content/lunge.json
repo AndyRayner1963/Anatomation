@@ -12,18 +12,18 @@
   "Rear-foot-raised split squat"
  ],
  "rig": "leg-side",
- "view": "Front leg from the inside; the rear leg drawn pale behind it.",
+ "view": "Front leg from the inside; the rear leg, nearer to you, in outline.",
  "loopSeconds": 5,
  "thumbAt": 50,
  "brief": "The front leg lowers and lifts the body. The quadriceps straighten the knee; gluteus maximus straightens the hip, hardest on the way up.",
  "summary": [
   "In a lunge the feet are set one in front of the other and the body is lowered until the rear knee nears the floor, then lifted again. The front leg does most of the work; the rear leg steadies the body. Only the lowering and lifting on a planted front foot are drawn. The step itself (forwards, backwards, or onwards in a walking lunge) is not.",
   "The quadriceps, the four muscles on the front of the thigh, straighten the knee. Three of them, the vasti, cross only the knee. The fourth, rectus femoris, starts on the front lower spine of the hip bone (anterior inferior iliac spine) and so crosses the hip as well. Gluteus maximus, the large buttock muscle, straightens the hip (hip extension). The hamstrings run from the sitting bone (ischial tuberosity) across the back of the hip and the knee. Adductor magnus, the largest of the inner-thigh muscles, runs from the sitting bone and the lower pubic bone to the back of the thigh bone and to a bump just above the inside of the knee (the adductor tubercle); it crosses the hip only, and its rear part helps straighten the hip.",
-  "In twenty adults lunging forwards with a load they could lift twelve times, the quadriceps, gluteus maximus and gluteus medius were highly active and the hamstrings only moderately so. Gluteus maximus was far more active while rising (about 53 to 60% of a maximal voluntary contraction) than while lowering (about 17 to 23%) [1].",
+  "In twenty adults lunging forwards with a load they could lift twelve times, the authors rated the quadriceps, gluteus maximus and gluteus medius as highly active and the hamstrings as moderately so; gluteus medius averaged 22 to 26% of a maximal voluntary contraction while rising. Gluteus maximus was far more active while rising (about 53 to 60% of a maximal voluntary contraction) than while lowering (about 17 to 23%). Those figures average two versions of the lunge: with the feet kept in place, as drawn, it was about 48% rising and 22% lowering; stepping forward into each lunge and back again, about 64% and 18% [1].",
   "A longer step raised the activity of most muscles during the lowering, including the vasti, the hamstrings and gluteus maximus; rectus femoris did not change [1]. In another study a longer forward step placed the greatest demand on the hip extensors [3]. Leaning the trunk forward bent the hip further and raised the work of the hip extensors: gluteus maximus and biceps femoris (the outer hamstring) were more active than with the trunk upright. Leaning back did not change muscle activity [2].",
   "Forward and reverse lunges are drawn as one picture. A forward lunge steps out and brakes the body on the front foot; a reverse lunge steps back. One small study of four people reported higher activity in the working muscles and a lower peak shearing force at the knee in the reverse lunge, but gave no figures [4]. Nothing read showed a difference in the joint angles that a drawing could show.",
   "With the rear foot raised on a bench, the front leg did about 84% of the total vertical push against the floor and bench in 26 trained men, so this split squat works mainly one leg [5]. A review of gluteus maximus studies found similar activity in a split squat (about 70%) and in two lunges (66 to 67%), from different studies with different loads [6].",
-  "Gluteus medius, on the outer side of the hip, is not drawn: this side view cannot show it. It steadies the pelvis whenever one leg takes most of the weight, and it was highly active in the lunge study [1]."
+  "Gluteus medius, on the outer side of the hip, is not drawn: this side view cannot show it. It steadies the pelvis whenever one leg takes most of the weight, and the lunge study's authors rated it highly active, at 22 to 26% of a maximal voluntary contraction while rising [1]."
  ],
  "structures": [
   {
@@ -93,6 +93,7 @@
     "forceText": "floor push",
     "forceAlign": "middle",
     "other": {
+     "front": true,
      "foot": [
       42,
       405
@@ -132,6 +133,7 @@
     "forceText": "floor push",
     "forceAlign": "middle",
     "other": {
+     "front": true,
      "foot": [
       42,
       405
@@ -155,12 +157,12 @@
    "pose": {
     "mode": "fixed-foot",
     "foot": [
-     300,
+     308,
      405
     ],
     "footAngle": 0,
     "hip": [
-     200,
+     208,
      120
     ],
     "hipDir": 92,
@@ -172,8 +174,9 @@
     "forceText": "floor push",
     "forceAlign": "middle",
     "other": {
+     "front": true,
      "foot": [
-      36,
+      44,
       255
      ],
      "contact": "instep",
@@ -183,7 +186,7 @@
      "knee": "kneeRaised"
     },
     "rearBench": [
-     -40,
+     -36,
      26
     ]
    },
@@ -547,9 +550,9 @@
   "Joint angles are illustrative, not from a study. The trunk lean of the forward variant (about 30° at the bottom) is chosen for the drawing; the study did not state its size in the abstract read [2]. How far the front knee travels over the foot was not found and is drawn moderate.",
   "Step length is fixed in the drawing. A longer step raises activity in most muscles while lowering [1] and loads the hip extensors more [3].",
   "Adductor magnus activity in the lunge was not measured in any source read (one measured adductor longus, a different inner-thigh muscle, as moderate [1]); its bar is from memory.",
-  "Gluteus medius is not drawn: it lies on the outer side of the hip, out of this view. It steadies the pelvis on the front leg and was highly active [1].",
+  "Gluteus medius is not drawn: it lies on the outer side of the hip, out of this view. It steadies the pelvis on the front leg and averaged 22 to 26% of a maximal voluntary contraction while rising [1].",
   "Gluteus maximus lies on the outer side of the hip. From the inside it would be hidden by the pelvis, so it is drawn as if seen through. Adductor magnus is drawn as one narrow band; it is really a broad sheet that covers much of the inner thigh.",
-  "The rear leg is drawn pale, as bones and outline only, behind the front leg; from the inside of the front leg it would really be nearer the viewer. Its share of the load is shown only for the raised-foot version [5]; for the floor lunge it was not found.",
+  "The rear leg is nearer to you than the front leg, so it is drawn in front of it as bone and skin edges only, with no fill, so that the front leg's muscles and rings show through it. No muscles are drawn on the rear leg. Its share of the load is shown only for the raised-foot version [5]; for the floor lunge it was not found.",
   "Bones are simplified. The kneecap slides round the end of the thigh bone by a fixed rule, and the foot is drawn as rigid blocks."
  ],
  "swole": {

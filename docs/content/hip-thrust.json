@@ -17,9 +17,9 @@
   "In the hip thrust the upper back rests across the edge of a bench, the feet are flat on the floor and a bar lies across the front of the hips. The hips are lowered towards the floor and driven up until the trunk and thighs are in line, then lowered again. The bar may run in a guided frame (a Smith machine) or be free; the muscles' work is the same. The bar is drawn end on; the frame is not drawn.",
   "Gluteus maximus, the large buttock muscle, straightens the hip (hip extension). The hamstrings run from the sitting bone (ischial tuberosity) across the back of the hip and the knee, so they both straighten the hip and bend the knee. Adductor magnus, the largest of the inner-thigh muscles, runs from the sitting bone and the lower pubic bone to the back of the thigh bone and to a bump just above the inside of the knee (the adductor tubercle); it crosses the hip only. The vasti, three of the four quadriceps muscles on the front of the thigh, cross only the knee.",
   "In thirteen trained women lifting a load they could lift ten times, gluteus maximus was about twice as active in the hip thrust as in the back squat (lower part: mean 86.8% against 45.4% of a maximal voluntary contraction). Biceps femoris, the outer hamstring, was also more active (40.8% against 14.9%), while vastus lateralis did not differ (99.5% against 110%) [2]. A review of twelve studies found greater gluteus maximus activity in the hip thrust than in the squat and the deadlift, and the same order of activity in every version: gluteus maximus, then the back muscles (erector spinae), then the hamstrings, then the quadriceps [1].",
-  "The review notes that gluteus maximus activity is higher with the hip straight, at the end of the lift, and that the load on the hip extensors is greatest there [1]. A squat or lunge is the opposite: the hip is most bent, and the load greatest, at the bottom. The review also points out that maximal contractions for these studies are often tested with the hip straight, close to the top of a hip thrust, which may inflate its figures [1].",
+  "The review notes that gluteus maximus activity is higher with the hip straight, at the end of the lift, and that the load on the hip extensors is greatest there [1]. A squat or lunge is the opposite: the hip is most bent, and the load greatest, at the bottom. The review also suggests that the position used to test maximal contractions is close to the top of a hip thrust, which may help to explain its high figures [1].",
   "The knee stays bent near 90° throughout. The review's authors argue that this keeps the hamstrings short at the knee end, which may limit how much force they can add and leaves more of the work to gluteus maximus [1]. The quadriceps are active because the knees must be held against the push of the floor.",
-  "Moving the feet further from the bench straightens the knee a little. In one small study of seven trainers at 40% of their maximum, this raised biceps femoris and semitendinosus activity and lowered quadriceps activity [1][3]. The review says gluteus maximus did not change [1], but another review lists the feet-away version lower for gluteus maximus (51% against 82% for the usual version) [4]. Both figures come from the same small study.",
+  "Moving the feet further from the bench straightens the knee a little. In one small study of seven trainers at 40% of their maximum, this raised biceps femoris and semitendinosus activity and lowered quadriceps activity [1][3]. The review says gluteus maximus did not change [1], but another review lists the feet-away version lower for gluteus maximus (51% against 82% for the usual version) [4]. The feet-away figure appears to come from the same small study; the 82% is that review's average for the usual version, and it does not name the studies behind it.",
   "Gluteus medius, on the outer side of the hip, is not drawn: this side view cannot show it. It was active (about 45%) and did not differ between foot positions [1][3]."
  ],
  "structures": [
@@ -86,14 +86,13 @@
      14
     ],
     "trunkLen": 160,
-    "head": false,
     "forceText": "floor push",
     "forceAlign": "middle",
     "frame": [
-     6,
-     130,
-     400,
-     290
+     -50,
+     140,
+     465,
+     337
     ]
    },
    "gain": {},
@@ -125,7 +124,6 @@
      14
     ],
     "trunkLen": 160,
-    "head": false,
     "forceText": "floor push",
     "forceAlign": "middle"
    },
@@ -336,7 +334,7 @@
  "sources": [
   {
    "n": 1,
-   "text": "Krause Neto W, Vieira TL, Gama EF. Barbell hip thrust, muscular activation and performance: a systematic review. Journal of Sports Science and Medicine 2019;18(2):198-206. Twelve studies (2015 to 2018). Hip thrust above squat and deadlift for gluteus maximus; excitation order gluteus maximus, erector spinae, hamstrings, quadriceps; pooled ranges gluteus maximus 55-105, biceps femoris 40-85, vastus lateralis 35-100, gluteus medius 45% MVIC. Gluteus maximus higher with the hip at 0°; demand highest at the end of the lift; MVIC position close to the top may inflate figures; feet forward raised biceps femoris and semitendinosus and lowered the quadriceps without changing gluteus maximus; knee near 90° may limit the hamstrings (authors' argument). No adductor data. Full text read through a page-summary tool.",
+   "text": "Krause Neto W, Vieira TL, Gama EF. Barbell hip thrust, muscular activation and performance: a systematic review. Journal of Sports Science and Medicine 2019;18(2):198-206. Twelve studies (2015 to 2018). Hip thrust above squat and deadlift for gluteus maximus; excitation order gluteus maximus, erector spinae, hamstrings, quadriceps; pooled ranges gluteus maximus 55-105, biceps femoris 40-85, vastus lateralis 35-100, gluteus medius 45% MVIC. Gluteus maximus higher with the hip at 0°; demand highest at the end of the lift; MVIC test position close to the top offered as an explanation of the high figures (the review does not call this inflation); feet forward raised biceps femoris and semitendinosus and lowered the quadriceps without changing gluteus maximus; knee near 90° may limit the hamstrings (authors' argument). No adductor data. Full text read through a page-summary tool.",
    "url": "https://www.jssm.org/jssm-18-198.xml-Fulltext",
    "checked": true
   },
@@ -372,7 +370,7 @@
   "Sources disagree on whether moving the feet away changes gluteus maximus [1][4]; the bar is left unchanged. Both rest on one study of seven people.",
   "Gluteus medius is not drawn: it lies on the outer side of the hip, out of this view.",
   "Gluteus maximus lies on the outer side of the hip. From the inside it would be hidden by the pelvis, so it is drawn as if seen through. Adductor magnus is drawn as one narrow band; it is really a broad sheet.",
-  "The other leg, the arms, the head and the bar's frame are not drawn; the bar is shown end on, without its plates, and the trunk is a plain outline. With the feet further away the trunk runs out of the picture at the left.",
+  "The other leg, the arms and the bar's frame are not drawn. The head is a plain oval, the bar is shown end on, without its plates, and the trunk is a plain outline.",
   "Bones are simplified. The kneecap slides round the end of the thigh bone by a fixed rule, and the foot is drawn as rigid blocks."
  ],
  "swole": {

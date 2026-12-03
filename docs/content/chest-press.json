@@ -20,7 +20,7 @@
   "Two joints do the work. At the shoulder joint the upper arm bone (humerus) swings forwards from beside the trunk to in front of it, a movement called horizontal adduction. The chest muscle (pectoralis major) and the front part of the deltoid do this. They both pass in front of the shoulder joint, so they shorten as the arm comes forwards [3].",
   "The chest muscle has two parts that matter here. The lower and middle part (sternocostal) starts on the breastbone (sternum) and the rib cartilages; the upper part (clavicular) starts on the inner half of the collarbone (clavicle). Both end on one tendon on the front of the humerus, just below its head. The front deltoid starts on the outer third of the collarbone and ends halfway down the outside of the humerus [3].",
   "At the elbow the triceps straightens the arm. It lies behind the humerus and ends on the point of the elbow (olecranon). Its long head also starts on the shoulder blade (scapula), just below the socket, so it crosses the shoulder too [3].",
-  "Bench angle changes which part of the chest does most. In ten competitive bodybuilders at 80% of their maximum, the upper part of the chest was most active on a 45° incline and the lower and middle part on a 15° decline; the front deltoid was much less active on the decline; the triceps was most active on the flat and decline benches [1]. In 30 trained adults at 60% of maximum, the upper part peaked at 30° (not clearly above flat), the lower and middle part fell as the bench was raised, and the front deltoid rose at 45° and steeper [2].",
+  "Bench angle changes which part of the chest does most. In ten competitive bodybuilders at 80% of their maximum, the upper part of the chest was most active on a 45° incline and the lower and middle part on the flat and 15° decline benches, which did not differ; the front deltoid was much less active on the decline; the triceps was most active on the flat and decline benches [1]. In 30 trained adults at 60% of maximum, the upper part peaked at 30° (not clearly above flat), the lower and middle part fell as the bench was raised, and the front deltoid rose at 45° and steeper [2].",
   "Activity changes through the lift. Lowering takes less effort than pressing the same weight [1]. Just after the bar leaves the chest it slows: the sticking region, which in one study ran from about 2 to 11 cm above the breastbone [4]. Muscle activity did not drop there: front deltoid and triceps activity rose from before it to after it, and chest activity held (an earlier study by the same authors found it rising), so the slowing is put down to a weak position for force rather than to the muscles letting up [4].",
   "Grip width matters less than angle. In 28 men, chest activity did not change with grip width; triceps activity was lower with the widest grip, and front deltoid activity was a little lower with a narrow grip in beginners [5]. A narrow grip keeps the elbows closer to the body; whether that spares the shoulder was not measured there [5].",
   "Serratus anterior runs from the side of the rib cage round to the inner border of the shoulder blade and pulls the blade forwards round the chest (protraction). On a bench the shoulder blades are usually held drawn back and pressed into the pad, so they move little. One report, read only as an abstract, found the serratus active in the barbell bench press and more active with dumbbells [6]; how active it is compared with its maximum was not found. Its bar is therefore drawn low and steady, and the shoulder blade moves only a little."
@@ -83,11 +83,13 @@
      "bench"
     ],
     "frame": [
-     0,
-     76,
-     400,
-     350
-    ]
+     -34,
+     75,
+     328,
+     335
+    ],
+    "trueArm": true,
+    "trueLen": true
    },
    "gain": {
     "pec_sternal": 0.85,
@@ -112,7 +114,9 @@
     "tracks": {
      "drop": "drop_incline",
      "fdrop": "fdrop_incline"
-    }
+    },
+    "trueArm": true,
+    "trueLen": true
    },
    "gain": {
     "pec_sternal": 0.64,
@@ -137,7 +141,9 @@
     "tracks": {
      "drop": "drop_decline",
      "fdrop": "fdrop_decline"
-    }
+    },
+    "trueArm": true,
+    "trueLen": true
    },
    "gain": {
     "pec_sternal": 0.93,
@@ -458,11 +464,12 @@
  },
  "labels": [
   {
-   "text": "Shoulder blade",
+   "text": "Shoulder",
+   "text2": "blade",
    "anchor": "scapula",
-   "dx": 4,
-   "dy": 56,
-   "align": "middle"
+   "dx": 120,
+   "dy": 28,
+   "align": "start"
   }
  ],
  "stageNote": "The bar travels straight up and down the page. Its tilt with the bench cannot be seen from above.",
@@ -472,7 +479,7 @@
    "to": 45,
    "name": "Lowering",
    "short": "Lower",
-   "joints": "Bar from arms' length down to the chest. Upper arm swings from pointing forwards (about 80° forward) to beside and behind the line of the shoulders (about 45° back), and drops below the shoulders; elbow bends to about 115°. Shoulder blade held drawn back.",
+   "joints": "Bar from arms' length down to the chest. Upper arm swings from pointing forwards (about 80° forward) to beside and behind the line of the shoulders (about 45° back as drawn; about 20° behind the shoulder line once its downward tilt is allowed for), and drops below the shoulders; elbow bends to about 115°. Shoulder blade held drawn back.",
    "active": "Chest muscle, front deltoid and triceps lengthen under load (eccentric), at lower activity than when pressing [1].",
    "cite": "[1] lowering against pressing, measured; [3] attachments. Angles are from the drawing (a typical medium grip, bar to the lower chest), not from a study. The held-back shoulder blade is standard coaching practice, from memory."
   },
@@ -546,12 +553,13 @@
   "Seen from above, the tilt of the upper arm out of the page cannot be shown; it only shortens the upper arm as drawn. The upper arm drops below the shoulders at the bottom of the press and comes level at the top; on an incline the whole arm ends tilted towards the head, on a decline towards the feet, so it looks shorter at the top. These angles are reasoned from the bench and bar positions, not measured.",
   "The bar is drawn touching the chest in front of the outline at shoulder level, because it meets the lower chest, which stands further forward. The elbows at the bottom lie a little behind the line of the back, as they do beside a bench.",
   "The elbow readout is the true elbow angle allowing for the tilt of the upper arm and forearm; the drawn bend looks larger at the bottom.",
+  "The upper arm readout is the true angle of the upper arm ahead of or behind the shoulder line: the angle between the upper arm and the flat plane through both shoulders along the length of the trunk (the plane of the bench back), allowing for the upper arm's tilt out of the page. The drawn arm looks further back at the bottom. The tilt is reasoned from the bench and bar positions, not measured, so the figure rests on that reasoning.",
   "The three bench angles share one path and one set of activity curves; they differ only by how much of each curve each muscle gets (the gain), taken from one study of ten bodybuilders at 80% of maximum [1]. Other studies at other loads give different sizes of difference [2].",
   "Activity bars are relative (low, moderate, high), built from the studies listed. They are not measurements of you.",
   "Serratus anterior activity in the press was not found as a percentage of its maximum; its low steady bar and the small movement of the shoulder blade are estimates [6].",
   "The deltoid's front part is the only part drawn; the middle and rear parts are left out. The triceps is drawn as one muscle.",
   "The rib cage is drawn as an oval at shoulder level; the shoulder blade is seen edge on and slides round it. The collarbone keeps its length and swings about the breastbone; the shoulder blade's turn is worked out so that its inner border stays on the ribs.",
-  "The machine press and the flat bench share the flat variant. A machine handle moves on a fixed path and needs less steadying, which lowered triceps and upper chest activity in one study [1]."
+  "The machine press and the flat bench share the flat variant. A machine handle moves on a fixed path and needs less steadying. Triceps and upper chest activity were lower on the machine in one study, whose authors put the triceps difference down to steadying [1]."
  ],
  "swole": {
   "C01": "flat",
